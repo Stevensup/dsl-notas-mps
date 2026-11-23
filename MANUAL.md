@@ -1,0 +1,149 @@
+# Manual de uso del DSL de notas (MPS)
+
+Este manual es para alguien que nunca ha usado JetBrains MPS. Los atajos son de **Mac**. Si usas el *keymap* de VS Code dentro de MPS, en la tabla aparece la alternativa.
+
+## 0. Lo que hay que saber de MPS antes de empezar
+
+MPS **no es un editor de texto**. Lo que ves en pantalla es un árbol (un modelo) dibujado como si fuera texto. Por eso:
+
+- No se escribe todo a mano. Se **pide** a MPS que cree cada elemento: con Enter, con el autocompletado o con una acción de Alt+Enter.
+- Los textos entre `< >` en gris, como `<sin estudiantes>` o `<ninguno>`, son **huecos vacíos**. Haz clic encima y empieza a escribir, o pulsa Ctrl+Espacio.
+- Si algo sale en **rojo**, MPS no lo reconoce. Casi siempre se arregla con Ctrl+Espacio y eligiendo la opción correcta.
+- Los cambios se guardan solos. **Deshacer** es ⌘Z.
+
+### Atajos que vas a usar
+
+| Para qué | Mac (keymap de MPS) | Keymap de VS Code |
+|---|---|---|
+| Autocompletar / elegir qué crear | Ctrl+Espacio | Ctrl+Espacio |
+| Acciones y arreglos (intenciones, *quick fixes*) | ⌥+Enter | ⌘+. (si no sale, prueba ⌥+Enter) |
+| Agregar otro elemento a una lista | Enter al final del elemento | Enter |
+| Ampliar la selección al elemento de arriba | ⌥+↑ | ⌥+↑ o ⌃⇧→ |
+| Borrar el elemento seleccionado | seleccionarlo (⌥+↑ hasta cubrirlo) y luego ⌫ | igual |
+| Deshacer | ⌘Z | ⌘Z |
+| Buscar cualquier acción por nombre | ⌘⇧A | ⌘⇧P |
+
+> Si un atajo no hace nada, usa el buscador de acciones (⌘⇧A, o ⌘⇧P en el keymap de VS Code) y escribe su nombre en inglés, por ejemplo "Show Intention Actions" o "Complete Code".
+
+---
+
+## 1. Crear un programa nuevo
+
+1. En el panel **Project** abre `sandbox > notas.sandbox`.
+2. Haz clic derecho sobre el modelo `validos` → **New** → **notas** → **ProgramaAcademico**.
+3. Aparece:
+   ```
+   programa academico <no name>
+   escala <...>
+   estudiantes:
+       <sin estudiantes>
+   materias:
+       <sin materias>
+   ```
+4. Haz clic en `<no name>` y escribe el nombre **sin espacios**, por ejemplo `Ingenieria_2027_1`. Ese nombre también es el del archivo JSON.
+
+## 2. Definir la escala
+
+1. Haz clic en el hueco que hay después de `escala` y pulsa **Ctrl+Espacio**. Elige **Escala** (suele ser la única opción).
+2. Queda `de <minimo> a <maximo> , aprueba con <aprobatoria>`. Llena los tres valores, por ejemplo `0.0`, `5.0` y `3.0`.
+   - Las notas se escriben con punto y con un solo dígito entero: `3.0`, `4.25`. Si escribes `3,0` o `10.0`, sale en rojo.
+3. Si pones algo incoherente, como "aprueba con 6.0" en una escala de 0 a 5, sale un error. Con **⌥+Enter → Corregir la escala** se arregla.
+
+## 3. Agregar estudiantes
+
+1. Haz clic en `<sin estudiantes>` y pulsa **Enter** (o Ctrl+Espacio → **Estudiante**).
+2. Escribe el nombre, por ejemplo `Laura Gomez`. Luego haz clic en `<sin documento>` y escribe el documento.
+3. Para agregar otro, pon el cursor al final del documento del último estudiante y pulsa **Enter**.
+
+## 4. Agregar una materia
+
+1. Haz clic en `<sin materias>` y pulsa **Enter** (o Ctrl+Espacio → **Materia**).
+2. Llena el **nombre**, el **código** y los **créditos** (de 0 a 12).
+3. Para agregar otra materia, pon el cursor al final de la línea `materia ... creditos N` de la última materia y pulsa **Enter**.
+
+## 5. Agregar prerrequisitos
+
+Un prerrequisito es una **referencia** a otra materia del mismo programa. No es texto libre.
+
+1. En la materia, haz clic en `<ninguno>` (al lado de `prerrequisitos:`) y pulsa **Enter**. Se crea un prerrequisito vacío.
+2. Con el cursor en ese hueco, pulsa **Ctrl+Espacio**. Sale la lista de las **otras materias del programa**. MPS no deja elegir la materia misma ni materias de otros programas: eso es el *scoping*.
+3. Para agregar otro, pon el cursor después del último y escribe `,` o pulsa Enter.
+4. Si creas un ciclo (A pide B, B pide C, C pide A), las materias del ciclo salen en rojo con el camino completo. Con **⌥+Enter → Romper el ciclo** se quita el prerrequisito que lo cierra.
+
+## 6. Agregar cortes y evaluaciones
+
+1. Debajo de `cortes:`, haz clic en el hueco y pulsa **Enter** para crear un corte. Escribe su nombre y su **peso** (porcentaje de la materia).
+2. Dentro del corte, en el hueco de evaluaciones, pulsa **Ctrl+Espacio** y elige el tipo:
+   - `parcial`
+   - `quiz`
+   - `taller`
+   - `proyecto`
+   - `examen final`
+
+   Luego escribe el nombre y el peso, que es el porcentaje **dentro del corte**.
+3. **Los pesos de los cortes deben sumar 100**, y los de las evaluaciones de cada corte también. Si no suman, sale el error en rojo. Para repartirlos en partes iguales: **⌥+Enter → Repartir los pesos…**
+4. Atajo: **⌥+Enter → Agregar un corte con examen final** sobre la materia crea el corte, su examen y, si ya hay planilla, también la columna.
+
+## 7. Crear y llenar la planilla de notas
+
+1. Pon el cursor en la materia (por ejemplo sobre su nombre) y pulsa **⌥+Enter → Crear planilla de notas**. Se crea una tabla con:
+   - una **columna por evaluación**;
+   - una **fila por estudiante** del programa;
+   - todas las celdas en `-`, que significa pendiente.
+2. Para poner una nota, haz clic en la celda `-`, pulsa **Ctrl+Espacio** y elige **CeldaNota** (o escribe directamente el número si MPS lo ofrece). Luego escribe la nota, por ejemplo `4.2`.
+3. Para volver a dejarla pendiente, selecciona la nota y elige `-` (CeldaPendiente) con Ctrl+Espacio.
+4. Si después agregas estudiantes al programa: **⌥+Enter → Agregar a la planilla los estudiantes que faltan**.
+5. Si la tabla queda descuadrada (faltan o sobran celdas): **⌥+Enter → Completar la planilla con celdas pendientes**.
+
+## 8. Ver lo que concluye el razonador
+
+No hay que ejecutar nada: el razonador corre mientras editas.
+
+- **Rojo (error):** el modelo es inconsistente. Por ejemplo, pesos que no suman 100, un ciclo, una nota fuera de la escala o un estudiante repetido.
+- **Amarillo (aviso):** algo que conviene saber. Por ejemplo "ya no puede aprobar: necesitaría 6.49", "reprobó con 2.92" o "cursa sin haber aprobado Cálculo I".
+- **Azul o gris (info):** el estado de cada estudiante, como "aprueba la materia" o "acumulado 1.24 con 60 % evaluado; necesita 4.39 en el 40 % restante".
+
+Pasa el mouse sobre lo subrayado para leer el mensaje. La lista completa sale con clic derecho sobre el modelo → **Check Model**.
+
+## 9. Ayudas con ⌥+Enter (lista completa)
+
+| Dónde poner el cursor | Acción | Cuándo aparece |
+|---|---|---|
+| Materia | Repartir los pesos de los cortes para que sumen 100% | si no suman 100 |
+| Materia | Crear planilla de notas | si no tiene planilla |
+| Materia | Agregar un corte con examen final | siempre |
+| Materia | Romper el ciclo | si la materia está en un ciclo |
+| Corte o evaluación | Repartir los pesos de las evaluaciones | si no suman 100 |
+| Planilla (cualquier celda) | Agregar a la planilla los estudiantes que faltan | siempre |
+| Planilla (cualquier celda) | Completar la planilla con celdas pendientes | si la tabla está descuadrada |
+| Nombre del estudiante en la fila | Llenar lo pendiente con la nota necesaria para aprobar | si está EN_CURSO |
+| Nombre del estudiante en la fila | Quitar esta fila repetida | si el estudiante ya tiene otra fila |
+| Una nota | Llevar la nota al rango de la escala | siempre |
+| Escala | Corregir la escala | si es incoherente |
+
+Los errores de pesos, planilla descuadrada, nota fuera de escala, ciclo, fila repetida y escala incoherente traen además su arreglo como *quick fix*: ⌥+Enter sobre lo subrayado en rojo.
+
+Ejemplo para la presentación: en `Bruno Diaz` (IngenieriaSistemas, Programación I) usa **Llenar lo pendiente con la nota necesaria**. Se llenan sus `-` con 4.39 y su estado pasa a APROBADO.
+
+## 10. Ver el JSON generado
+
+- Clic derecho sobre el programa → **Preview Generated Text**. Se abre el JSON en una pestaña.
+- O bien **Build > Rebuild Project** y luego abre `solutions/notas.sandbox/source_gen/notas/sandbox/validos/<Programa>.json`.
+
+## 11. Correr los tests
+
+1. **Build > Rebuild Project**. En el aviso *Check Before Generation*, pulsa **Ignore Errors**: esos errores son los que los tests esperan.
+2. Clic derecho sobre `notas.tests` → **Run tests**. Deben pasar 34.
+
+## 12. Errores comunes y cómo salir
+
+| Qué pasa | Qué hacer |
+|---|---|
+| Escribo y sale todo en rojo | Bórralo (⌘Z) y créalo con Ctrl+Espacio en el hueco, en vez de escribirlo como texto libre. |
+| Ctrl+Espacio no ofrece la materia en un prerrequisito | Solo se ofrecen las **otras** materias del **mismo** programa. Revisa que exista y que no sea la misma materia. |
+| La nota sale en rojo al escribirla | Usa punto y un dígito entero: `4.5`, no `4,5`. Debe estar dentro de la escala. |
+| ⌥+Enter solo muestra "Show structure" o "Comment" | El cursor está en un sitio donde no aplica ninguna ayuda, o el lenguaje no se ha recompilado. Haz **Build > Rebuild Project** y vuelve a intentarlo sobre el elemento de la tabla de la sección 9. |
+| "cannot find symbol … BehaviorDescriptor" al correr tests | El lenguaje no se recompiló. Usa **Build > Rebuild Project**, no "Run tests" directo. |
+| Aviso *Check Before Generation* con errores en `RazonadorNotasTest` | Es normal: **Ignore Errors**. |
+| Algo raro después de un `git pull` | **File > Invalidate Caches… > Invalidate and Restart** y luego **Rebuild Project**. |
+| Rompí un ejemplo y quiero volver al original | En la terminal, dentro del repo: `git checkout .` |

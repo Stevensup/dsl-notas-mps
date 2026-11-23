@@ -4,6 +4,8 @@ Lenguaje de dominio específico (LDE) en **JetBrains MPS** para describir progra
 
 Proyecto del curso de Compiladores.
 
+📘 **¿Primera vez con MPS?** Lee el [MANUAL.md](MANUAL.md): explica paso a paso cómo crear programas, materias, prerrequisitos, cortes, planillas y cómo usar las ayudas con ⌥+Enter.
+
 ## 1. Requisitos
 
 | Herramienta | Versión |
@@ -60,8 +62,13 @@ Pon el cursor sobre el elemento y pulsa **Alt+Enter** (en Mac, **⌥+Enter**). A
 | Cualquier parte de la planilla | Agregar a la planilla los estudiantes del programa que faltan | Añade filas para los estudiantes declarados que no están, con celdas "-". |
 | Cualquier parte de la planilla | Completar la planilla con celdas pendientes | Agrega o quita celdas "-" hasta que cuadren filas × columnas. Solo aparece si no cuadran. |
 | Una nota | Llevar la nota al rango de la escala | Si la nota es mayor que el máximo (o menor que el mínimo), la cambia por ese límite. |
+| Una materia | Agregar un corte con examen final | Crea el corte, su examen final y la columna en la planilla (celdas "-"). |
+| Una materia en un ciclo | Romper el ciclo | Quita el prerrequisito que cierra el ciclo. |
+| El nombre de un estudiante en la planilla | Llenar lo pendiente con la nota necesaria para aprobar | Reemplaza sus "-" por la nota mínima que necesita (redondeada hacia arriba). Solo si está EN_CURSO. |
+| El nombre de un estudiante repetido | Quitar esta fila repetida | Borra la fila y sus celdas. |
+| La escala | Corregir la escala | Intercambia mínimo/máximo si están al revés y pone la aprobatoria en el 60 % del rango. |
 
-Además, cuatro errores traen arreglo rápido (*quick fix*): pesos de cortes, pesos de evaluaciones, planilla con celdas que no cuadran y nota fuera de escala. Pon el cursor en lo subrayado en rojo y pulsa Alt+Enter: el arreglo sale arriba en el menú.
+Además, siete errores traen arreglo rápido (*quick fix*): pesos de cortes, pesos de evaluaciones, planilla con celdas que no cuadran, nota fuera de escala, ciclo de prerrequisitos, fila repetida y escala incoherente. Pon el cursor en lo subrayado en rojo y pulsa Alt+Enter: el arreglo sale arriba en el menú.
 
 Para crear una materia nueva: en la lista `materias:` pulsa Enter, escribe `materia`, y luego llena el nombre, los cortes y las evaluaciones (Enter agrega más). Al final usa **Crear planilla de notas**.
 
@@ -77,10 +84,10 @@ Fragmento real:
 ```
 
 ### Correr los tests
-Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 29 casos:
+Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 34 casos:
 - anotaciones de error esperado sobre los modelos inválidos;
 - 6 tests del razonador: nota necesaria de Bruno, Diego imposible, Ana aprobada, pesos de PRG1, ciclo detectado y diamante sin ciclo;
-- 5 tests de las ayudas de edición.
+- 10 tests de las ayudas de edición.
 
 > En la ejecución por línea de comandos, la primera corrida justo después de recompilar a veces falla con *ClassLoader ... disposed*. La segunda sale verde. Si te pasa en el IDE, vuelve a ejecutarlos.
 
@@ -106,7 +113,7 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 
 **Verificado** (MPS 2024.3.5 y 2026.2 sin interfaz gráfica, en Linux):
 - el proyecto compila completo (`BUILD SUCCESSFUL`);
-- los 29 tests pasan;
+- los 34 tests pasan;
 - el *model checker* de MPS, ejecutado sin interfaz, no reporta errores en el lenguaje ni en `validos`; los únicos errores son los que se esperan en `invalidos`;
 - los JSON generados son válidos y los valores calculados son correctos.
 
