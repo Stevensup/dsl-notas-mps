@@ -11,6 +11,9 @@
   </imports>
   <registry>
     <language id="ceab5195-25ea-4f22-9b92-103b95ca8c0c" name="jetbrains.mps.lang.core">
+      <concept id="1133920641626" name="jetbrains.mps.lang.core.structure.BaseConcept" flags="ng" index="Krs0D">
+        <child id="5169995583184591170" name="smodelAttribute" index="MsA7t" />
+      </concept>
       <concept id="1169194658468" name="jetbrains.mps.lang.core.structure.INamedConcept" flags="ngI" index="eejA$">
         <property id="1169194664001" name="name" index="6I4aa" />
       </concept>
@@ -51,6 +54,9 @@
       <concept id="1071489288299" name="jetbrains.mps.lang.structure.structure.PropertyDeclaration" flags="ig" index="aJVsw">
         <property id="241647608299431129" name="propertyId" index="Z7_qW" />
         <reference id="1082985295845" name="dataType" index="yafTW" />
+      </concept>
+      <concept id="8842732777748207592" name="jetbrains.mps.lang.structure.structure.SmartReferenceAttribute" flags="ng" index="KKj_3">
+        <reference id="8842732777748207597" name="charactersticReference" index="K1oLG" />
       </concept>
     </language>
   </registry>
@@ -106,7 +112,7 @@
       <property role="E_YF0" value="estudiantes" />
       <property role="$MaBO" value="2028887007429094068" />
       <property role="O8fLk" value="fLJekj5/_0__n" />
-      <ref role="XNyOd" node="3hHgB3WKwGn" resolve="Estudiante" />
+      <ref role="XNyOd" node="1jKJhS2LAQk" resolve="Estudiante" />
     </node>
   </node>
   <node concept="63Bt9" id="1f5l6TPm9aI">
@@ -161,13 +167,13 @@
       <property role="E_YF0" value="cortes" />
       <property role="$MaBO" value="1479393727882787202" />
       <property role="O8fLk" value="fLJekj6/_1__n" />
-      <ref role="XNyOd" node="1rtPR_Jq_sg" resolve="Corte" />
+      <ref role="XNyOd" node="1gJfQbpsYdR" resolve="Corte" />
     </node>
     <node concept="hziQz" id="2WStrpjal2k" role="cjcs$">
       <property role="2y8Oh" value="fLJjDmT/aggregation" />
       <property role="E_YF0" value="planilla" />
       <property role="$MaBO" value="3894404657675469010" />
-      <ref role="XNyOd" node="1jB9cxZvsFJ" resolve="Planilla" />
+      <ref role="XNyOd" node="2l$9luJhJvK" resolve="Planilla" />
     </node>
   </node>
   <node concept="63Bt9" id="1a30qMJcX5u">
@@ -181,158 +187,161 @@
       <property role="O8fLk" value="fLJekj4/_1" />
       <ref role="XNyOd" node="2YAy2xATCFs" resolve="Materia" />
     </node>
+    <node concept="KKj_3" id="1rtPR_Jq_sg" role="MsA7t">
+      <ref role="K1oLG" node="38UWxO_mm3I" resolve="materia" />
+    </node>
   </node>
-  <node concept="63Bt9" id="1rtPR_Jq_sg">
+  <node concept="63Bt9" id="1gJfQbpsYdR">
     <property role="6I4aa" value="Corte" />
     <property role="bCpK" value="3922242022723650439" />
     <property role="vp2LB" value="corte" />
     <ref role="$LsTH" to="zG3H6:gw2VY9q" resolve="BaseConcept" />
-    <node concept="q67cQ" id="1gJfQbpsYdR" role="kwiWg">
+    <node concept="q67cQ" id="2b_PWCPm8Vc" role="kwiWg">
       <ref role="tNmKF" to="zG3H6:h0TrEE$" resolve="INamedConcept" />
     </node>
-    <node concept="q67cQ" id="2b_PWCPm8Vc" role="kwiWg">
+    <node concept="q67cQ" id="2WvPX1pdwfA" role="kwiWg">
       <ref role="tNmKF" node="1RVLKQr86cv" resolve="IPonderable" />
     </node>
-    <node concept="hziQz" id="2WvPX1pdwfA" role="cjcs$">
+    <node concept="hziQz" id="3RZfp5oNwdD" role="cjcs$">
       <property role="2y8Oh" value="fLJjDmT/aggregation" />
       <property role="E_YF0" value="evaluaciones" />
       <property role="$MaBO" value="2968911738417221564" />
-      <property role="O8fLk" value="fLJekj6/_1__n" />
-      <ref role="XNyOd" node="3RZfp5oNwdD" resolve="Evaluacion" />
+      <property role="O8fLk" value="fLJekj5/_0__n" />
+      <ref role="XNyOd" node="3Rqwm8BxD0D" resolve="Evaluacion" />
     </node>
   </node>
-  <node concept="63Bt9" id="3RZfp5oNwdD">
+  <node concept="63Bt9" id="3Rqwm8BxD0D">
     <property role="6I4aa" value="Evaluacion" />
     <property role="bCpK" value="1365438719085588805" />
     <property role="Gfnzm" value="true" />
     <property role="kzS5b" value="evaluacion dentro de un corte" />
     <ref role="$LsTH" to="zG3H6:gw2VY9q" resolve="BaseConcept" />
-    <node concept="q67cQ" id="3Rqwm8BxD0D" role="kwiWg">
+    <node concept="q67cQ" id="1lk0iZG4W4d" role="kwiWg">
       <ref role="tNmKF" to="zG3H6:h0TrEE$" resolve="INamedConcept" />
     </node>
-    <node concept="q67cQ" id="1lk0iZG4W4d" role="kwiWg">
+    <node concept="q67cQ" id="2r98xR4$Sez" role="kwiWg">
       <ref role="tNmKF" node="1RVLKQr86cv" resolve="IPonderable" />
     </node>
   </node>
-  <node concept="63Bt9" id="2r98xR4$Sez">
+  <node concept="63Bt9" id="2AoqgmCuzRZ">
     <property role="6I4aa" value="Parcial" />
     <property role="bCpK" value="1721916854396734433" />
     <property role="vp2LB" value="parcial" />
-    <ref role="$LsTH" node="3RZfp5oNwdD" resolve="Evaluacion" />
+    <ref role="$LsTH" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
-  <node concept="63Bt9" id="2AoqgmCuzRZ">
+  <node concept="63Bt9" id="3admOFNLO4c">
     <property role="6I4aa" value="Quiz" />
     <property role="bCpK" value="3049249984941861190" />
     <property role="vp2LB" value="quiz" />
-    <ref role="$LsTH" node="3RZfp5oNwdD" resolve="Evaluacion" />
+    <ref role="$LsTH" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
-  <node concept="63Bt9" id="3admOFNLO4c">
+  <node concept="63Bt9" id="2Ncn6OWZYEI">
     <property role="6I4aa" value="Taller" />
     <property role="bCpK" value="3090038467998698355" />
     <property role="vp2LB" value="taller" />
-    <ref role="$LsTH" node="3RZfp5oNwdD" resolve="Evaluacion" />
+    <ref role="$LsTH" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
-  <node concept="63Bt9" id="2Ncn6OWZYEI">
+  <node concept="63Bt9" id="3pkf0MI9QPG">
     <property role="6I4aa" value="Proyecto" />
     <property role="bCpK" value="2717909763435224065" />
     <property role="vp2LB" value="proyecto" />
-    <ref role="$LsTH" node="3RZfp5oNwdD" resolve="Evaluacion" />
+    <ref role="$LsTH" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
-  <node concept="63Bt9" id="3pkf0MI9QPG">
+  <node concept="63Bt9" id="3hHgB3WKwGn">
     <property role="6I4aa" value="ExamenFinal" />
     <property role="bCpK" value="4206804051714343134" />
     <property role="vp2LB" value="examen final" />
-    <ref role="$LsTH" node="3RZfp5oNwdD" resolve="Evaluacion" />
+    <ref role="$LsTH" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
-  <node concept="63Bt9" id="3hHgB3WKwGn">
+  <node concept="63Bt9" id="1jKJhS2LAQk">
     <property role="6I4aa" value="Estudiante" />
     <property role="bCpK" value="2183392596629883269" />
     <property role="vp2LB" value="estudiante" />
     <ref role="$LsTH" to="zG3H6:gw2VY9q" resolve="BaseConcept" />
-    <node concept="q67cQ" id="1jKJhS2LAQk" role="kwiWg">
+    <node concept="q67cQ" id="2KXPyy6DEdU" role="kwiWg">
       <ref role="tNmKF" to="zG3H6:h0TrEE$" resolve="INamedConcept" />
     </node>
-    <node concept="aJVsw" id="2KXPyy6DEdU" role="b8RDX">
+    <node concept="aJVsw" id="1jB9cxZvsFJ" role="b8RDX">
       <property role="6I4aa" value="documento" />
       <property role="Z7_qW" value="3112249662766275869" />
       <ref role="yafTW" to="zG3H6:fKAOsGN" resolve="string" />
     </node>
   </node>
-  <node concept="63Bt9" id="1jB9cxZvsFJ">
+  <node concept="63Bt9" id="2l$9luJhJvK">
     <property role="6I4aa" value="Planilla" />
     <property role="bCpK" value="1817301066515261264" />
     <property role="vp2LB" value="planilla" />
     <property role="kzS5b" value="matriz estudiantes x evaluaciones" />
     <ref role="$LsTH" to="zG3H6:gw2VY9q" resolve="BaseConcept" />
-    <node concept="hziQz" id="2l$9luJhJvK" role="cjcs$">
+    <node concept="hziQz" id="3S2n52NNKkk" role="cjcs$">
       <property role="2y8Oh" value="fLJjDmT/aggregation" />
       <property role="E_YF0" value="columnas" />
       <property role="$MaBO" value="3944789791764024219" />
       <property role="O8fLk" value="fLJekj5/_0__n" />
-      <ref role="XNyOd" node="1fXWgchW3jk" resolve="ColumnaEvaluacion" />
+      <ref role="XNyOd" node="3I_HDq6myCY" resolve="ColumnaEvaluacion" />
     </node>
-    <node concept="hziQz" id="3S2n52NNKkk" role="cjcs$">
+    <node concept="hziQz" id="1HGjq$gNigi" role="cjcs$">
       <property role="2y8Oh" value="fLJjDmT/aggregation" />
       <property role="E_YF0" value="filas" />
       <property role="$MaBO" value="3948669144127628583" />
       <property role="O8fLk" value="fLJekj5/_0__n" />
-      <ref role="XNyOd" node="1g3r7Q7Ut8w" resolve="FilaEstudiante" />
+      <ref role="XNyOd" node="2WetXPQCIJR" resolve="FilaEstudiante" />
     </node>
-    <node concept="hziQz" id="1HGjq$gNigi" role="cjcs$">
+    <node concept="hziQz" id="1fXWgchW3jk" role="cjcs$">
       <property role="2y8Oh" value="fLJjDmT/aggregation" />
       <property role="E_YF0" value="celdas" />
       <property role="$MaBO" value="1912721422599935793" />
       <property role="O8fLk" value="fLJekj5/_0__n" />
-      <ref role="XNyOd" node="2BQgNe4ewD_" resolve="Celda" />
+      <ref role="XNyOd" node="30i9wIqrr9u" resolve="Celda" />
     </node>
   </node>
-  <node concept="63Bt9" id="1fXWgchW3jk">
+  <node concept="63Bt9" id="3I_HDq6myCY">
     <property role="6I4aa" value="ColumnaEvaluacion" />
     <property role="bCpK" value="2894952233524006378" />
     <property role="vp2LB" value="columna" />
     <ref role="$LsTH" to="zG3H6:gw2VY9q" resolve="BaseConcept" />
-    <node concept="hziQz" id="3I_HDq6myCY" role="cjcs$">
+    <node concept="hziQz" id="1g3r7Q7Ut8w" role="cjcs$">
       <property role="E_YF0" value="evaluacion" />
       <property role="$MaBO" value="4200564893601028846" />
       <property role="O8fLk" value="fLJekj4/_1" />
-      <ref role="XNyOd" node="3RZfp5oNwdD" resolve="Evaluacion" />
+      <ref role="XNyOd" node="3Rqwm8BxD0D" resolve="Evaluacion" />
     </node>
   </node>
-  <node concept="63Bt9" id="1g3r7Q7Ut8w">
+  <node concept="63Bt9" id="2WetXPQCIJR">
     <property role="6I4aa" value="FilaEstudiante" />
     <property role="bCpK" value="2344679997159376166" />
     <property role="vp2LB" value="fila" />
     <ref role="$LsTH" to="zG3H6:gw2VY9q" resolve="BaseConcept" />
-    <node concept="hziQz" id="2WetXPQCIJR" role="cjcs$">
+    <node concept="hziQz" id="2BQgNe4ewD_" role="cjcs$">
       <property role="E_YF0" value="estudiante" />
       <property role="$MaBO" value="3666921487243903899" />
       <property role="O8fLk" value="fLJekj4/_1" />
-      <ref role="XNyOd" node="3hHgB3WKwGn" resolve="Estudiante" />
+      <ref role="XNyOd" node="1jKJhS2LAQk" resolve="Estudiante" />
     </node>
   </node>
-  <node concept="63Bt9" id="2BQgNe4ewD_">
+  <node concept="63Bt9" id="30i9wIqrr9u">
     <property role="6I4aa" value="Celda" />
     <property role="bCpK" value="4049898829950886739" />
     <property role="Gfnzm" value="true" />
     <property role="kzS5b" value="celda de la planilla" />
     <ref role="$LsTH" to="zG3H6:gw2VY9q" resolve="BaseConcept" />
   </node>
-  <node concept="63Bt9" id="30i9wIqrr9u">
+  <node concept="63Bt9" id="2QaSJnezOr4">
     <property role="6I4aa" value="CeldaNota" />
     <property role="bCpK" value="4391324291239958386" />
     <property role="vp2LB" value="nota" />
-    <ref role="$LsTH" node="2BQgNe4ewD_" resolve="Celda" />
-    <node concept="aJVsw" id="2QaSJnezOr4" role="b8RDX">
+    <ref role="$LsTH" node="30i9wIqrr9u" resolve="Celda" />
+    <node concept="aJVsw" id="2wHIHOoDITk" role="b8RDX">
       <property role="6I4aa" value="valor" />
       <property role="Z7_qW" value="3680750217310978227" />
       <ref role="yafTW" node="3eueuCPqqP5" resolve="NotaValor" />
     </node>
   </node>
-  <node concept="63Bt9" id="2wHIHOoDITk">
+  <node concept="63Bt9" id="1Q3LGsBIGJm">
     <property role="6I4aa" value="CeldaPendiente" />
     <property role="bCpK" value="2388786152791763030" />
     <property role="vp2LB" value="-" />
     <property role="kzS5b" value="nota aun no registrada" />
-    <ref role="$LsTH" node="2BQgNe4ewD_" resolve="Celda" />
+    <ref role="$LsTH" node="30i9wIqrr9u" resolve="Celda" />
   </node>
 </model>

@@ -7,7 +7,7 @@ Este manual es para alguien que nunca ha usado JetBrains MPS. Los atajos son de 
 MPS **no es un editor de texto**. Lo que ves en pantalla es un árbol (un modelo) dibujado como si fuera texto. Por eso:
 
 - No se escribe todo a mano. Se **pide** a MPS que cree cada elemento: con Enter, con el autocompletado o con una acción de Alt+Enter.
-- Los textos entre `< >` en gris, como `<sin estudiantes>` o `<ninguno>`, son **huecos vacíos**. Haz clic encima y empieza a escribir, o pulsa Ctrl+Espacio.
+- Los textos entre `< >` en gris, como `<sin estudiantes>` o `<< ... >>`, son **huecos vacíos**. Haz clic encima y empieza a escribir, o pulsa Ctrl+Espacio.
 - Si algo sale en **rojo**, MPS no lo reconoce. Casi siempre se arregla con Ctrl+Espacio y eligiendo la opción correcta.
 - Los cambios se guardan solos. **Deshacer** es ⌘Z.
 
@@ -65,8 +65,8 @@ MPS **no es un editor de texto**. Lo que ves en pantalla es un árbol (un modelo
 
 Un prerrequisito es una **referencia** a otra materia del mismo programa. No es texto libre.
 
-1. En la materia, haz clic en `<ninguno>` (al lado de `prerrequisitos:`) y pulsa **Enter**. Se crea un prerrequisito vacío.
-2. Con el cursor en ese hueco, pulsa **Ctrl+Espacio**. Sale la lista de las **otras materias del programa**. MPS no deja elegir la materia misma ni materias de otros programas: eso es el *scoping*.
+1. En la materia, haz clic en `<< ... >>` (al lado de `prerrequisitos:`) y pulsa **Ctrl+Espacio**.
+2. Sale directamente la lista de las **otras materias del programa**. MPS no deja elegir la materia misma ni materias de otros programas: eso es el *scoping*.
 3. Para agregar otro, pon el cursor después del último y escribe `,` o pulsa Enter.
 4. Si creas un ciclo (A pide B, B pide C, C pide A), las materias del ciclo salen en rojo con el camino completo. Con **⌥+Enter → Romper el ciclo** se quita el prerrequisito que lo cierra.
 
