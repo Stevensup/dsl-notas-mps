@@ -8,17 +8,19 @@ Proyecto del curso de Compiladores.
 
 | Herramienta | Versión |
 |---|---|
-| JetBrains MPS | **2024.3.5** (es la versión con la que se compiló y probó; otras 2024.3.x deberían funcionar) |
+| JetBrains MPS | **2026.2** o **2024.3.5**. Se compiló y probó sin interfaz gráfica con las dos versiones. |
 | Java | No hace falta instalarlo: MPS trae su propio JDK 21 |
 
-Descarga: https://www.jetbrains.com/mps/download/other.html (busca 2024.3.5, instalador para tu sistema operativo).
+Descarga: https://www.jetbrains.com/mps/download/ (2026.2) o https://www.jetbrains.com/mps/download/other.html (2024.3.5).
 
 ## 2. Abrir y compilar
 
 1. Clona el repo: `git clone https://github.com/Stevensup/dsl-notas-mps.git`
 2. Abre MPS 2024.3.5 → **File > Open…** → selecciona la carpeta `dsl-notas-mps` (la que contiene `.mps/`). Si pregunta si confías en el proyecto, di que sí.
 3. Espera a que termine de indexar (barra inferior).
-4. **Build > Rebuild Project**. Debe terminar sin errores. Esto genera el lenguaje, los modelos del sandbox y los tests.
+4. **Build > Rebuild Project**. Esto genera el lenguaje, los modelos del sandbox y los tests.
+   - Aparecerá el diálogo *Check Before Generation* con unos 14 errores en `notas.tests@tests / RazonadorNotasTest`. **Es normal:** son los errores que los tests esperan encontrar en los programas inválidos (aparecen marcados con `<check ... has error ...>`). Pulsa **Ignore Errors** y la generación continúa. Si no quieres que vuelva a salir, marca *Don't check models before generation*.
+   - Los avisos informativos "ConceptMethodCall moved from lang.smodel to lang.behavior" se pueden ignorar. Si MPS ofrece ejecutar migraciones, también se puede aceptar.
 
 ## 3. Qué mirar
 
@@ -83,10 +85,10 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 
 ## 5. Qué está verificado y qué no
 
-**Verificado** (MPS 2024.3.5 sin interfaz gráfica, en Linux):
+**Verificado** (MPS 2024.3.5 y 2026.2 sin interfaz gráfica, en Linux):
 - el proyecto compila completo (`BUILD SUCCESSFUL`);
 - los 24 tests pasan;
-- el *model checker* de MPS, ejecutado sin interfaz, no reporta errores en el lenguaje, en `validos` ni en los tests; los únicos errores son los que se esperan en `invalidos`;
+- el *model checker* de MPS, ejecutado sin interfaz, no reporta errores en el lenguaje ni en `validos`; los únicos errores son los que se esperan en `invalidos`;
 - los JSON generados son válidos y los valores calculados son correctos.
 
 **No verificado:** el proyecto nunca se abrió en la interfaz gráfica de MPS. Los editores, incluida la tabla, están definidos y compilan, pero no se ha visto cómo se ven ni cómo se editan. Puede que haga falta ajustar espacios, sangrías o el orden de las celdas. Si algo se ve raro, eso es lo primero que hay que revisar.
