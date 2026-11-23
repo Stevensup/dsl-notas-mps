@@ -38,6 +38,8 @@ solutions/notas.tests      tests con jetbrains.mps.lang.test
 - **Matematicas_Basicas**: varios prerrequisitos en forma de diamante (sin ciclo).
 
 ### Modelos inválidos (`notas.sandbox.invalidos`), deben salir en rojo
+
+Este modelo está marcado como *do not generate*, así que el Rebuild no lo genera y el chequeo previo a la generación no lo cuenta. Sus errores se ven al abrirlo en el editor o con clic derecho > **Check Model**. Son los errores que se esperan:
 - **Invalido_PesosNoSuman100**: Fisica I tiene tres cortes de 30 % (suman 90 %) y el Corte 1 tiene evaluaciones que suman 90 %.
 - **Invalido_CicloPrerrequisitos**: Algoritmos → Estructuras de Datos → Bases de Datos → Algoritmos. El razonador reporta el ciclo completo.
 - **Invalido_PlanillaYEscala**: nota 5.8 fuera de la escala, dimensiones de la tabla incorrectas, estudiante repetido y una columna que apunta a una evaluación de otra materia (error de *scoping*).
@@ -57,7 +59,7 @@ Fragmento real:
 ```
 
 ### Correr los tests
-Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 21 casos: anotaciones de error esperado sobre los modelos inválidos, y 6 tests del razonador (nota necesaria de Bruno, Diego imposible, Ana aprobada, pesos de PRG1, ciclo detectado, diamante sin ciclo).
+Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 24 casos: anotaciones de error esperado sobre los modelos inválidos, y 6 tests del razonador (nota necesaria de Bruno, Diego imposible, Ana aprobada, pesos de PRG1, ciclo detectado, diamante sin ciclo).
 
 > En la ejecución por línea de comandos, la primera corrida justo después de recompilar a veces falla con *ClassLoader ... disposed*. La segunda sale verde. Si te pasa en el IDE, vuelve a ejecutarlos.
 
@@ -83,7 +85,8 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 
 **Verificado** (MPS 2024.3.5 sin interfaz gráfica, en Linux):
 - el proyecto compila completo (`BUILD SUCCESSFUL`);
-- los 21 tests pasan;
+- los 24 tests pasan;
+- el *model checker* de MPS, ejecutado sin interfaz, no reporta errores en el lenguaje, en `validos` ni en los tests; los únicos errores son los que se esperan en `invalidos`;
 - los JSON generados son válidos y los valores calculados son correctos.
 
 **No verificado:** el proyecto nunca se abrió en la interfaz gráfica de MPS. Los editores, incluida la tabla, están definidos y compilan, pero no se ha visto cómo se ven ni cómo se editan. Puede que haga falta ajustar espacios, sangrías o el orden de las celdas. Si algo se ve raro, eso es lo primero que hay que revisar.
