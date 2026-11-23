@@ -91,7 +91,7 @@ Un prerrequisito es una **referencia** a otra materia del mismo programa. No es 
    - una **fila por estudiante** del programa;
    - todas las celdas en `-`, que significa pendiente.
 2. Para poner una nota, tienes tres caminos (cualquiera sirve):
-   - **Escribir encima:** haz clic en la celda `-`, bórrala con Backspace y escribe el número, por ejemplo `4.2`. Si el texto no se convierte solo, pulsa **Ctrl+Espacio** y elige la opción `4.2  nota`.
+   - **Escribir encima:** haz clic justo a la derecha del `-` y escribe el número, por ejemplo `4.5`. Al primer dígito el `-` se convierte en nota y sigues escribiendo. Si aparece una lista con `4.5  nota`, pulsa Enter o Escape.
    - **Ctrl+Espacio:** sobre el `-`, pulsa **Ctrl+Espacio**, elige **nota** y escribe el valor.
    - **⌥+Enter (Alt+Enter):** sobre el `-`, elige **Poner nota en esta celda**. Se pone la nota aprobatoria de la escala (3.0) y luego la cambias.
    Para devolver una nota a pendiente, pon el cursor sobre la nota, ⌥+Enter y **Dejar esta celda pendiente (-)**. No uses Delete sobre la celda: borrarla deja la fila con una celda menos (aparece el error de dimensiones).
