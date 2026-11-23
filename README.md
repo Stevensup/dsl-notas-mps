@@ -1,2 +1,89 @@
 # dsl-notas-mps
-DSL con razonador en JetBrains MPS para calcular y verificar notas universitarias (proyecto de Compiladores)
+
+Lenguaje de dominio específico (LDE) en **JetBrains MPS** para describir programas académicos, materias con cortes y evaluaciones ponderadas, y la planilla de notas de cada estudiante. Un **razonador** calcula el acumulado, la nota necesaria en lo pendiente y el estado del estudiante, y verifica la consistencia del plan (pesos que suman 100 %, ciclos de prerrequisitos, notas fuera de escala, planillas mal formadas). Un **generador TextGen** produce un reporte JSON.
+
+Proyecto del curso de Compiladores.
+
+## 1. Requisitos
+
+| Herramienta | Versión |
+|---|---|
+| JetBrains MPS | **2024.3.5** (es la versión con la que se compiló y probó; otras 2024.3.x deberían funcionar) |
+| Java | No hace falta instalarlo: MPS trae su propio JDK 21 |
+
+Descarga: https://www.jetbrains.com/mps/download/other.html (busca 2024.3.5, instalador para tu sistema operativo).
+
+## 2. Abrir y compilar
+
+1. Clona el repo: `git clone https://github.com/Stevensup/dsl-notas-mps.git`
+2. Abre MPS 2024.3.5 → **File > Open…** → selecciona la carpeta `dsl-notas-mps` (la que contiene `.mps/`). Si pregunta si confías en el proyecto, di que sí.
+3. Espera a que termine de indexar (barra inferior).
+4. **Build > Rebuild Project**. Debe terminar sin errores. Esto genera el lenguaje, los modelos del sandbox y los tests.
+
+## 3. Qué mirar
+
+En el panel **Project** (izquierda) verás tres módulos:
+
+```
+languages/notas            el lenguaje (estructura, editor, restricciones, typesystem, comportamiento=razonador, textGen)
+solutions/notas.sandbox    modelos de ejemplo
+   notas.sandbox.validos     3 programas válidos
+   notas.sandbox.invalidos   4 programas con errores a propósito
+solutions/notas.tests      tests con jetbrains.mps.lang.test
+```
+
+### Modelos válidos (`notas.sandbox.validos`)
+- **IngenieriaSistemas_2026_2**: Programacion I y II (II requiere I), 4 estudiantes. La planilla es una **tabla** (filas = estudiantes, columnas = evaluaciones, `-` = nota pendiente). El razonador muestra en el editor mensajes informativos y avisos por estudiante: Ana aprobada (4.08), Bruno en curso y necesita 4.39 en lo pendiente, Diego **imposible de aprobar** (necesitaría 6.49 sobre 5.0).
+- **Maestria_Seminario**: escala distinta y un solo corte.
+- **Matematicas_Basicas**: varios prerrequisitos en forma de diamante (sin ciclo).
+
+### Modelos inválidos (`notas.sandbox.invalidos`), deben salir en rojo
+- **Invalido_PesosNoSuman100**: Fisica I tiene tres cortes de 30 % (suman 90 %) y el Corte 1 tiene evaluaciones que suman 90 %.
+- **Invalido_CicloPrerrequisitos**: Algoritmos → Estructuras de Datos → Bases de Datos → Algoritmos. El razonador reporta el ciclo completo.
+- **Invalido_PlanillaYEscala**: nota 5.8 fuera de la escala, dimensiones de la tabla incorrectas, estudiante repetido y una columna que apunta a una evaluación de otra materia (error de *scoping*).
+- **Invalido_EscalaIncoherente**: escala de 0.0 a 5.0 con nota aprobatoria 6.0, que queda fuera del rango.
+
+Pasa el mouse sobre lo subrayado para leer el mensaje. No se implementaron correcciones rápidas (*quick fixes*), así que Alt+Enter no ofrece arreglos del lenguaje.
+
+### Ver el JSON generado
+- Clic derecho sobre un programa (raíz `ProgramaAcademico`) → **Preview Generated Text**, o
+- después del Rebuild, abre `solutions/notas.sandbox/source_gen/notas/sandbox/validos/*.json`.
+
+Fragmento real:
+```json
+{"estudiante": "Diego Mora", "documento": "1004",
+ "acumulado": 0.41, "porcentajeEvaluado": 60.0, "notaNecesariaEnLoPendiente": 6.49,
+ "estado": "IMPOSIBLE_APROBAR", "prerrequisitosNoAprobados": ""}
+```
+
+### Correr los tests
+Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 21 casos: anotaciones de error esperado sobre los modelos inválidos, y 6 tests del razonador (nota necesaria de Bruno, Diego imposible, Ana aprobada, pesos de PRG1, ciclo detectado, diamante sin ciclo).
+
+> En la ejecución por línea de comandos, la primera corrida justo después de recompilar a veces falla con *ClassLoader ... disposed*. La segunda sale verde. Si te pasa en el IDE, vuelve a ejecutarlos.
+
+## 4. Cómo cumple los requisitos del curso
+
+| Requisito | Dónde |
+|---|---|
+| 10–15+ conceptos con `extends` e interfaces | `structure`: ProgramaAcademico, Escala, Materia, Prerrequisito, Corte, Evaluacion (abstracta) y sus 5 subconceptos Parcial/Quiz/Taller/Proyecto/ExamenFinal, Estudiante, Planilla, ColumnaEvaluacion, FilaEstudiante, Celda (abstracta) con CeldaNota/CeldaPendiente; interfaces IPonderable e IReportable; tipo de dato NotaValor con expresión regular |
+| Proyección de tabla (`jetbrains.mps.lang.editor.table`) | `editor`: Planilla usa `CellModel_Table` + `XYCTableModel` |
+| Scoping en constraints | `constraints`: prerrequisitos solo de otras materias del programa, columnas solo con evaluaciones de la propia materia, filas solo con estudiantes declarados; validadores de peso (1–100) y créditos (0–12) |
+| Reglas de chequeo (typesystem) | `typesystem`: 7 reglas, errores, avisos e informativos |
+| Razonador | `behavior`: ponderación, acumulado, nota necesaria, estado, DFS para ciclos de prerrequisitos |
+| Generador / TextGen | `textGen`: reporte `.json` por programa |
+| 3 modelos válidos y 3 inválidos | sandbox (hay 4 inválidos) |
+| Tests `jetbrains.mps.lang.test` | `notas.tests` |
+
+### Relación con Teoría de la Computación
+- `NotaValor` es un **lenguaje regular** (`[0-9](\.[0-9]{1,2})?`) y lo reconoce un autómata finito.
+- Las restricciones de scoping son una **gramática sensible al contexto**: si una referencia es válida depende de dónde aparece.
+- Los prerrequisitos forman un **grafo dirigido**, y el razonador busca ciclos con DFS.
+
+## 5. Qué está verificado y qué no
+
+**Verificado** (MPS 2024.3.5 sin interfaz gráfica, en Linux):
+- el proyecto compila completo (`BUILD SUCCESSFUL`);
+- los 21 tests pasan;
+- los JSON generados son válidos y los valores calculados son correctos.
+
+**No verificado:** el proyecto nunca se abrió en la interfaz gráfica de MPS. Los editores, incluida la tabla, están definidos y compilan, pero no se ha visto cómo se ven ni cómo se editan. Puede que haga falta ajustar espacios, sangrías o el orden de las celdas. Si algo se ve raro, eso es lo primero que hay que revisar.

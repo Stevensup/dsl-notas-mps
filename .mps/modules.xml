@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="MPSProject">
+    <projectModules>
+      <modulePath path="$PROJECT_DIR$/languages/notas/notas.mpl" folder="lenguaje" />
+      <modulePath path="$PROJECT_DIR$/solutions/notas.sandbox/notas.sandbox.msd" folder="sandbox" />
+      <modulePath path="$PROJECT_DIR$/solutions/notas.tests/notas.tests.msd" folder="pruebas" />
+    </projectModules>
+  </component>
+</project>

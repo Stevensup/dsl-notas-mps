@@ -1,0 +1,13 @@
+# Artefactos generados por MPS
+source_gen/
+source_gen.caches/
+classes_gen/
+test_gen/
+test_gen.caches/
+*.caches/
+# Estado local del IDE
+.mps/workspace.xml
+.mps/*.iws
+out/
+*.iml
+.idea/
