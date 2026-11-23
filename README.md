@@ -65,6 +65,8 @@ Pon el cursor sobre el elemento y pulsa **Alt+Enter** (en Mac, **⌥+Enter**). A
 | Una nota | Llevar la nota al rango de la escala | Si la nota es mayor que el máximo (o menor que el mínimo), la cambia por ese límite. |
 | Una materia | Agregar un corte con examen final | Crea el corte, su examen final y la columna en la planilla (celdas "-"). |
 | Una materia en un ciclo | Romper el ciclo | Quita el prerrequisito que cierra el ciclo. |
+| Una celda "-" | Poner nota en esta celda | La cambia por una nota (la aprobatoria de la escala) para que escribas el valor. También puedes escribir el número directamente sobre el "-". |
+| Una celda con nota | Dejar esta celda pendiente (-) | Vuelve la celda a "-" sin romper las dimensiones de la planilla. |
 | El nombre de un estudiante en la planilla | Llenar lo pendiente con la nota necesaria para aprobar | Reemplaza sus "-" por la nota mínima que necesita (redondeada hacia arriba). Solo si está EN_CURSO. |
 | El nombre de un estudiante repetido | Quitar esta fila repetida | Borra la fila y sus celdas. |
 | La escala | Corregir la escala | Intercambia mínimo/máximo si están al revés y pone la aprobatoria en el 60 % del rango. |

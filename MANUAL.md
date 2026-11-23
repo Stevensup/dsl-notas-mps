@@ -90,7 +90,11 @@ Un prerrequisito es una **referencia** a otra materia del mismo programa. No es 
    - una **columna por evaluación**;
    - una **fila por estudiante** del programa;
    - todas las celdas en `-`, que significa pendiente.
-2. Para poner una nota, haz clic en la celda `-`, pulsa **Ctrl+Espacio** y elige **CeldaNota** (o escribe directamente el número si MPS lo ofrece). Luego escribe la nota, por ejemplo `4.2`.
+2. Para poner una nota, tienes tres caminos (cualquiera sirve):
+   - **Escribir encima:** haz clic en la celda `-`, bórrala con Backspace y escribe el número, por ejemplo `4.2`. Si el texto no se convierte solo, pulsa **Ctrl+Espacio** y elige la opción `4.2  nota`.
+   - **Ctrl+Espacio:** sobre el `-`, pulsa **Ctrl+Espacio**, elige **nota** y escribe el valor.
+   - **⌥+Enter (Alt+Enter):** sobre el `-`, elige **Poner nota en esta celda**. Se pone la nota aprobatoria de la escala (3.0) y luego la cambias.
+   Para devolver una nota a pendiente, pon el cursor sobre la nota, ⌥+Enter y **Dejar esta celda pendiente (-)**. No uses Delete sobre la celda: borrarla deja la fila con una celda menos (aparece el error de dimensiones).
 3. Para volver a dejarla pendiente, selecciona la nota y elige `-` (CeldaPendiente) con Ctrl+Espacio.
 4. Si después agregas estudiantes al programa: **⌥+Enter → Agregar a la planilla los estudiantes que faltan**.
 5. Si la tabla queda descuadrada (faltan o sobran celdas): **⌥+Enter → Completar la planilla con celdas pendientes**.
@@ -132,6 +136,8 @@ Pasa el mouse sobre lo subrayado para leer el mensaje. La lista completa sale co
 | Corte o evaluación | Repartir los pesos de las evaluaciones | si no suman 100 |
 | Planilla (cualquier celda) | Agregar a la planilla los estudiantes que faltan | siempre |
 | Planilla (cualquier celda) | Completar la planilla con celdas pendientes | si la tabla está descuadrada |
+| Celda `-` | Poner nota en esta celda (luego escribe el valor) | siempre |
+| Celda con nota | Dejar esta celda pendiente (-) | siempre |
 | Nombre del estudiante en la fila | Llenar lo pendiente con la nota necesaria para aprobar | si está EN_CURSO |
 | Nombre del estudiante en la fila | Quitar esta fila repetida | si el estudiante ya tiene otra fila |
 | Una nota | Llevar la nota al rango de la escala | siempre |
