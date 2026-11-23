@@ -138,6 +138,9 @@
         <child id="1237721435807" name="elementType" index="j_rdR" />
       </concept>
       <concept id="1160612413312" name="jetbrains.mps.baseLanguage.collections.structure.AddElementOperation" flags="nn" index="zu4z8" />
+      <concept id="1201306600024" name="jetbrains.mps.baseLanguage.collections.structure.ContainsKeyOperation" flags="nn" index="1cIQy">
+        <child id="1201654602639" name="key" index="K3WfQ" />
+      </concept>
       <concept id="1172254888721" name="jetbrains.mps.baseLanguage.collections.structure.ContainsOperation" flags="nn" index="3i6TF" />
       <concept id="1153943597977" name="jetbrains.mps.baseLanguage.collections.structure.ForEachStatement" flags="nn" index="gYXMt">
         <child id="1153944400369" name="variable" index="Ui8om" />
@@ -150,6 +153,10 @@
       <concept id="1162934736510" name="jetbrains.mps.baseLanguage.collections.structure.GetElementOperation" flags="nn" index="UfX0l" />
       <concept id="1171391069720" name="jetbrains.mps.baseLanguage.collections.structure.GetIndexOfOperation" flags="nn" index="CPlt9" />
       <concept id="1162935959151" name="jetbrains.mps.baseLanguage.collections.structure.GetSizeOperation" flags="nn" index="XXuU9" />
+      <concept id="1197686869805" name="jetbrains.mps.baseLanguage.collections.structure.HashMapCreator" flags="nn" index="OyyBc">
+        <child id="1197687026896" name="keyType" index="wRUzN" />
+        <child id="1197687035757" name="valueType" index="Ateky" />
+      </concept>
       <concept id="1226516258405" name="jetbrains.mps.baseLanguage.collections.structure.HashSetCreator" flags="nn" index="3t$TZ" />
       <concept id="1225621920911" name="jetbrains.mps.baseLanguage.collections.structure.InsertElementOperation" flags="nn" index="rSIr$">
         <child id="1225621960341" name="index" index="Ge3xW" />
@@ -158,6 +165,14 @@
       <concept id="1160600644654" name="jetbrains.mps.baseLanguage.collections.structure.ListCreatorWithInit" flags="nn" index="ge8Gy" />
       <concept id="1151688443754" name="jetbrains.mps.baseLanguage.collections.structure.ListType" flags="in" index="Oig7t">
         <child id="1151688676805" name="elementType" index="mcNoy" />
+      </concept>
+      <concept id="1197932370469" name="jetbrains.mps.baseLanguage.collections.structure.MapElement" flags="nn" index="t0kz9">
+        <child id="1197932505799" name="map" index="pBLok" />
+        <child id="1197932525128" name="key" index="8lKiz" />
+      </concept>
+      <concept id="1197683403723" name="jetbrains.mps.baseLanguage.collections.structure.MapType" flags="in" index="O1pro">
+        <child id="1197683466920" name="keyType" index="jkGxR" />
+        <child id="1197683475734" name="valueType" index="_0Pg5" />
       </concept>
       <concept id="1227022196108" name="jetbrains.mps.baseLanguage.collections.structure.RemoveAtElementOperation" flags="nn" index="Efl9B">
         <child id="1227022274197" name="index" index="uo2uz" />
@@ -1853,7 +1868,7 @@
               <ref role="tYG_9" node="2MVClwxnSjc" resolve="planilla" />
             </node>
             <node concept="C9G3Z" id="2FH$rQTqHcl" role="Qclyd">
-              <ref role="Ky0ZG" node="1Y26GYPBt7I" resolve="agregarEstudiantesFaltantes" />
+              <ref role="Ky0ZG" node="2ZDbXhLyryf" resolve="agregarEstudiantesFaltantes" />
             </node>
           </node>
         </node>
@@ -2360,189 +2375,509 @@
         </node>
       </node>
     </node>
-  </node>
-  <node concept="Q5jrx" id="26O0VvzlwW1">
-    <ref role="u2ksG" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
-    <node concept="s$Jk9" id="17BDiKIDT5y" role="lfAjS">
-      <node concept="7jy7j" id="2AnxEct2S5I" role="aBAY7" />
+    <node concept="rUUhP" id="26O0VvzlwW1" role="qn6II">
+      <property role="6I4aa" value="aprobadaPor" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="17BDiKIDT5y" role="16lMp" />
+      <node concept="cfKbg" id="2AnxEct2S5I" role="J$wLh" />
+      <node concept="3OnFF" id="3W2kBvDXzF8" role="W$erc">
+        <property role="6I4aa" value="estudiante" />
+        <node concept="bnVA6" id="33FNFUcWcou" role="nFu$x">
+          <ref role="wRAYj" to="gl9SH:3hHgB3WKwGn" resolve="Estudiante" />
+        </node>
+      </node>
+      <node concept="7jy7j" id="1lSDO4VV3Kr" role="qcTMg">
+        <node concept="WF6E$" id="18o30muGDBp" role="SvvUg">
+          <node concept="PBK9_" id="3P0I5UKHK1t" role="7$h09">
+            <property role="6I4aa" value="fila" />
+            <node concept="bnVA6" id="1KVKdczjcIn" role="nFu$x">
+              <ref role="wRAYj" to="gl9SH:1g3r7Q7Ut8w" resolve="FilaEstudiante" />
+            </node>
+            <node concept="b2w3j" id="2zzVo__Of43" role="jy1fo">
+              <node concept="F3eBN" id="1zNyypKQBsJ" role="ejez" />
+              <node concept="C9G3Z" id="306LBOCuLm0" role="Qclyd">
+                <ref role="Ky0ZG" node="3Gl6eJlI_2I" resolve="filaDe" />
+                <node concept="lRVU3" id="1MFgNRRYn2I" role="i5VtH">
+                  <ref role="tYG_9" node="3W2kBvDXzF8" resolve="estudiante" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="3M$npltJqZ1" role="SvvUg">
+          <node concept="y7zDR" id="3sfpOqECVDT" role="J77PG">
+            <node concept="3GFHx" id="1XyCicjqJIX" role="Pi$1Y">
+              <node concept="lRVU3" id="280oOa3qtRn" role="Pi$1Y">
+                <ref role="tYG_9" node="3P0I5UKHK1t" resolve="fila" />
+              </node>
+              <node concept="nwJmh" id="1KTTetXjihR" role="NEZhs" />
+            </node>
+            <node concept="b2w3j" id="2PY41o2GDXH" role="NEZhs">
+              <node concept="lRVU3" id="26$8Q4gSiW2" role="ejez">
+                <ref role="tYG_9" node="3P0I5UKHK1t" resolve="fila" />
+              </node>
+              <node concept="C9G3Z" id="17XdD3PRpeE" role="Qclyd">
+                <ref role="Ky0ZG" node="3eLiByrBrVh" resolve="aprobada" />
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
     </node>
-    <node concept="rUUhP" id="3W2kBvDXzF8" role="qn6II">
+    <node concept="rUUhP" id="2jvCiseckzh" role="qn6II">
+      <property role="6I4aa" value="alcanzable" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="2zpvuRDy0Pg" role="16lMp" />
+      <node concept="cfKbg" id="2mA1OVMvZsh" role="J$wLh" />
+      <node concept="7jy7j" id="2kzRX8MoIZF" role="qcTMg">
+        <node concept="WF6E$" id="3nSwqyw8INE" role="SvvUg">
+          <node concept="PBK9_" id="2JmadrFqbQX" role="7$h09">
+            <property role="6I4aa" value="programa" />
+            <node concept="bnVA6" id="1O2ByumfhMc" role="nFu$x">
+              <ref role="wRAYj" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
+            </node>
+            <node concept="b2w3j" id="38xOMmmgDpB" role="jy1fo">
+              <node concept="F3eBN" id="319mhyFN0aJ" role="ejez" />
+              <node concept="5m1LJ" id="1uQ_7nvAarP" role="Qclyd">
+                <node concept="ravOK" id="30WpXnDsBHD" role="EsEvE">
+                  <node concept="oLUAB" id="2f6ROrTAZgC" role="TWqAL">
+                    <ref role="5lETD" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Idqzc" id="3vOV4mnfO06" role="SvvUg">
+          <node concept="OYXHK" id="1cPNDfgEmus" role="edSj1">
+            <node concept="lRVU3" id="243hMoi09px" role="Pi$1Y">
+              <ref role="tYG_9" node="2JmadrFqbQX" resolve="programa" />
+            </node>
+            <node concept="nwJmh" id="266beTjgGl1" role="NEZhs" />
+          </node>
+          <node concept="7jy7j" id="2IfVnCVhL5L" role="AxgVc">
+            <node concept="Dq0gV" id="3hZI7gLhIUM" role="SvvUg">
+              <node concept="NkNIj" id="11LDMqh8g3q" role="J77PG">
+                <property role="uUIRV" value="true" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="20rM_BZ$12S" role="SvvUg">
+          <node concept="UWv4a" id="3jRc9Is$H6a" role="J77PG">
+            <node concept="b2w3j" id="3GwXUaSgTwk" role="kF_Tg">
+              <node concept="b2w3j" id="1hkCRc14ONN" role="ejez">
+                <node concept="lRVU3" id="1kNb8lZq78N" role="ejez">
+                  <ref role="tYG_9" node="2JmadrFqbQX" resolve="programa" />
+                </node>
+                <node concept="C9G3Z" id="2P7xtLPH9gc" role="Qclyd">
+                  <ref role="Ky0ZG" node="2CwNlJ3s$5s" resolve="inalcanzables" />
+                </node>
+              </node>
+              <node concept="3i6TF" id="1mjEV0CIYLy" role="Qclyd">
+                <node concept="F3eBN" id="1efqqLCTdnu" role="ubSoj" />
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="rUUhP" id="1u0389Oi9YS" role="qn6II">
+      <property role="6I4aa" value="bloqueadaPor" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="3GEEr3rAkJT" role="16lMp" />
+      <node concept="yQL2B" id="1ufoM508G1h" role="J$wLh" />
+      <node concept="7jy7j" id="3L17Jjbgb3d" role="qcTMg">
+        <node concept="WF6E$" id="3FZDQjrXjlr" role="SvvUg">
+          <node concept="PBK9_" id="1W008UX35MV" role="7$h09">
+            <property role="6I4aa" value="txt" />
+            <node concept="yQL2B" id="3$bH6iQ01pk" role="nFu$x" />
+            <node concept="bWK5L" id="1SQVfWH7aPY" role="jy1fo">
+              <property role="isHXV" value="" />
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="2r3m4XdYKZ7" role="SvvUg">
+          <node concept="8WhjB" id="1R5x5WkvC$G" role="Ui8om">
+            <property role="6I4aa" value="p" />
+          </node>
+          <node concept="b2w3j" id="2d8IrBjYxKj" role="e84QG">
+            <node concept="F3eBN" id="1Y7ycZKcfzz" role="ejez" />
+            <node concept="cuDod" id="14bxKpBeVU9" role="Qclyd">
+              <ref role="GsZhQ" to="gl9SH:2DYzZH3mAHV" resolve="prerrequisitos" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="1IGsex6$70P" role="GFZTD">
+            <node concept="Idqzc" id="11r1sWZRh2G" role="SvvUg">
+              <node concept="y7zDR" id="3Kx8cmcvTRD" role="edSj1">
+                <node concept="3GFHx" id="3ThQJhJ6UQG" role="Pi$1Y">
+                  <node concept="b2w3j" id="1kUptsxzL7f" role="Pi$1Y">
+                    <node concept="RwDTr" id="1GcJjxcthb9" role="ejez">
+                      <ref role="E9AIj" node="1R5x5WkvC$G" resolve="p" />
+                    </node>
+                    <node concept="uzYYI" id="2d1OVRsGH3p" role="Qclyd">
+                      <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                    </node>
+                  </node>
+                  <node concept="nwJmh" id="1IxcfP3Im1b" role="NEZhs" />
+                </node>
+                <node concept="UWv4a" id="34HYIhU02s3" role="NEZhs">
+                  <node concept="b2w3j" id="1DUUtQa0fAY" role="kF_Tg">
+                    <node concept="b2w3j" id="2mAl8OWSWOh" role="ejez">
+                      <node concept="RwDTr" id="19Bu_tEJVpb" role="ejez">
+                        <ref role="E9AIj" node="1R5x5WkvC$G" resolve="p" />
+                      </node>
+                      <node concept="uzYYI" id="38t4iWjRP9a" role="Qclyd">
+                        <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                      </node>
+                    </node>
+                    <node concept="C9G3Z" id="3p$utCkeTc2" role="Qclyd">
+                      <ref role="Ky0ZG" node="2jvCiseckzh" resolve="alcanzable" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node concept="7jy7j" id="1ht_j4l$JBy" role="AxgVc">
+                <node concept="Idqzc" id="1Vz3bXd$qhX" role="SvvUg">
+                  <node concept="3GFHx" id="2PZhZIYSXJe" role="edSj1">
+                    <node concept="lRVU3" id="2_9fHFheY0O" role="Pi$1Y">
+                      <ref role="tYG_9" node="1W008UX35MV" resolve="txt" />
+                    </node>
+                    <node concept="bWK5L" id="38Yhdp4I3Jk" role="NEZhs">
+                      <property role="isHXV" value="" />
+                    </node>
+                  </node>
+                  <node concept="7jy7j" id="3UO3Vb2vRUN" role="AxgVc">
+                    <node concept="EByE_" id="3XHXmjgDm_n" role="SvvUg">
+                      <node concept="Z6ejp" id="3th9hO0UxF$" role="1kiT$">
+                        <node concept="lRVU3" id="2yMHB68VGpj" role="9N7ZC">
+                          <ref role="tYG_9" node="1W008UX35MV" resolve="txt" />
+                        </node>
+                        <node concept="bWK5L" id="1yT$w5yZTvC" role="XU_x$">
+                          <property role="isHXV" value=", " />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <node concept="EByE_" id="3Q5M2lU4qPT" role="SvvUg">
+                  <node concept="Z6ejp" id="1HI3qpAW63I" role="1kiT$">
+                    <node concept="lRVU3" id="3nWp30xq8VE" role="9N7ZC">
+                      <ref role="tYG_9" node="1W008UX35MV" resolve="txt" />
+                    </node>
+                    <node concept="b2w3j" id="3JlSbKSRGK1" role="XU_x$">
+                      <node concept="b2w3j" id="2mTJjcgRXwi" role="ejez">
+                        <node concept="RwDTr" id="38_rFhbEyvp" role="ejez">
+                          <ref role="E9AIj" node="1R5x5WkvC$G" resolve="p" />
+                        </node>
+                        <node concept="uzYYI" id="34Z4gEvB74M" role="Qclyd">
+                          <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                        </node>
+                      </node>
+                      <node concept="Y$6ee" id="2fYHKcTykTx" role="Qclyd">
+                        <ref role="hcRSv" to="zG3H6:h0TrG11" resolve="name" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="3n_eZxYSqo3" role="SvvUg">
+          <node concept="lRVU3" id="2LX9bbJWSLi" role="J77PG">
+            <ref role="tYG_9" node="1W008UX35MV" resolve="txt" />
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="rUUhP" id="1aOZjW3j02d" role="qn6II">
+      <property role="6I4aa" value="quitarPrerrequisitosInalcanzables" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="1jHbE$447Y4" role="16lMp" />
+      <node concept="bc3qA" id="1$SPSZoIs2Z" role="J$wLh" />
+      <node concept="7jy7j" id="2kGbNGXjdM3" role="qcTMg">
+        <node concept="WF6E$" id="2hbJyVO3p7L" role="SvvUg">
+          <node concept="PBK9_" id="3ebBQ03evJW" role="7$h09">
+            <property role="6I4aa" value="aQuitar" />
+            <node concept="Oig7t" id="2AKMTxcmM_M" role="nFu$x">
+              <node concept="bnVA6" id="3YWLJRzoOgA" role="mcNoy">
+                <ref role="wRAYj" to="gl9SH:1a30qMJcX5u" resolve="Prerrequisito" />
+              </node>
+            </node>
+            <node concept="Uo8BG" id="1JLn9H1S6MH" role="jy1fo">
+              <node concept="ge8Gy" id="2hDvgJUK4M_" role="FRp8l">
+                <node concept="bnVA6" id="1z835tjWZLx" role="j_rdR">
+                  <ref role="wRAYj" to="gl9SH:1a30qMJcX5u" resolve="Prerrequisito" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="1Iaxk3Kh1lQ" role="SvvUg">
+          <node concept="8WhjB" id="2MWmKlaXIhN" role="Ui8om">
+            <property role="6I4aa" value="p" />
+          </node>
+          <node concept="b2w3j" id="1GIPXqvW$Z4" role="e84QG">
+            <node concept="F3eBN" id="3_czoprNpt1" role="ejez" />
+            <node concept="cuDod" id="3jrhG3KU0Qa" role="Qclyd">
+              <ref role="GsZhQ" to="gl9SH:2DYzZH3mAHV" resolve="prerrequisitos" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="1Q7h70QN2N0" role="GFZTD">
+            <node concept="Idqzc" id="1Y26GYPBt7I" role="SvvUg">
+              <node concept="cQWaC" id="2fn8RTnFruP" role="edSj1">
+                <node concept="OYXHK" id="3pxc35rf4Lq" role="Pi$1Y">
+                  <node concept="b2w3j" id="2x6l5ltAD7l" role="Pi$1Y">
+                    <node concept="RwDTr" id="1yE0fAWwK1g" role="ejez">
+                      <ref role="E9AIj" node="2MWmKlaXIhN" resolve="p" />
+                    </node>
+                    <node concept="uzYYI" id="3_njxyoLGDD" role="Qclyd">
+                      <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                    </node>
+                  </node>
+                  <node concept="nwJmh" id="1tUsvoPsIfQ" role="NEZhs" />
+                </node>
+                <node concept="UWv4a" id="10WKbSrYtZP" role="NEZhs">
+                  <node concept="b2w3j" id="3y8Lad1wzOA" role="kF_Tg">
+                    <node concept="b2w3j" id="1hSrEJb7tHb" role="ejez">
+                      <node concept="RwDTr" id="1_9PCR5ove_" role="ejez">
+                        <ref role="E9AIj" node="2MWmKlaXIhN" resolve="p" />
+                      </node>
+                      <node concept="uzYYI" id="1ObR4j5J90q" role="Qclyd">
+                        <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                      </node>
+                    </node>
+                    <node concept="C9G3Z" id="33PLrmfaVeu" role="Qclyd">
+                      <ref role="Ky0ZG" node="2jvCiseckzh" resolve="alcanzable" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node concept="7jy7j" id="1sXCKiTd55_" role="AxgVc">
+                <node concept="EByE_" id="2xidUGqg0_P" role="SvvUg">
+                  <node concept="b2w3j" id="1hsUoeNrZd$" role="1kiT$">
+                    <node concept="lRVU3" id="32wMvyWBXD3" role="ejez">
+                      <ref role="tYG_9" node="3ebBQ03evJW" resolve="aQuitar" />
+                    </node>
+                    <node concept="zu4z8" id="1gfwY5ZwmPf" role="Qclyd">
+                      <node concept="RwDTr" id="3wZrZR7$DsY" role="ubSoj">
+                        <ref role="E9AIj" node="2MWmKlaXIhN" resolve="p" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="1Ud_QHmLUfz" role="SvvUg">
+          <node concept="8WhjB" id="1Z5pfu4o3SG" role="Ui8om">
+            <property role="6I4aa" value="p" />
+          </node>
+          <node concept="lRVU3" id="3eUjPw45bp_" role="e84QG">
+            <ref role="tYG_9" node="3ebBQ03evJW" resolve="aQuitar" />
+          </node>
+          <node concept="7jy7j" id="3rWKvqvxvpy" role="GFZTD">
+            <node concept="EByE_" id="1viDg9kknMf" role="SvvUg">
+              <node concept="b2w3j" id="1LVdfBmhwxk" role="1kiT$">
+                <node concept="RwDTr" id="37U6pbY2_Vf" role="ejez">
+                  <ref role="E9AIj" node="1Z5pfu4o3SG" resolve="p" />
+                </node>
+                <node concept="h4rK5" id="1Oo5MXUbf9y" role="Qclyd" />
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+  <node concept="Q5jrx" id="3l1p0dWJYVk">
+    <ref role="u2ksG" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
+    <node concept="s$Jk9" id="2uLoHKdp6vs" role="lfAjS">
+      <node concept="7jy7j" id="3Hol$mbTS4o" role="aBAY7" />
+    </node>
+    <node concept="rUUhP" id="1VaYbJAOmYN" role="qn6II">
       <property role="6I4aa" value="celda" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="33FNFUcWcou" role="16lMp" />
-      <node concept="bnVA6" id="1lSDO4VV3Kr" role="J$wLh">
+      <node concept="m8XgE" id="1NIaC4qVqLU" role="16lMp" />
+      <node concept="bnVA6" id="1g7Zb7x8i07" role="J$wLh">
         <ref role="wRAYj" to="gl9SH:2BQgNe4ewD_" resolve="Celda" />
       </node>
-      <node concept="3OnFF" id="18o30muGDBp" role="W$erc">
+      <node concept="3OnFF" id="1usT$vdeTgy" role="W$erc">
         <property role="6I4aa" value="fila" />
-        <node concept="tRK3V" id="3P0I5UKHK1t" role="nFu$x" />
+        <node concept="tRK3V" id="2xzn4CQpGTJ" role="nFu$x" />
       </node>
-      <node concept="3OnFF" id="1KVKdczjcIn" role="W$erc">
+      <node concept="3OnFF" id="2aOs1fJ3jAU" role="W$erc">
         <property role="6I4aa" value="columna" />
-        <node concept="tRK3V" id="2zzVo__Of43" role="nFu$x" />
+        <node concept="tRK3V" id="1ob0io5S29o" role="nFu$x" />
       </node>
-      <node concept="7jy7j" id="1zNyypKQBsJ" role="qcTMg">
-        <node concept="WF6E$" id="306LBOCuLm0" role="SvvUg">
-          <node concept="PBK9_" id="1MFgNRRYn2I" role="7$h09">
+      <node concept="7jy7j" id="2JACbmOSBU5" role="qcTMg">
+        <node concept="WF6E$" id="12C9t5JyW4m" role="SvvUg">
+          <node concept="PBK9_" id="3WFQmrut$wO" role="7$h09">
             <property role="6I4aa" value="idx" />
-            <node concept="tRK3V" id="3M$npltJqZ1" role="nFu$x" />
-            <node concept="IUIQh" id="3sfpOqECVDT" role="jy1fo">
-              <node concept="TjY_3" id="1XyCicjqJIX" role="Pi$1Y">
-                <node concept="lRVU3" id="280oOa3qtRn" role="Pi$1Y">
-                  <ref role="tYG_9" node="18o30muGDBp" resolve="fila" />
+            <node concept="tRK3V" id="2VDxIDSJSfn" role="nFu$x" />
+            <node concept="IUIQh" id="3ldkmc$18l6" role="jy1fo">
+              <node concept="TjY_3" id="2uC8GhrOnuC" role="Pi$1Y">
+                <node concept="lRVU3" id="1Q6HjGoVr2H" role="Pi$1Y">
+                  <ref role="tYG_9" node="1usT$vdeTgy" resolve="fila" />
                 </node>
-                <node concept="b2w3j" id="1KTTetXjihR" role="NEZhs">
-                  <node concept="b2w3j" id="2PY41o2GDXH" role="ejez">
-                    <node concept="F3eBN" id="26$8Q4gSiW2" role="ejez" />
-                    <node concept="cuDod" id="17XdD3PRpeE" role="Qclyd">
+                <node concept="b2w3j" id="1dSheWwZEnN" role="NEZhs">
+                  <node concept="b2w3j" id="35JRgh4qPUg" role="ejez">
+                    <node concept="F3eBN" id="1rpSzt8iSCM" role="ejez" />
+                    <node concept="cuDod" id="3tK7CklhLHL" role="Qclyd">
                       <ref role="GsZhQ" to="gl9SH:2l$9luJhJvK" resolve="columnas" />
                     </node>
                   </node>
-                  <node concept="XXuU9" id="2jvCiseckzh" role="Qclyd" />
+                  <node concept="XXuU9" id="3oexrto088E" role="Qclyd" />
                 </node>
               </node>
-              <node concept="lRVU3" id="2zpvuRDy0Pg" role="NEZhs">
-                <ref role="tYG_9" node="1KVKdczjcIn" resolve="columna" />
+              <node concept="lRVU3" id="24ylcfrnW0m" role="NEZhs">
+                <ref role="tYG_9" node="2aOs1fJ3jAU" resolve="columna" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="2mA1OVMvZsh" role="SvvUg">
-          <node concept="bLogF" id="2kzRX8MoIZF" role="edSj1">
-            <node concept="lRVU3" id="3nSwqyw8INE" role="Pi$1Y">
-              <ref role="tYG_9" node="1MFgNRRYn2I" resolve="idx" />
+        <node concept="Idqzc" id="21PTMXlYE1k" role="SvvUg">
+          <node concept="bLogF" id="3FbmAehixVl" role="edSj1">
+            <node concept="lRVU3" id="2RrrNl2IQ3V" role="Pi$1Y">
+              <ref role="tYG_9" node="3WFQmrut$wO" resolve="idx" />
             </node>
-            <node concept="b2w3j" id="2JmadrFqbQX" role="NEZhs">
-              <node concept="b2w3j" id="1O2ByumfhMc" role="ejez">
-                <node concept="F3eBN" id="38xOMmmgDpB" role="ejez" />
-                <node concept="cuDod" id="319mhyFN0aJ" role="Qclyd">
+            <node concept="b2w3j" id="2asPb$YXa33" role="NEZhs">
+              <node concept="b2w3j" id="3mIRBmXFCzH" role="ejez">
+                <node concept="F3eBN" id="3hXGeFaXO3M" role="ejez" />
+                <node concept="cuDod" id="2qPeoWR3NMn" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:1HGjq$gNigi" resolve="celdas" />
                 </node>
               </node>
-              <node concept="XXuU9" id="1uQ_7nvAarP" role="Qclyd" />
+              <node concept="XXuU9" id="1L5i$MH02P6" role="Qclyd" />
             </node>
           </node>
-          <node concept="7jy7j" id="30WpXnDsBHD" role="AxgVc">
-            <node concept="Dq0gV" id="2f6ROrTAZgC" role="SvvUg">
-              <node concept="nwJmh" id="3vOV4mnfO06" role="J77PG" />
+          <node concept="7jy7j" id="1DUC80OlnAa" role="AxgVc">
+            <node concept="Dq0gV" id="20g_VNh8qpd" role="SvvUg">
+              <node concept="nwJmh" id="21LAkMVy7FX" role="J77PG" />
             </node>
           </node>
         </node>
-        <node concept="Dq0gV" id="1cPNDfgEmus" role="SvvUg">
-          <node concept="b2w3j" id="243hMoi09px" role="J77PG">
-            <node concept="b2w3j" id="266beTjgGl1" role="ejez">
-              <node concept="F3eBN" id="2IfVnCVhL5L" role="ejez" />
-              <node concept="cuDod" id="3hZI7gLhIUM" role="Qclyd">
+        <node concept="Dq0gV" id="2$xKWfdEcSo" role="SvvUg">
+          <node concept="b2w3j" id="1JHS6lsffbh" role="J77PG">
+            <node concept="b2w3j" id="1aB1GJMysTg" role="ejez">
+              <node concept="F3eBN" id="1tGoDooXtQt" role="ejez" />
+              <node concept="cuDod" id="1Zja8jxYH86" role="Qclyd">
                 <ref role="GsZhQ" to="gl9SH:1HGjq$gNigi" resolve="celdas" />
               </node>
             </node>
-            <node concept="UfX0l" id="11LDMqh8g3q" role="Qclyd">
-              <node concept="lRVU3" id="20rM_BZ$12S" role="ubSoj">
-                <ref role="tYG_9" node="1MFgNRRYn2I" resolve="idx" />
+            <node concept="UfX0l" id="1jM2UmKXYoc" role="Qclyd">
+              <node concept="lRVU3" id="38XCPfkslZC" role="ubSoj">
+                <ref role="tYG_9" node="3WFQmrut$wO" resolve="idx" />
               </node>
             </node>
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="3jRc9Is$H6a" role="qn6II">
+    <node concept="rUUhP" id="1GqpJ6$beS8" role="qn6II">
       <property role="6I4aa" value="celdasEsperadas" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="3GwXUaSgTwk" role="16lMp" />
-      <node concept="tRK3V" id="1hkCRc14ONN" role="J$wLh" />
-      <node concept="7jy7j" id="1kNb8lZq78N" role="qcTMg">
-        <node concept="Dq0gV" id="2P7xtLPH9gc" role="SvvUg">
-          <node concept="TjY_3" id="1mjEV0CIYLy" role="J77PG">
-            <node concept="b2w3j" id="1efqqLCTdnu" role="Pi$1Y">
-              <node concept="b2w3j" id="1u0389Oi9YS" role="ejez">
-                <node concept="F3eBN" id="3GEEr3rAkJT" role="ejez" />
-                <node concept="cuDod" id="1ufoM508G1h" role="Qclyd">
+      <node concept="m8XgE" id="3mrKtjHYUSq" role="16lMp" />
+      <node concept="tRK3V" id="2$0pEiLEbdP" role="J$wLh" />
+      <node concept="7jy7j" id="3$PfyJ6i0J8" role="qcTMg">
+        <node concept="Dq0gV" id="23rV372$35x" role="SvvUg">
+          <node concept="TjY_3" id="3gy8uhjDnMD" role="J77PG">
+            <node concept="b2w3j" id="13o_rZU1KLU" role="Pi$1Y">
+              <node concept="b2w3j" id="2V77Ki03mG_" role="ejez">
+                <node concept="F3eBN" id="3XQzOd_wYG8" role="ejez" />
+                <node concept="cuDod" id="2DpfdJn4RuH" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:3S2n52NNKkk" resolve="filas" />
                 </node>
               </node>
-              <node concept="XXuU9" id="3L17Jjbgb3d" role="Qclyd" />
+              <node concept="XXuU9" id="19ZDdDZhqBs" role="Qclyd" />
             </node>
-            <node concept="b2w3j" id="3FZDQjrXjlr" role="NEZhs">
-              <node concept="b2w3j" id="1W008UX35MV" role="ejez">
-                <node concept="F3eBN" id="3$bH6iQ01pk" role="ejez" />
-                <node concept="cuDod" id="1SQVfWH7aPY" role="Qclyd">
+            <node concept="b2w3j" id="3aaeL0Ied3H" role="NEZhs">
+              <node concept="b2w3j" id="1OB7sx5oUwd" role="ejez">
+                <node concept="F3eBN" id="3d35kl7HRwM" role="ejez" />
+                <node concept="cuDod" id="3L2kjCJ4FAs" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:2l$9luJhJvK" resolve="columnas" />
                 </node>
               </node>
-              <node concept="XXuU9" id="2r3m4XdYKZ7" role="Qclyd" />
+              <node concept="XXuU9" id="3QmIO0s67eb" role="Qclyd" />
             </node>
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="1R5x5WkvC$G" role="qn6II">
+    <node concept="rUUhP" id="1txktZo0kBC" role="qn6II">
       <property role="6I4aa" value="dimensionesValidas" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="2d8IrBjYxKj" role="16lMp" />
-      <node concept="cfKbg" id="1Y7ycZKcfzz" role="J$wLh" />
-      <node concept="7jy7j" id="14bxKpBeVU9" role="qcTMg">
-        <node concept="Dq0gV" id="1IGsex6$70P" role="SvvUg">
-          <node concept="OYXHK" id="11r1sWZRh2G" role="J77PG">
-            <node concept="b2w3j" id="3Kx8cmcvTRD" role="Pi$1Y">
-              <node concept="b2w3j" id="3ThQJhJ6UQG" role="ejez">
-                <node concept="F3eBN" id="1kUptsxzL7f" role="ejez" />
-                <node concept="cuDod" id="1GcJjxcthb9" role="Qclyd">
+      <node concept="m8XgE" id="3IHr85YdeI6" role="16lMp" />
+      <node concept="cfKbg" id="30vQO8Tr09w" role="J$wLh" />
+      <node concept="7jy7j" id="1WjeIXunyRe" role="qcTMg">
+        <node concept="Dq0gV" id="2F1qaBQrBdN" role="SvvUg">
+          <node concept="OYXHK" id="2u4fV6rBOJP" role="J77PG">
+            <node concept="b2w3j" id="1RGJpd3RyRX" role="Pi$1Y">
+              <node concept="b2w3j" id="34Xx$$Pf0Sv" role="ejez">
+                <node concept="F3eBN" id="2UdGcTYShGq" role="ejez" />
+                <node concept="cuDod" id="129mkZzrgSA" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:1HGjq$gNigi" resolve="celdas" />
                 </node>
               </node>
-              <node concept="XXuU9" id="2d1OVRsGH3p" role="Qclyd" />
+              <node concept="XXuU9" id="2DUhpwGLi9h" role="Qclyd" />
             </node>
-            <node concept="b2w3j" id="1IxcfP3Im1b" role="NEZhs">
-              <node concept="F3eBN" id="34HYIhU02s3" role="ejez" />
-              <node concept="C9G3Z" id="1DUUtQa0fAY" role="Qclyd">
-                <ref role="Ky0ZG" node="3jRc9Is$H6a" resolve="celdasEsperadas" />
+            <node concept="b2w3j" id="3gl8U1J_YWK" role="NEZhs">
+              <node concept="F3eBN" id="1ilPI3ruv2p" role="ejez" />
+              <node concept="C9G3Z" id="23rneo49nzL" role="Qclyd">
+                <ref role="Ky0ZG" node="1GqpJ6$beS8" resolve="celdasEsperadas" />
               </node>
             </node>
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="2mAl8OWSWOh" role="qn6II">
+    <node concept="rUUhP" id="2_S2b3T142p" role="qn6II">
       <property role="6I4aa" value="completarCeldas" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="19Bu_tEJVpb" role="16lMp" />
-      <node concept="bc3qA" id="38t4iWjRP9a" role="J$wLh" />
-      <node concept="7jy7j" id="3p$utCkeTc2" role="qcTMg">
-        <node concept="ZRvfl" id="1ht_j4l$JBy" role="SvvUg">
-          <node concept="J4Pxy" id="1Vz3bXd$qhX" role="sQH2i">
-            <node concept="b2w3j" id="2PZhZIYSXJe" role="Pi$1Y">
-              <node concept="b2w3j" id="2_9fHFheY0O" role="ejez">
-                <node concept="F3eBN" id="38Yhdp4I3Jk" role="ejez" />
-                <node concept="cuDod" id="3UO3Vb2vRUN" role="Qclyd">
+      <node concept="m8XgE" id="3Gx62ReJ_6B" role="16lMp" />
+      <node concept="bc3qA" id="2XNmCxezity" role="J$wLh" />
+      <node concept="7jy7j" id="2HNyGlHjrj_" role="qcTMg">
+        <node concept="ZRvfl" id="1cCDyXAti0R" role="SvvUg">
+          <node concept="J4Pxy" id="21ZutQAxdR1" role="sQH2i">
+            <node concept="b2w3j" id="27pHAzFxtV_" role="Pi$1Y">
+              <node concept="b2w3j" id="1hvLIJgB44F" role="ejez">
+                <node concept="F3eBN" id="2zC_EEY1lt3" role="ejez" />
+                <node concept="cuDod" id="2HyLvVUXOeK" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:1HGjq$gNigi" resolve="celdas" />
                 </node>
               </node>
-              <node concept="XXuU9" id="3XHXmjgDm_n" role="Qclyd" />
+              <node concept="XXuU9" id="3Edc2mEq3Vd" role="Qclyd" />
             </node>
-            <node concept="b2w3j" id="3th9hO0UxF$" role="NEZhs">
-              <node concept="F3eBN" id="2yMHB68VGpj" role="ejez" />
-              <node concept="C9G3Z" id="1yT$w5yZTvC" role="Qclyd">
-                <ref role="Ky0ZG" node="3jRc9Is$H6a" resolve="celdasEsperadas" />
+            <node concept="b2w3j" id="1jZHOVW2yHs" role="NEZhs">
+              <node concept="F3eBN" id="1u8bL$$hbDq" role="ejez" />
+              <node concept="C9G3Z" id="32tmVPvcXfp" role="Qclyd">
+                <ref role="Ky0ZG" node="1GqpJ6$beS8" resolve="celdasEsperadas" />
               </node>
             </node>
           </node>
-          <node concept="7jy7j" id="3Q5M2lU4qPT" role="GFZTD">
-            <node concept="EByE_" id="1HI3qpAW63I" role="SvvUg">
-              <node concept="b2w3j" id="3nWp30xq8VE" role="1kiT$">
-                <node concept="b2w3j" id="3JlSbKSRGK1" role="ejez">
-                  <node concept="F3eBN" id="2mTJjcgRXwi" role="ejez" />
-                  <node concept="cuDod" id="38_rFhbEyvp" role="Qclyd">
+          <node concept="7jy7j" id="3kXh7Grwjym" role="GFZTD">
+            <node concept="EByE_" id="32NNW2_v$BH" role="SvvUg">
+              <node concept="b2w3j" id="3hkZGOPYKBE" role="1kiT$">
+                <node concept="b2w3j" id="1_ZZmwZ6fY8" role="ejez">
+                  <node concept="F3eBN" id="3GeTTJXKLKB" role="ejez" />
+                  <node concept="cuDod" id="1ZLDpqeKsI3" role="Qclyd">
                     <ref role="GsZhQ" to="gl9SH:1HGjq$gNigi" resolve="celdas" />
                   </node>
                 </node>
-                <node concept="zu4z8" id="34Z4gEvB74M" role="Qclyd">
-                  <node concept="Uo8BG" id="2fYHKcTykTx" role="ubSoj">
-                    <node concept="fUY9q" id="3n_eZxYSqo3" role="FRp8l">
-                      <node concept="bnVA6" id="2LX9bbJWSLi" role="IQ9Cl">
+                <node concept="zu4z8" id="3wgyEOCqvpA" role="Qclyd">
+                  <node concept="Uo8BG" id="3cUrfaz7IKf" role="ubSoj">
+                    <node concept="fUY9q" id="1eU2WIZFGMi" role="FRp8l">
+                      <node concept="bnVA6" id="185fMTK2h1r" role="IQ9Cl">
                         <ref role="wRAYj" to="gl9SH:2wHIHOoDITk" resolve="CeldaPendiente" />
                       </node>
                     </node>
@@ -2552,58 +2887,58 @@
             </node>
           </node>
         </node>
-        <node concept="ZRvfl" id="1aOZjW3j02d" role="SvvUg">
-          <node concept="JfwlF" id="1jHbE$447Y4" role="sQH2i">
-            <node concept="b2w3j" id="1$SPSZoIs2Z" role="Pi$1Y">
-              <node concept="b2w3j" id="2kGbNGXjdM3" role="ejez">
-                <node concept="F3eBN" id="2hbJyVO3p7L" role="ejez" />
-                <node concept="cuDod" id="3ebBQ03evJW" role="Qclyd">
+        <node concept="ZRvfl" id="3YMCa6Jnol5" role="SvvUg">
+          <node concept="JfwlF" id="1nfKrDVVdCf" role="sQH2i">
+            <node concept="b2w3j" id="16cCXlwHviY" role="Pi$1Y">
+              <node concept="b2w3j" id="1Nno5p_Bal5" role="ejez">
+                <node concept="F3eBN" id="3ti6HBYqQ4S" role="ejez" />
+                <node concept="cuDod" id="1HTzC4Wqf7P" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:1HGjq$gNigi" resolve="celdas" />
                 </node>
               </node>
-              <node concept="XXuU9" id="2AKMTxcmM_M" role="Qclyd" />
+              <node concept="XXuU9" id="2I5X2akcyqx" role="Qclyd" />
             </node>
-            <node concept="b2w3j" id="3YWLJRzoOgA" role="NEZhs">
-              <node concept="F3eBN" id="1JLn9H1S6MH" role="ejez" />
-              <node concept="C9G3Z" id="2hDvgJUK4M_" role="Qclyd">
-                <ref role="Ky0ZG" node="3jRc9Is$H6a" resolve="celdasEsperadas" />
+            <node concept="b2w3j" id="2PkHMy0K5OV" role="NEZhs">
+              <node concept="F3eBN" id="2FvSOra_QVU" role="ejez" />
+              <node concept="C9G3Z" id="23DvLyFU42r" role="Qclyd">
+                <ref role="Ky0ZG" node="1GqpJ6$beS8" resolve="celdasEsperadas" />
               </node>
             </node>
           </node>
-          <node concept="7jy7j" id="1z835tjWZLx" role="GFZTD">
-            <node concept="EByE_" id="1Iaxk3Kh1lQ" role="SvvUg">
-              <node concept="b2w3j" id="2MWmKlaXIhN" role="1kiT$">
-                <node concept="b2w3j" id="1GIPXqvW$Z4" role="ejez">
-                  <node concept="F3eBN" id="3_czoprNpt1" role="ejez" />
-                  <node concept="cuDod" id="3jrhG3KU0Qa" role="Qclyd">
+          <node concept="7jy7j" id="2x9uwxQ7234" role="GFZTD">
+            <node concept="EByE_" id="1OIAzkela8Z" role="SvvUg">
+              <node concept="b2w3j" id="35cOtsU9O7A" role="1kiT$">
+                <node concept="b2w3j" id="1pyb1_zwqzv" role="ejez">
+                  <node concept="F3eBN" id="3adKFOLU5Ka" role="ejez" />
+                  <node concept="cuDod" id="38fepK4TwxC" role="Qclyd">
                     <ref role="GsZhQ" to="gl9SH:1HGjq$gNigi" resolve="celdas" />
                   </node>
                 </node>
-                <node concept="eNz8L" id="1Q7h70QN2N0" role="Qclyd" />
+                <node concept="eNz8L" id="3kBkiidlKp1" role="Qclyd" />
               </node>
             </node>
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="1Y26GYPBt7I" role="qn6II">
+    <node concept="rUUhP" id="2ZDbXhLyryf" role="qn6II">
       <property role="6I4aa" value="agregarEstudiantesFaltantes" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="2fn8RTnFruP" role="16lMp" />
-      <node concept="bc3qA" id="3pxc35rf4Lq" role="J$wLh" />
-      <node concept="7jy7j" id="2x6l5ltAD7l" role="qcTMg">
-        <node concept="WF6E$" id="1yE0fAWwK1g" role="SvvUg">
-          <node concept="PBK9_" id="3_njxyoLGDD" role="7$h09">
+      <node concept="m8XgE" id="3LIZDk3qHAO" role="16lMp" />
+      <node concept="bc3qA" id="3dCXt97$Q$K" role="J$wLh" />
+      <node concept="7jy7j" id="1e_ZRn5VwC9" role="qcTMg">
+        <node concept="WF6E$" id="1ui6BIjIg1D" role="SvvUg">
+          <node concept="PBK9_" id="2GdZwd3KFHj" role="7$h09">
             <property role="6I4aa" value="programa" />
-            <node concept="bnVA6" id="1tUsvoPsIfQ" role="nFu$x">
+            <node concept="bnVA6" id="2DjGhk4k15E" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
             </node>
-            <node concept="b2w3j" id="10WKbSrYtZP" role="jy1fo">
-              <node concept="F3eBN" id="3y8Lad1wzOA" role="ejez" />
-              <node concept="5m1LJ" id="1hSrEJb7tHb" role="Qclyd">
-                <node concept="ravOK" id="1_9PCR5ove_" role="EsEvE">
-                  <node concept="oLUAB" id="1ObR4j5J90q" role="TWqAL">
+            <node concept="b2w3j" id="3YMyinzRc0G" role="jy1fo">
+              <node concept="F3eBN" id="2eheBl_cVh0" role="ejez" />
+              <node concept="5m1LJ" id="31Syy1YaF1V" role="Qclyd">
+                <node concept="ravOK" id="3LeYdXu$h8L" role="EsEvE">
+                  <node concept="oLUAB" id="1rVv4xQ4IUR" role="TWqAL">
                     <ref role="5lETD" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
                   </node>
                 </node>
@@ -2611,71 +2946,71 @@
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="33PLrmfaVeu" role="SvvUg">
-          <node concept="OYXHK" id="1sXCKiTd55_" role="edSj1">
-            <node concept="lRVU3" id="2xidUGqg0_P" role="Pi$1Y">
-              <ref role="tYG_9" node="3_njxyoLGDD" resolve="programa" />
+        <node concept="Idqzc" id="1fhNtZN6TJE" role="SvvUg">
+          <node concept="OYXHK" id="3QodT7zkMzP" role="edSj1">
+            <node concept="lRVU3" id="1JOy_msnDga" role="Pi$1Y">
+              <ref role="tYG_9" node="2GdZwd3KFHj" resolve="programa" />
             </node>
-            <node concept="nwJmh" id="1hsUoeNrZd$" role="NEZhs" />
+            <node concept="nwJmh" id="2cPhJDThAxY" role="NEZhs" />
           </node>
-          <node concept="7jy7j" id="32wMvyWBXD3" role="AxgVc">
-            <node concept="Dq0gV" id="1gfwY5ZwmPf" role="SvvUg" />
+          <node concept="7jy7j" id="13IMPO6IECn" role="AxgVc">
+            <node concept="Dq0gV" id="1xZTdW9iyAG" role="SvvUg" />
           </node>
         </node>
-        <node concept="gYXMt" id="3wZrZR7$DsY" role="SvvUg">
-          <node concept="8WhjB" id="1Ud_QHmLUfz" role="Ui8om">
+        <node concept="gYXMt" id="2eJsvQ0Iew4" role="SvvUg">
+          <node concept="8WhjB" id="2RyMv85PrlX" role="Ui8om">
             <property role="6I4aa" value="est" />
           </node>
-          <node concept="b2w3j" id="1Z5pfu4o3SG" role="e84QG">
-            <node concept="lRVU3" id="3eUjPw45bp_" role="ejez">
-              <ref role="tYG_9" node="3_njxyoLGDD" resolve="programa" />
+          <node concept="b2w3j" id="3tbOz7odpS0" role="e84QG">
+            <node concept="lRVU3" id="36U0wE7lH6Z" role="ejez">
+              <ref role="tYG_9" node="2GdZwd3KFHj" resolve="programa" />
             </node>
-            <node concept="cuDod" id="3rWKvqvxvpy" role="Qclyd">
+            <node concept="cuDod" id="3bNJQNjVLhl" role="Qclyd">
               <ref role="GsZhQ" to="gl9SH:2IeKIJ6jBeJ" resolve="estudiantes" />
             </node>
           </node>
-          <node concept="7jy7j" id="1viDg9kknMf" role="GFZTD">
-            <node concept="WF6E$" id="1LVdfBmhwxk" role="SvvUg">
-              <node concept="PBK9_" id="37U6pbY2_Vf" role="7$h09">
+          <node concept="7jy7j" id="3xXTvmLvEC8" role="GFZTD">
+            <node concept="WF6E$" id="3Xsl1bLlsHy" role="SvvUg">
+              <node concept="PBK9_" id="2s8L7ZD09Dj" role="7$h09">
                 <property role="6I4aa" value="yaEsta" />
-                <node concept="cfKbg" id="1Oo5MXUbf9y" role="nFu$x" />
-                <node concept="NkNIj" id="3l1p0dWJYVk" role="jy1fo">
+                <node concept="cfKbg" id="27UrzU5XqC9" role="nFu$x" />
+                <node concept="NkNIj" id="3ioSHmY4FBN" role="jy1fo">
                   <property role="uUIRV" value="false" />
                 </node>
               </node>
             </node>
-            <node concept="gYXMt" id="2uLoHKdp6vs" role="SvvUg">
-              <node concept="8WhjB" id="3Hol$mbTS4o" role="Ui8om">
+            <node concept="gYXMt" id="1JhAInavwEO" role="SvvUg">
+              <node concept="8WhjB" id="2uZSK095tON" role="Ui8om">
                 <property role="6I4aa" value="f" />
               </node>
-              <node concept="b2w3j" id="1VaYbJAOmYN" role="e84QG">
-                <node concept="F3eBN" id="1NIaC4qVqLU" role="ejez" />
-                <node concept="cuDod" id="1g7Zb7x8i07" role="Qclyd">
+              <node concept="b2w3j" id="10$9$0Nfr6S" role="e84QG">
+                <node concept="F3eBN" id="1Mlo2evCajs" role="ejez" />
+                <node concept="cuDod" id="22gi3ydGRV8" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:3S2n52NNKkk" resolve="filas" />
                 </node>
               </node>
-              <node concept="7jy7j" id="1usT$vdeTgy" role="GFZTD">
-                <node concept="Idqzc" id="2xzn4CQpGTJ" role="SvvUg">
-                  <node concept="OYXHK" id="2aOs1fJ3jAU" role="edSj1">
-                    <node concept="b2w3j" id="1ob0io5S29o" role="Pi$1Y">
-                      <node concept="RwDTr" id="2JACbmOSBU5" role="ejez">
-                        <ref role="E9AIj" node="3Hol$mbTS4o" resolve="f" />
+              <node concept="7jy7j" id="1dZpPYsYfxZ" role="GFZTD">
+                <node concept="Idqzc" id="3r3Bcbd69MB" role="SvvUg">
+                  <node concept="OYXHK" id="1pxX1Q4Zzt0" role="edSj1">
+                    <node concept="b2w3j" id="2TLKzkcHKgf" role="Pi$1Y">
+                      <node concept="RwDTr" id="3mwF8oFtlnw" role="ejez">
+                        <ref role="E9AIj" node="2uZSK095tON" resolve="f" />
                       </node>
-                      <node concept="uzYYI" id="12C9t5JyW4m" role="Qclyd">
+                      <node concept="uzYYI" id="1Ty8ie01btw" role="Qclyd">
                         <ref role="P5g99" to="gl9SH:2WetXPQCIJR" resolve="estudiante" />
                       </node>
                     </node>
-                    <node concept="RwDTr" id="3WFQmrut$wO" role="NEZhs">
-                      <ref role="E9AIj" node="1Ud_QHmLUfz" resolve="est" />
+                    <node concept="RwDTr" id="2KqkUDYojxi" role="NEZhs">
+                      <ref role="E9AIj" node="2RyMv85PrlX" resolve="est" />
                     </node>
                   </node>
-                  <node concept="7jy7j" id="2VDxIDSJSfn" role="AxgVc">
-                    <node concept="EByE_" id="3ldkmc$18l6" role="SvvUg">
-                      <node concept="_gJ8P" id="2uC8GhrOnuC" role="1kiT$">
-                        <node concept="lRVU3" id="1Q6HjGoVr2H" role="9N7ZC">
-                          <ref role="tYG_9" node="37U6pbY2_Vf" resolve="yaEsta" />
+                  <node concept="7jy7j" id="3giW3JxBog5" role="AxgVc">
+                    <node concept="EByE_" id="3_yaJVjCNGl" role="SvvUg">
+                      <node concept="_gJ8P" id="3oqyxZZLYqd" role="1kiT$">
+                        <node concept="lRVU3" id="1dC7LZPcsd8" role="9N7ZC">
+                          <ref role="tYG_9" node="2s8L7ZD09Dj" resolve="yaEsta" />
                         </node>
-                        <node concept="NkNIj" id="1dSheWwZEnN" role="XU_x$">
+                        <node concept="NkNIj" id="1cB$bNYzXx8" role="XU_x$">
                           <property role="uUIRV" value="true" />
                         </node>
                       </node>
@@ -2684,54 +3019,54 @@
                 </node>
               </node>
             </node>
-            <node concept="Idqzc" id="35JRgh4qPUg" role="SvvUg">
-              <node concept="UWv4a" id="1rpSzt8iSCM" role="edSj1">
-                <node concept="lRVU3" id="3tK7CklhLHL" role="kF_Tg">
-                  <ref role="tYG_9" node="37U6pbY2_Vf" resolve="yaEsta" />
+            <node concept="Idqzc" id="2XgPmisoXRI" role="SvvUg">
+              <node concept="UWv4a" id="25nJ$ODU90w" role="edSj1">
+                <node concept="lRVU3" id="2Sk_1tHG3oa" role="kF_Tg">
+                  <ref role="tYG_9" node="2s8L7ZD09Dj" resolve="yaEsta" />
                 </node>
               </node>
-              <node concept="7jy7j" id="3oexrto088E" role="AxgVc">
-                <node concept="WF6E$" id="24ylcfrnW0m" role="SvvUg">
-                  <node concept="PBK9_" id="21PTMXlYE1k" role="7$h09">
+              <node concept="7jy7j" id="3R6E2J9PTTB" role="AxgVc">
+                <node concept="WF6E$" id="13yJM9cLp9V" role="SvvUg">
+                  <node concept="PBK9_" id="3DMEQIUeFsC" role="7$h09">
                     <property role="6I4aa" value="fila" />
-                    <node concept="bnVA6" id="3FbmAehixVl" role="nFu$x">
+                    <node concept="bnVA6" id="3zwqBJb5O7z" role="nFu$x">
                       <ref role="wRAYj" to="gl9SH:1g3r7Q7Ut8w" resolve="FilaEstudiante" />
                     </node>
-                    <node concept="Uo8BG" id="2RrrNl2IQ3V" role="jy1fo">
-                      <node concept="fUY9q" id="2asPb$YXa33" role="FRp8l">
-                        <node concept="bnVA6" id="3mIRBmXFCzH" role="IQ9Cl">
+                    <node concept="Uo8BG" id="1dA8JuHEHxm" role="jy1fo">
+                      <node concept="fUY9q" id="2a4jvUZg10A" role="FRp8l">
+                        <node concept="bnVA6" id="1Fp0JImdbh9" role="IQ9Cl">
                           <ref role="wRAYj" to="gl9SH:1g3r7Q7Ut8w" resolve="FilaEstudiante" />
                         </node>
                       </node>
                     </node>
                   </node>
                 </node>
-                <node concept="EByE_" id="3hXGeFaXO3M" role="SvvUg">
-                  <node concept="_gJ8P" id="2qPeoWR3NMn" role="1kiT$">
-                    <node concept="b2w3j" id="1L5i$MH02P6" role="9N7ZC">
-                      <node concept="lRVU3" id="1DUC80OlnAa" role="ejez">
-                        <ref role="tYG_9" node="21PTMXlYE1k" resolve="fila" />
+                <node concept="EByE_" id="1C8OE7FEPDA" role="SvvUg">
+                  <node concept="_gJ8P" id="29jqS9XUd0b" role="1kiT$">
+                    <node concept="b2w3j" id="1pewwlo0GOv" role="9N7ZC">
+                      <node concept="lRVU3" id="3KPNY6XZlm7" role="ejez">
+                        <ref role="tYG_9" node="3DMEQIUeFsC" resolve="fila" />
                       </node>
-                      <node concept="uzYYI" id="20g_VNh8qpd" role="Qclyd">
+                      <node concept="uzYYI" id="21dimZbge8I" role="Qclyd">
                         <ref role="P5g99" to="gl9SH:2WetXPQCIJR" resolve="estudiante" />
                       </node>
                     </node>
-                    <node concept="RwDTr" id="21LAkMVy7FX" role="XU_x$">
-                      <ref role="E9AIj" node="1Ud_QHmLUfz" resolve="est" />
+                    <node concept="RwDTr" id="2Embg72tSuY" role="XU_x$">
+                      <ref role="E9AIj" node="2RyMv85PrlX" resolve="est" />
                     </node>
                   </node>
                 </node>
-                <node concept="EByE_" id="2$xKWfdEcSo" role="SvvUg">
-                  <node concept="b2w3j" id="1JHS6lsffbh" role="1kiT$">
-                    <node concept="b2w3j" id="1aB1GJMysTg" role="ejez">
-                      <node concept="F3eBN" id="1tGoDooXtQt" role="ejez" />
-                      <node concept="cuDod" id="1Zja8jxYH86" role="Qclyd">
+                <node concept="EByE_" id="12plbq9n4bf" role="SvvUg">
+                  <node concept="b2w3j" id="1jZuPVX3omS" role="1kiT$">
+                    <node concept="b2w3j" id="2ashhIeF$Do" role="ejez">
+                      <node concept="F3eBN" id="1PA9pg85ota" role="ejez" />
+                      <node concept="cuDod" id="2yuzIMyUmb1" role="Qclyd">
                         <ref role="GsZhQ" to="gl9SH:3S2n52NNKkk" resolve="filas" />
                       </node>
                     </node>
-                    <node concept="zu4z8" id="1jM2UmKXYoc" role="Qclyd">
-                      <node concept="lRVU3" id="38XCPfkslZC" role="ubSoj">
-                        <ref role="tYG_9" node="21PTMXlYE1k" resolve="fila" />
+                    <node concept="zu4z8" id="3yUQZ99tDWW" role="Qclyd">
+                      <node concept="lRVU3" id="35WZHQ7t7y0" role="ubSoj">
+                        <ref role="tYG_9" node="3DMEQIUeFsC" resolve="fila" />
                       </node>
                     </node>
                   </node>
@@ -2740,199 +3075,199 @@
             </node>
           </node>
         </node>
-        <node concept="EByE_" id="1GqpJ6$beS8" role="SvvUg">
-          <node concept="b2w3j" id="3mrKtjHYUSq" role="1kiT$">
-            <node concept="F3eBN" id="2$0pEiLEbdP" role="ejez" />
-            <node concept="C9G3Z" id="3$PfyJ6i0J8" role="Qclyd">
-              <ref role="Ky0ZG" node="2mAl8OWSWOh" resolve="completarCeldas" />
+        <node concept="EByE_" id="2j0NQIXnIOf" role="SvvUg">
+          <node concept="b2w3j" id="21X$LU5Jnj4" role="1kiT$">
+            <node concept="F3eBN" id="3HKCuJT$8gj" role="ejez" />
+            <node concept="C9G3Z" id="2XYF68OR6RF" role="Qclyd">
+              <ref role="Ky0ZG" node="2_S2b3T142p" resolve="completarCeldas" />
             </node>
           </node>
         </node>
       </node>
     </node>
   </node>
-  <node concept="Q5jrx" id="23rV372$35x">
+  <node concept="Q5jrx" id="3M7qXdeL5kZ">
     <ref role="u2ksG" to="gl9SH:1g3r7Q7Ut8w" resolve="FilaEstudiante" />
-    <node concept="s$Jk9" id="3gy8uhjDnMD" role="lfAjS">
-      <node concept="7jy7j" id="13o_rZU1KLU" role="aBAY7" />
+    <node concept="s$Jk9" id="2BzD3ccccY2" role="lfAjS">
+      <node concept="7jy7j" id="2ttx21RMJgn" role="aBAY7" />
     </node>
-    <node concept="rUUhP" id="2V77Ki03mG_" role="qn6II">
+    <node concept="rUUhP" id="1LfVoLxXCUJ" role="qn6II">
       <property role="6I4aa" value="acumulado" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="3XQzOd_wYG8" role="16lMp" />
-      <node concept="bR0tw" id="2DpfdJn4RuH" role="J$wLh" />
-      <node concept="7jy7j" id="19ZDdDZhqBs" role="qcTMg">
-        <node concept="WF6E$" id="3aaeL0Ied3H" role="SvvUg">
-          <node concept="PBK9_" id="1OB7sx5oUwd" role="7$h09">
+      <node concept="m8XgE" id="1ap63J0WQ1T" role="16lMp" />
+      <node concept="bR0tw" id="1rYN$l03d0d" role="J$wLh" />
+      <node concept="7jy7j" id="1ytnuv00R6z" role="qcTMg">
+        <node concept="WF6E$" id="3Ha4C7hc1WE" role="SvvUg">
+          <node concept="PBK9_" id="2$Ukf48H5$U" role="7$h09">
             <property role="6I4aa" value="planilla" />
-            <node concept="bnVA6" id="3d35kl7HRwM" role="nFu$x">
+            <node concept="bnVA6" id="31MmX7bQNI2" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
             </node>
-            <node concept="6UK9e" id="3L2kjCJ4FAs" role="jy1fo">
-              <node concept="b2w3j" id="3QmIO0s67eb" role="bJTkG">
-                <node concept="F3eBN" id="1txktZo0kBC" role="ejez" />
-                <node concept="QF7xe" id="3IHr85YdeI6" role="Qclyd" />
+            <node concept="6UK9e" id="1ki$y9jXTON" role="jy1fo">
+              <node concept="b2w3j" id="3kqejKNCu2R" role="bJTkG">
+                <node concept="F3eBN" id="249N7lXJ$l2" role="ejez" />
+                <node concept="QF7xe" id="1Ml5XCXmBcb" role="Qclyd" />
               </node>
-              <node concept="oLUAB" id="30vQO8Tr09w" role="Zop04">
+              <node concept="oLUAB" id="3KwKGrBdzjx" role="Zop04">
                 <ref role="5lETD" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="1WjeIXunyRe" role="SvvUg">
-          <node concept="PBK9_" id="2F1qaBQrBdN" role="7$h09">
+        <node concept="WF6E$" id="36pF6x9YZw_" role="SvvUg">
+          <node concept="PBK9_" id="2wTTdKikMaC" role="7$h09">
             <property role="6I4aa" value="acc" />
-            <node concept="bR0tw" id="2u4fV6rBOJP" role="nFu$x" />
-            <node concept="xmS24" id="1RGJpd3RyRX" role="jy1fo">
+            <node concept="bR0tw" id="1Nb1XgOXvxz" role="nFu$x" />
+            <node concept="xmS24" id="1RU_tzF$fqz" role="jy1fo">
               <property role="INXoS" value="0.0" />
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="34Xx$$Pf0Sv" role="SvvUg">
-          <node concept="OYXHK" id="2UdGcTYShGq" role="edSj1">
-            <node concept="lRVU3" id="129mkZzrgSA" role="Pi$1Y">
-              <ref role="tYG_9" node="1OB7sx5oUwd" resolve="planilla" />
+        <node concept="Idqzc" id="3wIYzFdnBQ6" role="SvvUg">
+          <node concept="OYXHK" id="1EoH6KfLnpl" role="edSj1">
+            <node concept="lRVU3" id="1fK3j2sSqbw" role="Pi$1Y">
+              <ref role="tYG_9" node="2$Ukf48H5$U" resolve="planilla" />
             </node>
-            <node concept="nwJmh" id="2DUhpwGLi9h" role="NEZhs" />
+            <node concept="nwJmh" id="2vmsYCmxPvR" role="NEZhs" />
           </node>
-          <node concept="7jy7j" id="3gl8U1J_YWK" role="AxgVc">
-            <node concept="Dq0gV" id="1ilPI3ruv2p" role="SvvUg">
-              <node concept="xmS24" id="23rneo49nzL" role="J77PG">
+          <node concept="7jy7j" id="2Mrv7UVK_La" role="AxgVc">
+            <node concept="Dq0gV" id="3wnXigfd7Wa" role="SvvUg">
+              <node concept="xmS24" id="1Sge3gE4exH" role="J77PG">
                 <property role="INXoS" value="0.0" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="2_S2b3T142p" role="SvvUg">
-          <node concept="PBK9_" id="3Gx62ReJ_6B" role="7$h09">
+        <node concept="WF6E$" id="29lOQwSIq1b" role="SvvUg">
+          <node concept="PBK9_" id="2QAKA$fP_g2" role="7$h09">
             <property role="6I4aa" value="fila" />
-            <node concept="tRK3V" id="2XNmCxezity" role="nFu$x" />
-            <node concept="b2w3j" id="2HNyGlHjrj_" role="jy1fo">
-              <node concept="b2w3j" id="1cCDyXAti0R" role="ejez">
-                <node concept="lRVU3" id="21ZutQAxdR1" role="ejez">
-                  <ref role="tYG_9" node="1OB7sx5oUwd" resolve="planilla" />
+            <node concept="tRK3V" id="1qgRhzzw2yy" role="nFu$x" />
+            <node concept="b2w3j" id="2bk3con63Za" role="jy1fo">
+              <node concept="b2w3j" id="33L550YdfWd" role="ejez">
+                <node concept="lRVU3" id="3W8yvgj2pyr" role="ejez">
+                  <ref role="tYG_9" node="2$Ukf48H5$U" resolve="planilla" />
                 </node>
-                <node concept="cuDod" id="27pHAzFxtV_" role="Qclyd">
+                <node concept="cuDod" id="35aZt63epeh" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:3S2n52NNKkk" resolve="filas" />
                 </node>
               </node>
-              <node concept="CPlt9" id="1hvLIJgB44F" role="Qclyd">
-                <node concept="F3eBN" id="2zC_EEY1lt3" role="ubSoj" />
+              <node concept="CPlt9" id="2ntsOSTieEJ" role="Qclyd">
+                <node concept="F3eBN" id="240DWJg28hR" role="ubSoj" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="2HyLvVUXOeK" role="SvvUg">
-          <node concept="PBK9_" id="3Edc2mEq3Vd" role="7$h09">
+        <node concept="WF6E$" id="1RscGCninO3" role="SvvUg">
+          <node concept="PBK9_" id="2G0Nf7e9iPy" role="7$h09">
             <property role="6I4aa" value="j" />
-            <node concept="tRK3V" id="1jZHOVW2yHs" role="nFu$x" />
-            <node concept="lEjvN" id="1u8bL$$hbDq" role="jy1fo">
+            <node concept="tRK3V" id="34ZaIKDzG3C" role="nFu$x" />
+            <node concept="lEjvN" id="2d3trnj8eXD" role="jy1fo">
               <property role="sQ97" value="0" />
             </node>
           </node>
         </node>
-        <node concept="gYXMt" id="32tmVPvcXfp" role="SvvUg">
-          <node concept="8WhjB" id="3kXh7Grwjym" role="Ui8om">
+        <node concept="gYXMt" id="120JXJcYNKq" role="SvvUg">
+          <node concept="8WhjB" id="1NcyvVOqIbT" role="Ui8om">
             <property role="6I4aa" value="col" />
           </node>
-          <node concept="b2w3j" id="32NNW2_v$BH" role="e84QG">
-            <node concept="lRVU3" id="3hkZGOPYKBE" role="ejez">
-              <ref role="tYG_9" node="1OB7sx5oUwd" resolve="planilla" />
+          <node concept="b2w3j" id="3mGnCq1dlm4" role="e84QG">
+            <node concept="lRVU3" id="16rqMrIBy4Q" role="ejez">
+              <ref role="tYG_9" node="2$Ukf48H5$U" resolve="planilla" />
             </node>
-            <node concept="cuDod" id="1_ZZmwZ6fY8" role="Qclyd">
+            <node concept="cuDod" id="3if8uhdmn4q" role="Qclyd">
               <ref role="GsZhQ" to="gl9SH:2l$9luJhJvK" resolve="columnas" />
             </node>
           </node>
-          <node concept="7jy7j" id="3GeTTJXKLKB" role="GFZTD">
-            <node concept="WF6E$" id="1ZLDpqeKsI3" role="SvvUg">
-              <node concept="PBK9_" id="3wgyEOCqvpA" role="7$h09">
+          <node concept="7jy7j" id="2sUdMzRUBhx" role="GFZTD">
+            <node concept="WF6E$" id="3fi8VoLPy$f" role="SvvUg">
+              <node concept="PBK9_" id="1ISnbVe$4Jd" role="7$h09">
                 <property role="6I4aa" value="celda" />
-                <node concept="bnVA6" id="3cUrfaz7IKf" role="nFu$x">
+                <node concept="bnVA6" id="1jTBDmsBSzI" role="nFu$x">
                   <ref role="wRAYj" to="gl9SH:2BQgNe4ewD_" resolve="Celda" />
                 </node>
-                <node concept="b2w3j" id="1eU2WIZFGMi" role="jy1fo">
-                  <node concept="lRVU3" id="185fMTK2h1r" role="ejez">
-                    <ref role="tYG_9" node="1OB7sx5oUwd" resolve="planilla" />
+                <node concept="b2w3j" id="2kBT1He_e83" role="jy1fo">
+                  <node concept="lRVU3" id="1pcsdajZ9NH" role="ejez">
+                    <ref role="tYG_9" node="2$Ukf48H5$U" resolve="planilla" />
                   </node>
-                  <node concept="C9G3Z" id="3YMCa6Jnol5" role="Qclyd">
-                    <ref role="Ky0ZG" node="3W2kBvDXzF8" resolve="celda" />
-                    <node concept="lRVU3" id="1nfKrDVVdCf" role="i5VtH">
-                      <ref role="tYG_9" node="3Gx62ReJ_6B" resolve="fila" />
+                  <node concept="C9G3Z" id="1WS6g892PQz" role="Qclyd">
+                    <ref role="Ky0ZG" node="1VaYbJAOmYN" resolve="celda" />
+                    <node concept="lRVU3" id="1be4BJF8SGu" role="i5VtH">
+                      <ref role="tYG_9" node="2QAKA$fP_g2" resolve="fila" />
                     </node>
-                    <node concept="lRVU3" id="16cCXlwHviY" role="i5VtH">
-                      <ref role="tYG_9" node="3Edc2mEq3Vd" resolve="j" />
+                    <node concept="lRVU3" id="3Zos8kuYDnk" role="i5VtH">
+                      <ref role="tYG_9" node="2G0Nf7e9iPy" resolve="j" />
                     </node>
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="WF6E$" id="1Nno5p_Bal5" role="SvvUg">
-              <node concept="PBK9_" id="3ti6HBYqQ4S" role="7$h09">
+            <node concept="WF6E$" id="1VgJSFpDPti" role="SvvUg">
+              <node concept="PBK9_" id="387zNCRNikb" role="7$h09">
                 <property role="6I4aa" value="ev" />
-                <node concept="bnVA6" id="1HTzC4Wqf7P" role="nFu$x">
+                <node concept="bnVA6" id="2iJe84z2tu9" role="nFu$x">
                   <ref role="wRAYj" to="gl9SH:3RZfp5oNwdD" resolve="Evaluacion" />
                 </node>
-                <node concept="b2w3j" id="2I5X2akcyqx" role="jy1fo">
-                  <node concept="RwDTr" id="2PkHMy0K5OV" role="ejez">
-                    <ref role="E9AIj" node="3kXh7Grwjym" resolve="col" />
+                <node concept="b2w3j" id="2ambJk8q5Vg" role="jy1fo">
+                  <node concept="RwDTr" id="33gkbcEgLEq" role="ejez">
+                    <ref role="E9AIj" node="1NcyvVOqIbT" resolve="col" />
                   </node>
-                  <node concept="uzYYI" id="2FvSOra_QVU" role="Qclyd">
+                  <node concept="uzYYI" id="3Ewitk$y4CF" role="Qclyd">
                     <ref role="P5g99" to="gl9SH:3I_HDq6myCY" resolve="evaluacion" />
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="Idqzc" id="23DvLyFU42r" role="SvvUg">
-              <node concept="y7zDR" id="2x9uwxQ7234" role="edSj1">
-                <node concept="3GFHx" id="1OIAzkela8Z" role="Pi$1Y">
-                  <node concept="lRVU3" id="35cOtsU9O7A" role="Pi$1Y">
-                    <ref role="tYG_9" node="3ti6HBYqQ4S" resolve="ev" />
+            <node concept="Idqzc" id="2n1BcumW4LS" role="SvvUg">
+              <node concept="y7zDR" id="15URfVzVo0I" role="edSj1">
+                <node concept="3GFHx" id="3uT5fgglnTf" role="Pi$1Y">
+                  <node concept="lRVU3" id="2mvR3ePH0Dt" role="Pi$1Y">
+                    <ref role="tYG_9" node="387zNCRNikb" resolve="ev" />
                   </node>
-                  <node concept="nwJmh" id="1pyb1_zwqzv" role="NEZhs" />
+                  <node concept="nwJmh" id="1gYb7Ra7s4_" role="NEZhs" />
                 </node>
-                <node concept="b2w3j" id="3adKFOLU5Ka" role="NEZhs">
-                  <node concept="lRVU3" id="38fepK4TwxC" role="ejez">
-                    <ref role="tYG_9" node="3wgyEOCqvpA" resolve="celda" />
+                <node concept="b2w3j" id="2y88Fw2PoGe" role="NEZhs">
+                  <node concept="lRVU3" id="3iwgh8xgWg2" role="ejez">
+                    <ref role="tYG_9" node="1ISnbVe$4Jd" resolve="celda" />
                   </node>
-                  <node concept="URIYd" id="3kBkiidlKp1" role="Qclyd">
-                    <node concept="oLUAB" id="2ZDbXhLyryf" role="QXzBR">
+                  <node concept="URIYd" id="30PU_W0O8RS" role="Qclyd">
+                    <node concept="oLUAB" id="11Eksrt3j75" role="QXzBR">
                       <ref role="5lETD" to="gl9SH:30i9wIqrr9u" resolve="CeldaNota" />
                     </node>
                   </node>
                 </node>
               </node>
-              <node concept="7jy7j" id="3LIZDk3qHAO" role="AxgVc">
-                <node concept="EByE_" id="3dCXt97$Q$K" role="SvvUg">
-                  <node concept="Z6ejp" id="1e_ZRn5VwC9" role="1kiT$">
-                    <node concept="lRVU3" id="1ui6BIjIg1D" role="9N7ZC">
-                      <ref role="tYG_9" node="2F1qaBQrBdN" resolve="acc" />
+              <node concept="7jy7j" id="1ldDIYDCK65" role="AxgVc">
+                <node concept="EByE_" id="29mSIp2cYfz" role="SvvUg">
+                  <node concept="Z6ejp" id="2X3Q1Or7QPi" role="1kiT$">
+                    <node concept="lRVU3" id="20esle2M3bD" role="9N7ZC">
+                      <ref role="tYG_9" node="2wTTdKikMaC" resolve="acc" />
                     </node>
-                    <node concept="wqadp" id="2GdZwd3KFHj" role="XU_x$">
-                      <node concept="TjY_3" id="2DjGhk4k15E" role="Pi$1Y">
-                        <node concept="b2w3j" id="3YMyinzRc0G" role="Pi$1Y">
-                          <node concept="6UK9e" id="2eheBl_cVh0" role="ejez">
-                            <node concept="lRVU3" id="31Syy1YaF1V" role="bJTkG">
-                              <ref role="tYG_9" node="3wgyEOCqvpA" resolve="celda" />
+                    <node concept="wqadp" id="2CzHlus51ah" role="XU_x$">
+                      <node concept="TjY_3" id="1niWQQCk1dO" role="Pi$1Y">
+                        <node concept="b2w3j" id="1QAFgJmrvHy" role="Pi$1Y">
+                          <node concept="6UK9e" id="1NM4kcWo6a9" role="ejez">
+                            <node concept="lRVU3" id="38RCX0QJ5mE" role="bJTkG">
+                              <ref role="tYG_9" node="1ISnbVe$4Jd" resolve="celda" />
                             </node>
-                            <node concept="oLUAB" id="3LeYdXu$h8L" role="Zop04">
+                            <node concept="oLUAB" id="2o1l8cOnKSG" role="Zop04">
                               <ref role="5lETD" to="gl9SH:30i9wIqrr9u" resolve="CeldaNota" />
                             </node>
                           </node>
-                          <node concept="C9G3Z" id="1rVv4xQ4IUR" role="Qclyd">
+                          <node concept="C9G3Z" id="13P3em7fuwp" role="Qclyd">
                             <ref role="Ky0ZG" node="2yIxuOWKFNc" resolve="nota" />
                           </node>
                         </node>
-                        <node concept="b2w3j" id="1fhNtZN6TJE" role="NEZhs">
-                          <node concept="lRVU3" id="3QodT7zkMzP" role="ejez">
-                            <ref role="tYG_9" node="3ti6HBYqQ4S" resolve="ev" />
+                        <node concept="b2w3j" id="1cMQagq5kIV" role="NEZhs">
+                          <node concept="lRVU3" id="1NQSxcTuGcY" role="ejez">
+                            <ref role="tYG_9" node="387zNCRNikb" resolve="ev" />
                           </node>
-                          <node concept="C9G3Z" id="1JOy_msnDga" role="Qclyd">
+                          <node concept="C9G3Z" id="26_3wjIJEP2" role="Qclyd">
                             <ref role="Ky0ZG" node="1XaT1kbGEXc" resolve="pesoFinal" />
                           </node>
                         </node>
                       </node>
-                      <node concept="xmS24" id="2cPhJDThAxY" role="NEZhs">
+                      <node concept="xmS24" id="26715omYNe4" role="NEZhs">
                         <property role="INXoS" value="100.0" />
                       </node>
                     </node>
@@ -2940,182 +3275,182 @@
                 </node>
               </node>
             </node>
-            <node concept="EByE_" id="13IMPO6IECn" role="SvvUg">
-              <node concept="Z6ejp" id="1xZTdW9iyAG" role="1kiT$">
-                <node concept="lRVU3" id="2eJsvQ0Iew4" role="9N7ZC">
-                  <ref role="tYG_9" node="3Edc2mEq3Vd" resolve="j" />
+            <node concept="EByE_" id="32aZmD_wX3f" role="SvvUg">
+              <node concept="Z6ejp" id="1Mi2gcERRtd" role="1kiT$">
+                <node concept="lRVU3" id="2Oy8w3_lFnY" role="9N7ZC">
+                  <ref role="tYG_9" node="2G0Nf7e9iPy" resolve="j" />
                 </node>
-                <node concept="lEjvN" id="2RyMv85PrlX" role="XU_x$">
+                <node concept="lEjvN" id="1EZ$QTzxtMc" role="XU_x$">
                   <property role="sQ97" value="1" />
                 </node>
               </node>
             </node>
           </node>
         </node>
-        <node concept="Dq0gV" id="3tbOz7odpS0" role="SvvUg">
-          <node concept="lRVU3" id="36U0wE7lH6Z" role="J77PG">
-            <ref role="tYG_9" node="2F1qaBQrBdN" resolve="acc" />
+        <node concept="Dq0gV" id="3ekRvhIXA4i" role="SvvUg">
+          <node concept="lRVU3" id="287$R1bOUfN" role="J77PG">
+            <ref role="tYG_9" node="2wTTdKikMaC" resolve="acc" />
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="3bNJQNjVLhl" role="qn6II">
+    <node concept="rUUhP" id="1NeA6B9aS8X" role="qn6II">
       <property role="6I4aa" value="pesoEvaluado" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="3xXTvmLvEC8" role="16lMp" />
-      <node concept="bR0tw" id="3Xsl1bLlsHy" role="J$wLh" />
-      <node concept="7jy7j" id="2s8L7ZD09Dj" role="qcTMg">
-        <node concept="WF6E$" id="27UrzU5XqC9" role="SvvUg">
-          <node concept="PBK9_" id="3ioSHmY4FBN" role="7$h09">
+      <node concept="m8XgE" id="3kDIPmZAJXt" role="16lMp" />
+      <node concept="bR0tw" id="1P2SRNYUeU_" role="J$wLh" />
+      <node concept="7jy7j" id="135n2_fZeum" role="qcTMg">
+        <node concept="WF6E$" id="3s_mk$4oUje" role="SvvUg">
+          <node concept="PBK9_" id="2R5okgks_EJ" role="7$h09">
             <property role="6I4aa" value="planilla" />
-            <node concept="bnVA6" id="1JhAInavwEO" role="nFu$x">
+            <node concept="bnVA6" id="1kAFVuOJm06" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
             </node>
-            <node concept="6UK9e" id="2uZSK095tON" role="jy1fo">
-              <node concept="b2w3j" id="10$9$0Nfr6S" role="bJTkG">
-                <node concept="F3eBN" id="1Mlo2evCajs" role="ejez" />
-                <node concept="QF7xe" id="22gi3ydGRV8" role="Qclyd" />
+            <node concept="6UK9e" id="1l358m1EV2l" role="jy1fo">
+              <node concept="b2w3j" id="2v6AsACq4_1" role="bJTkG">
+                <node concept="F3eBN" id="3fxN8vL_Ftu" role="ejez" />
+                <node concept="QF7xe" id="388yKGd_CJm" role="Qclyd" />
               </node>
-              <node concept="oLUAB" id="1dZpPYsYfxZ" role="Zop04">
+              <node concept="oLUAB" id="3JeayFgUp74" role="Zop04">
                 <ref role="5lETD" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="3r3Bcbd69MB" role="SvvUg">
-          <node concept="PBK9_" id="1pxX1Q4Zzt0" role="7$h09">
+        <node concept="WF6E$" id="3R58nntfEkN" role="SvvUg">
+          <node concept="PBK9_" id="1mmKIdDstGN" role="7$h09">
             <property role="6I4aa" value="acc" />
-            <node concept="bR0tw" id="2TLKzkcHKgf" role="nFu$x" />
-            <node concept="xmS24" id="3mwF8oFtlnw" role="jy1fo">
+            <node concept="bR0tw" id="3Nm4vSeFKu2" role="nFu$x" />
+            <node concept="xmS24" id="1kCXe_MACkt" role="jy1fo">
               <property role="INXoS" value="0.0" />
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="1Ty8ie01btw" role="SvvUg">
-          <node concept="OYXHK" id="2KqkUDYojxi" role="edSj1">
-            <node concept="lRVU3" id="3giW3JxBog5" role="Pi$1Y">
-              <ref role="tYG_9" node="3ioSHmY4FBN" resolve="planilla" />
+        <node concept="Idqzc" id="1E_eBGHAWGf" role="SvvUg">
+          <node concept="OYXHK" id="28SRV9tIthe" role="edSj1">
+            <node concept="lRVU3" id="2Wro3mqh_sM" role="Pi$1Y">
+              <ref role="tYG_9" node="2R5okgks_EJ" resolve="planilla" />
             </node>
-            <node concept="nwJmh" id="3_yaJVjCNGl" role="NEZhs" />
+            <node concept="nwJmh" id="1m4p6TvNqUS" role="NEZhs" />
           </node>
-          <node concept="7jy7j" id="3oqyxZZLYqd" role="AxgVc">
-            <node concept="Dq0gV" id="1dC7LZPcsd8" role="SvvUg">
-              <node concept="xmS24" id="1cB$bNYzXx8" role="J77PG">
+          <node concept="7jy7j" id="1f6JfO_lIqa" role="AxgVc">
+            <node concept="Dq0gV" id="2LIGII4rx2I" role="SvvUg">
+              <node concept="xmS24" id="2$AX3kkJstS" role="J77PG">
                 <property role="INXoS" value="0.0" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="2XgPmisoXRI" role="SvvUg">
-          <node concept="PBK9_" id="25nJ$ODU90w" role="7$h09">
+        <node concept="WF6E$" id="2eT0Y0$u2_2" role="SvvUg">
+          <node concept="PBK9_" id="3mtzFUq6aVB" role="7$h09">
             <property role="6I4aa" value="fila" />
-            <node concept="tRK3V" id="2Sk_1tHG3oa" role="nFu$x" />
-            <node concept="b2w3j" id="3R6E2J9PTTB" role="jy1fo">
-              <node concept="b2w3j" id="13yJM9cLp9V" role="ejez">
-                <node concept="lRVU3" id="3DMEQIUeFsC" role="ejez">
-                  <ref role="tYG_9" node="3ioSHmY4FBN" resolve="planilla" />
+            <node concept="tRK3V" id="2f7xwi0qL7n" role="nFu$x" />
+            <node concept="b2w3j" id="3Lf5N4i95$d" role="jy1fo">
+              <node concept="b2w3j" id="1d1s$WSeVja" role="ejez">
+                <node concept="lRVU3" id="2RwgxBC1Z8Y" role="ejez">
+                  <ref role="tYG_9" node="2R5okgks_EJ" resolve="planilla" />
                 </node>
-                <node concept="cuDod" id="3zwqBJb5O7z" role="Qclyd">
+                <node concept="cuDod" id="3nDQVcOPnhJ" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:3S2n52NNKkk" resolve="filas" />
                 </node>
               </node>
-              <node concept="CPlt9" id="1dA8JuHEHxm" role="Qclyd">
-                <node concept="F3eBN" id="2a4jvUZg10A" role="ubSoj" />
+              <node concept="CPlt9" id="1vS4tgSNAwp" role="Qclyd">
+                <node concept="F3eBN" id="2PjEBwt7$cw" role="ubSoj" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="1Fp0JImdbh9" role="SvvUg">
-          <node concept="PBK9_" id="1C8OE7FEPDA" role="7$h09">
+        <node concept="WF6E$" id="3Gb0kLCeZTF" role="SvvUg">
+          <node concept="PBK9_" id="1DLCMT58PgL" role="7$h09">
             <property role="6I4aa" value="j" />
-            <node concept="tRK3V" id="29jqS9XUd0b" role="nFu$x" />
-            <node concept="lEjvN" id="1pewwlo0GOv" role="jy1fo">
+            <node concept="tRK3V" id="15BRkiXX55G" role="nFu$x" />
+            <node concept="lEjvN" id="2OX5oRSupXs" role="jy1fo">
               <property role="sQ97" value="0" />
             </node>
           </node>
         </node>
-        <node concept="gYXMt" id="3KPNY6XZlm7" role="SvvUg">
-          <node concept="8WhjB" id="21dimZbge8I" role="Ui8om">
+        <node concept="gYXMt" id="1_XMK5zZRjO" role="SvvUg">
+          <node concept="8WhjB" id="3_fYCpQRxjK" role="Ui8om">
             <property role="6I4aa" value="col" />
           </node>
-          <node concept="b2w3j" id="2Embg72tSuY" role="e84QG">
-            <node concept="lRVU3" id="12plbq9n4bf" role="ejez">
-              <ref role="tYG_9" node="3ioSHmY4FBN" resolve="planilla" />
+          <node concept="b2w3j" id="3wDaE6T_Zc2" role="e84QG">
+            <node concept="lRVU3" id="3nG4kj5w$2X" role="ejez">
+              <ref role="tYG_9" node="2R5okgks_EJ" resolve="planilla" />
             </node>
-            <node concept="cuDod" id="1jZuPVX3omS" role="Qclyd">
+            <node concept="cuDod" id="1JQxJWzEYs5" role="Qclyd">
               <ref role="GsZhQ" to="gl9SH:2l$9luJhJvK" resolve="columnas" />
             </node>
           </node>
-          <node concept="7jy7j" id="2ashhIeF$Do" role="GFZTD">
-            <node concept="WF6E$" id="1PA9pg85ota" role="SvvUg">
-              <node concept="PBK9_" id="2yuzIMyUmb1" role="7$h09">
+          <node concept="7jy7j" id="21LAbUdMksB" role="GFZTD">
+            <node concept="WF6E$" id="27MRl2UMtxr" role="SvvUg">
+              <node concept="PBK9_" id="26PL$Qfq9A1" role="7$h09">
                 <property role="6I4aa" value="celda" />
-                <node concept="bnVA6" id="3yUQZ99tDWW" role="nFu$x">
+                <node concept="bnVA6" id="14qp$qcsxWa" role="nFu$x">
                   <ref role="wRAYj" to="gl9SH:2BQgNe4ewD_" resolve="Celda" />
                 </node>
-                <node concept="b2w3j" id="35WZHQ7t7y0" role="jy1fo">
-                  <node concept="lRVU3" id="2j0NQIXnIOf" role="ejez">
-                    <ref role="tYG_9" node="3ioSHmY4FBN" resolve="planilla" />
+                <node concept="b2w3j" id="33pKVTHz5Nk" role="jy1fo">
+                  <node concept="lRVU3" id="3rGDEDsdWQg" role="ejez">
+                    <ref role="tYG_9" node="2R5okgks_EJ" resolve="planilla" />
                   </node>
-                  <node concept="C9G3Z" id="21X$LU5Jnj4" role="Qclyd">
-                    <ref role="Ky0ZG" node="3W2kBvDXzF8" resolve="celda" />
-                    <node concept="lRVU3" id="3HKCuJT$8gj" role="i5VtH">
-                      <ref role="tYG_9" node="25nJ$ODU90w" resolve="fila" />
+                  <node concept="C9G3Z" id="1ZcSrCL6kdM" role="Qclyd">
+                    <ref role="Ky0ZG" node="1VaYbJAOmYN" resolve="celda" />
+                    <node concept="lRVU3" id="2ZqwEsxoUs1" role="i5VtH">
+                      <ref role="tYG_9" node="3mtzFUq6aVB" resolve="fila" />
                     </node>
-                    <node concept="lRVU3" id="2XYF68OR6RF" role="i5VtH">
-                      <ref role="tYG_9" node="1C8OE7FEPDA" resolve="j" />
+                    <node concept="lRVU3" id="1eiVCtfzJXs" role="i5VtH">
+                      <ref role="tYG_9" node="1DLCMT58PgL" resolve="j" />
                     </node>
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="WF6E$" id="3M7qXdeL5kZ" role="SvvUg">
-              <node concept="PBK9_" id="2BzD3ccccY2" role="7$h09">
+            <node concept="WF6E$" id="37RVHxf_wkv" role="SvvUg">
+              <node concept="PBK9_" id="32rH_j74RPO" role="7$h09">
                 <property role="6I4aa" value="ev" />
-                <node concept="bnVA6" id="2ttx21RMJgn" role="nFu$x">
+                <node concept="bnVA6" id="3YTshTWZi9C" role="nFu$x">
                   <ref role="wRAYj" to="gl9SH:3RZfp5oNwdD" resolve="Evaluacion" />
                 </node>
-                <node concept="b2w3j" id="1LfVoLxXCUJ" role="jy1fo">
-                  <node concept="RwDTr" id="1ap63J0WQ1T" role="ejez">
-                    <ref role="E9AIj" node="21dimZbge8I" resolve="col" />
+                <node concept="b2w3j" id="2yGXxWIjPa0" role="jy1fo">
+                  <node concept="RwDTr" id="1umKATqJlHF" role="ejez">
+                    <ref role="E9AIj" node="3_fYCpQRxjK" resolve="col" />
                   </node>
-                  <node concept="uzYYI" id="1rYN$l03d0d" role="Qclyd">
+                  <node concept="uzYYI" id="3qntrk1TJd$" role="Qclyd">
                     <ref role="P5g99" to="gl9SH:3I_HDq6myCY" resolve="evaluacion" />
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="Idqzc" id="1ytnuv00R6z" role="SvvUg">
-              <node concept="y7zDR" id="3Ha4C7hc1WE" role="edSj1">
-                <node concept="3GFHx" id="2$Ukf48H5$U" role="Pi$1Y">
-                  <node concept="lRVU3" id="31MmX7bQNI2" role="Pi$1Y">
-                    <ref role="tYG_9" node="2BzD3ccccY2" resolve="ev" />
+            <node concept="Idqzc" id="1S6WuN30Wo7" role="SvvUg">
+              <node concept="y7zDR" id="3SBH49MNfWx" role="edSj1">
+                <node concept="3GFHx" id="2vT0eVWEuNo" role="Pi$1Y">
+                  <node concept="lRVU3" id="3rRtBYa39VR" role="Pi$1Y">
+                    <ref role="tYG_9" node="32rH_j74RPO" resolve="ev" />
                   </node>
-                  <node concept="nwJmh" id="1ki$y9jXTON" role="NEZhs" />
+                  <node concept="nwJmh" id="3EjYuaaPo91" role="NEZhs" />
                 </node>
-                <node concept="b2w3j" id="3kqejKNCu2R" role="NEZhs">
-                  <node concept="lRVU3" id="249N7lXJ$l2" role="ejez">
-                    <ref role="tYG_9" node="2yuzIMyUmb1" resolve="celda" />
+                <node concept="b2w3j" id="38ctoaMRPdy" role="NEZhs">
+                  <node concept="lRVU3" id="2oVbOUFa6gv" role="ejez">
+                    <ref role="tYG_9" node="26PL$Qfq9A1" resolve="celda" />
                   </node>
-                  <node concept="URIYd" id="1Ml5XCXmBcb" role="Qclyd">
-                    <node concept="oLUAB" id="3KwKGrBdzjx" role="QXzBR">
+                  <node concept="URIYd" id="2PMgYdtDesi" role="Qclyd">
+                    <node concept="oLUAB" id="3Eu8HPUd8Zr" role="QXzBR">
                       <ref role="5lETD" to="gl9SH:30i9wIqrr9u" resolve="CeldaNota" />
                     </node>
                   </node>
                 </node>
               </node>
-              <node concept="7jy7j" id="36pF6x9YZw_" role="AxgVc">
-                <node concept="EByE_" id="2wTTdKikMaC" role="SvvUg">
-                  <node concept="Z6ejp" id="1Nb1XgOXvxz" role="1kiT$">
-                    <node concept="lRVU3" id="1RU_tzF$fqz" role="9N7ZC">
-                      <ref role="tYG_9" node="1pxX1Q4Zzt0" resolve="acc" />
+              <node concept="7jy7j" id="3JOqmVwy9_p" role="AxgVc">
+                <node concept="EByE_" id="2ToGZyP$zAz" role="SvvUg">
+                  <node concept="Z6ejp" id="2oFBXW1FoNE" role="1kiT$">
+                    <node concept="lRVU3" id="3J1vaGAYRSr" role="9N7ZC">
+                      <ref role="tYG_9" node="1mmKIdDstGN" resolve="acc" />
                     </node>
-                    <node concept="b2w3j" id="3wIYzFdnBQ6" role="XU_x$">
-                      <node concept="lRVU3" id="1EoH6KfLnpl" role="ejez">
-                        <ref role="tYG_9" node="2BzD3ccccY2" resolve="ev" />
+                    <node concept="b2w3j" id="3MThEMzDU4Q" role="XU_x$">
+                      <node concept="lRVU3" id="1UuF9wTn24P" role="ejez">
+                        <ref role="tYG_9" node="32rH_j74RPO" resolve="ev" />
                       </node>
-                      <node concept="C9G3Z" id="1fK3j2sSqbw" role="Qclyd">
+                      <node concept="C9G3Z" id="1Yqnv3c8fJJ" role="Qclyd">
                         <ref role="Ky0ZG" node="1XaT1kbGEXc" resolve="pesoFinal" />
                       </node>
                     </node>
@@ -3123,65 +3458,65 @@
                 </node>
               </node>
             </node>
-            <node concept="EByE_" id="2vmsYCmxPvR" role="SvvUg">
-              <node concept="Z6ejp" id="2Mrv7UVK_La" role="1kiT$">
-                <node concept="lRVU3" id="3wnXigfd7Wa" role="9N7ZC">
-                  <ref role="tYG_9" node="1C8OE7FEPDA" resolve="j" />
+            <node concept="EByE_" id="1BU3jSW8v4u" role="SvvUg">
+              <node concept="Z6ejp" id="21O4OeUP_iF" role="1kiT$">
+                <node concept="lRVU3" id="1QgROiZSrNe" role="9N7ZC">
+                  <ref role="tYG_9" node="1DLCMT58PgL" resolve="j" />
                 </node>
-                <node concept="lEjvN" id="1Sge3gE4exH" role="XU_x$">
+                <node concept="lEjvN" id="3k31mCbevB5" role="XU_x$">
                   <property role="sQ97" value="1" />
                 </node>
               </node>
             </node>
           </node>
         </node>
-        <node concept="Dq0gV" id="29lOQwSIq1b" role="SvvUg">
-          <node concept="lRVU3" id="2QAKA$fP_g2" role="J77PG">
-            <ref role="tYG_9" node="1pxX1Q4Zzt0" resolve="acc" />
+        <node concept="Dq0gV" id="1gY$nbsZMdj" role="SvvUg">
+          <node concept="lRVU3" id="3XRFPQ3QZPh" role="J77PG">
+            <ref role="tYG_9" node="1mmKIdDstGN" resolve="acc" />
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="1qgRhzzw2yy" role="qn6II">
+    <node concept="rUUhP" id="2OI0IPWTU7c" role="qn6II">
       <property role="6I4aa" value="pesoPendiente" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="2bk3con63Za" role="16lMp" />
-      <node concept="bR0tw" id="33L550YdfWd" role="J$wLh" />
-      <node concept="7jy7j" id="3W8yvgj2pyr" role="qcTMg">
-        <node concept="Dq0gV" id="35aZt63epeh" role="SvvUg">
-          <node concept="lWzAA" id="2ntsOSTieEJ" role="J77PG">
-            <node concept="xmS24" id="240DWJg28hR" role="Pi$1Y">
+      <node concept="m8XgE" id="3UGw0hJwf0p" role="16lMp" />
+      <node concept="bR0tw" id="3_rUhROlKJv" role="J$wLh" />
+      <node concept="7jy7j" id="1Dl_Qy9Jz$C" role="qcTMg">
+        <node concept="Dq0gV" id="3bxLhtSKiBt" role="SvvUg">
+          <node concept="lWzAA" id="2AohdHCCjXK" role="J77PG">
+            <node concept="xmS24" id="24C9FvxtaCY" role="Pi$1Y">
               <property role="INXoS" value="100.0" />
             </node>
-            <node concept="b2w3j" id="1RscGCninO3" role="NEZhs">
-              <node concept="F3eBN" id="2G0Nf7e9iPy" role="ejez" />
-              <node concept="C9G3Z" id="34ZaIKDzG3C" role="Qclyd">
-                <ref role="Ky0ZG" node="3bNJQNjVLhl" resolve="pesoEvaluado" />
+            <node concept="b2w3j" id="1A4$BSxw$jo" role="NEZhs">
+              <node concept="F3eBN" id="2Gu064O93a6" role="ejez" />
+              <node concept="C9G3Z" id="1KEmPfR49U0" role="Qclyd">
+                <ref role="Ky0ZG" node="1NeA6B9aS8X" resolve="pesoEvaluado" />
               </node>
             </node>
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="2d3trnj8eXD" role="qn6II">
+    <node concept="rUUhP" id="1DzFgEgH31l" role="qn6II">
       <property role="6I4aa" value="notaNecesaria" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="120JXJcYNKq" role="16lMp" />
-      <node concept="bR0tw" id="1NcyvVOqIbT" role="J$wLh" />
-      <node concept="7jy7j" id="3mGnCq1dlm4" role="qcTMg">
-        <node concept="WF6E$" id="16rqMrIBy4Q" role="SvvUg">
-          <node concept="PBK9_" id="3if8uhdmn4q" role="7$h09">
+      <node concept="m8XgE" id="1C0$WKX0ulj" role="16lMp" />
+      <node concept="bR0tw" id="2VAhvyi3DWH" role="J$wLh" />
+      <node concept="7jy7j" id="27b7kFacsQ4" role="qcTMg">
+        <node concept="WF6E$" id="3OUs28x_yRl" role="SvvUg">
+          <node concept="PBK9_" id="3xrjhrLaVuB" role="7$h09">
             <property role="6I4aa" value="materia" />
-            <node concept="bnVA6" id="2sUdMzRUBhx" role="nFu$x">
+            <node concept="bnVA6" id="1jdCp9PM63j" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
             </node>
-            <node concept="b2w3j" id="3fi8VoLPy$f" role="jy1fo">
-              <node concept="F3eBN" id="1ISnbVe$4Jd" role="ejez" />
-              <node concept="5m1LJ" id="1jTBDmsBSzI" role="Qclyd">
-                <node concept="ravOK" id="2kBT1He_e83" role="EsEvE">
-                  <node concept="oLUAB" id="1pcsdajZ9NH" role="TWqAL">
+            <node concept="b2w3j" id="3zuJeIOSXtL" role="jy1fo">
+              <node concept="F3eBN" id="15M30ftYCe5" role="ejez" />
+              <node concept="5m1LJ" id="2okUDKpfNCD" role="Qclyd">
+                <node concept="ravOK" id="1uZiWPXx7VW" role="EsEvE">
+                  <node concept="oLUAB" id="3dV4DksWAnG" role="TWqAL">
                     <ref role="5lETD" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
                   </node>
                 </node>
@@ -3189,109 +3524,109 @@
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="1WS6g892PQz" role="SvvUg">
-          <node concept="PBK9_" id="1be4BJF8SGu" role="7$h09">
+        <node concept="WF6E$" id="1JLU3Cq00B5" role="SvvUg">
+          <node concept="PBK9_" id="2gG_A0yh1Mv" role="7$h09">
             <property role="6I4aa" value="escala" />
-            <node concept="bnVA6" id="3Zos8kuYDnk" role="nFu$x">
+            <node concept="bnVA6" id="3xtYfb4RTGe" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:1f5l6TPm9aI" resolve="Escala" />
             </node>
-            <node concept="b2w3j" id="1VgJSFpDPti" role="jy1fo">
-              <node concept="lRVU3" id="387zNCRNikb" role="ejez">
-                <ref role="tYG_9" node="3if8uhdmn4q" resolve="materia" />
+            <node concept="b2w3j" id="3MKV9msRpvQ" role="jy1fo">
+              <node concept="lRVU3" id="3mScv47PTTx" role="ejez">
+                <ref role="tYG_9" node="3xrjhrLaVuB" resolve="materia" />
               </node>
-              <node concept="C9G3Z" id="2iJe84z2tu9" role="Qclyd">
+              <node concept="C9G3Z" id="1jrGDpvS4yg" role="Qclyd">
                 <ref role="Ky0ZG" node="1bPWt1b9aNv" resolve="escala" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="2ambJk8q5Vg" role="SvvUg">
-          <node concept="PBK9_" id="33gkbcEgLEq" role="7$h09">
+        <node concept="WF6E$" id="2vyPixxzbLd" role="SvvUg">
+          <node concept="PBK9_" id="2W8xsVNEz4C" role="7$h09">
             <property role="6I4aa" value="pendiente" />
-            <node concept="bR0tw" id="3Ewitk$y4CF" role="nFu$x" />
-            <node concept="b2w3j" id="2n1BcumW4LS" role="jy1fo">
-              <node concept="F3eBN" id="15URfVzVo0I" role="ejez" />
-              <node concept="C9G3Z" id="3uT5fgglnTf" role="Qclyd">
-                <ref role="Ky0ZG" node="1qgRhzzw2yy" resolve="pesoPendiente" />
+            <node concept="bR0tw" id="1b_F4NLWv9u" role="nFu$x" />
+            <node concept="b2w3j" id="3dUVhx_jG6P" role="jy1fo">
+              <node concept="F3eBN" id="1NdoR3SWHO5" role="ejez" />
+              <node concept="C9G3Z" id="11xlDd$TKb8" role="Qclyd">
+                <ref role="Ky0ZG" node="2OI0IPWTU7c" resolve="pesoPendiente" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="2mvR3ePH0Dt" role="SvvUg">
-          <node concept="cQWaC" id="1gYb7Ra7s4_" role="edSj1">
-            <node concept="OYXHK" id="2y88Fw2PoGe" role="Pi$1Y">
-              <node concept="lRVU3" id="3iwgh8xgWg2" role="Pi$1Y">
-                <ref role="tYG_9" node="1be4BJF8SGu" resolve="escala" />
+        <node concept="Idqzc" id="1DrvpY4LGnu" role="SvvUg">
+          <node concept="cQWaC" id="3QhPuP$9Zze" role="edSj1">
+            <node concept="OYXHK" id="34UlbgVCCGJ" role="Pi$1Y">
+              <node concept="lRVU3" id="3WELgQLpvGr" role="Pi$1Y">
+                <ref role="tYG_9" node="2gG_A0yh1Mv" resolve="escala" />
               </node>
-              <node concept="nwJmh" id="30PU_W0O8RS" role="NEZhs" />
+              <node concept="nwJmh" id="3VVUmi1VAcZ" role="NEZhs" />
             </node>
-            <node concept="S9sEK" id="11Eksrt3j75" role="NEZhs">
-              <node concept="lRVU3" id="1ldDIYDCK65" role="Pi$1Y">
-                <ref role="tYG_9" node="33gkbcEgLEq" resolve="pendiente" />
+            <node concept="S9sEK" id="1TupedxnB55" role="NEZhs">
+              <node concept="lRVU3" id="2BLV18Pbquc" role="Pi$1Y">
+                <ref role="tYG_9" node="2W8xsVNEz4C" resolve="pendiente" />
               </node>
-              <node concept="xmS24" id="29mSIp2cYfz" role="NEZhs">
+              <node concept="xmS24" id="1xjiKrzOGpd" role="NEZhs">
                 <property role="INXoS" value="0.0001" />
               </node>
             </node>
           </node>
-          <node concept="7jy7j" id="2X3Q1Or7QPi" role="AxgVc">
-            <node concept="Dq0gV" id="20esle2M3bD" role="SvvUg">
-              <node concept="xmS24" id="2CzHlus51ah" role="J77PG">
+          <node concept="7jy7j" id="26fBB25LQpt" role="AxgVc">
+            <node concept="Dq0gV" id="18$CXP0Xh4Z" role="SvvUg">
+              <node concept="xmS24" id="3q4REe$DBDr" role="J77PG">
                 <property role="INXoS" value="0.0" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Dq0gV" id="1niWQQCk1dO" role="SvvUg">
-          <node concept="wqadp" id="1QAFgJmrvHy" role="J77PG">
-            <node concept="TjY_3" id="1NM4kcWo6a9" role="Pi$1Y">
-              <node concept="eNLQe" id="38RCX0QJ5mE" role="Pi$1Y">
-                <node concept="lWzAA" id="2o1l8cOnKSG" role="7SPXT">
-                  <node concept="b2w3j" id="13P3em7fuwp" role="Pi$1Y">
-                    <node concept="lRVU3" id="1cMQagq5kIV" role="ejez">
-                      <ref role="tYG_9" node="1be4BJF8SGu" resolve="escala" />
+        <node concept="Dq0gV" id="2vpw39E_QvJ" role="SvvUg">
+          <node concept="wqadp" id="31h9gARkF1z" role="J77PG">
+            <node concept="TjY_3" id="27mW4G5FNhu" role="Pi$1Y">
+              <node concept="eNLQe" id="390VtvWXB_p" role="Pi$1Y">
+                <node concept="lWzAA" id="3en8r8Xfew0" role="7SPXT">
+                  <node concept="b2w3j" id="21K144Cu2Yv" role="Pi$1Y">
+                    <node concept="lRVU3" id="2HfwvZ2CubH" role="ejez">
+                      <ref role="tYG_9" node="2gG_A0yh1Mv" resolve="escala" />
                     </node>
-                    <node concept="C9G3Z" id="1NQSxcTuGcY" role="Qclyd">
+                    <node concept="C9G3Z" id="1AJyO4R5hWL" role="Qclyd">
                       <ref role="Ky0ZG" node="1mdh_R9ObRe" resolve="aprobatoriaNum" />
                     </node>
                   </node>
-                  <node concept="b2w3j" id="26_3wjIJEP2" role="NEZhs">
-                    <node concept="F3eBN" id="26715omYNe4" role="ejez" />
-                    <node concept="C9G3Z" id="32aZmD_wX3f" role="Qclyd">
-                      <ref role="Ky0ZG" node="2V77Ki03mG_" resolve="acumulado" />
+                  <node concept="b2w3j" id="30t0PReebTy" role="NEZhs">
+                    <node concept="F3eBN" id="37$nMnUfSyO" role="ejez" />
+                    <node concept="C9G3Z" id="37uE_6$pZEv" role="Qclyd">
+                      <ref role="Ky0ZG" node="1LfVoLxXCUJ" resolve="acumulado" />
                     </node>
                   </node>
                 </node>
               </node>
-              <node concept="xmS24" id="1Mi2gcERRtd" role="NEZhs">
+              <node concept="xmS24" id="3Vo79_61J9M" role="NEZhs">
                 <property role="INXoS" value="100.0" />
               </node>
             </node>
-            <node concept="lRVU3" id="2Oy8w3_lFnY" role="NEZhs">
-              <ref role="tYG_9" node="33gkbcEgLEq" resolve="pendiente" />
+            <node concept="lRVU3" id="1qdUwxNvxg6" role="NEZhs">
+              <ref role="tYG_9" node="2W8xsVNEz4C" resolve="pendiente" />
             </node>
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="1EZ$QTzxtMc" role="qn6II">
+    <node concept="rUUhP" id="1nh8iOLeF5f" role="qn6II">
       <property role="6I4aa" value="estado" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="3ekRvhIXA4i" role="16lMp" />
-      <node concept="yQL2B" id="287$R1bOUfN" role="J$wLh" />
-      <node concept="7jy7j" id="1NeA6B9aS8X" role="qcTMg">
-        <node concept="WF6E$" id="3kDIPmZAJXt" role="SvvUg">
-          <node concept="PBK9_" id="1P2SRNYUeU_" role="7$h09">
+      <node concept="m8XgE" id="1cagw9$sQkY" role="16lMp" />
+      <node concept="yQL2B" id="1uixRpfwOml" role="J$wLh" />
+      <node concept="7jy7j" id="3jGnP3D4vMM" role="qcTMg">
+        <node concept="WF6E$" id="1dTKL6Ze4HI" role="SvvUg">
+          <node concept="PBK9_" id="3Ja2lxeHLUk" role="7$h09">
             <property role="6I4aa" value="materia" />
-            <node concept="bnVA6" id="135n2_fZeum" role="nFu$x">
+            <node concept="bnVA6" id="3wiRZvG8UQ4" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
             </node>
-            <node concept="b2w3j" id="3s_mk$4oUje" role="jy1fo">
-              <node concept="F3eBN" id="2R5okgks_EJ" role="ejez" />
-              <node concept="5m1LJ" id="1kAFVuOJm06" role="Qclyd">
-                <node concept="ravOK" id="1l358m1EV2l" role="EsEvE">
-                  <node concept="oLUAB" id="2v6AsACq4_1" role="TWqAL">
+            <node concept="b2w3j" id="3bFrDzl$Iqd" role="jy1fo">
+              <node concept="F3eBN" id="1N3Bi0GNuVI" role="ejez" />
+              <node concept="5m1LJ" id="1IhmYHUZlSx" role="Qclyd">
+                <node concept="ravOK" id="2C50jhpCQMc" role="EsEvE">
+                  <node concept="oLUAB" id="3i30vEOLW0Q" role="TWqAL">
                     <ref role="5lETD" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
                   </node>
                 </node>
@@ -3299,194 +3634,194 @@
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="3fxN8vL_Ftu" role="SvvUg">
-          <node concept="PBK9_" id="388yKGd_CJm" role="7$h09">
+        <node concept="WF6E$" id="1WKof7u7kZ7" role="SvvUg">
+          <node concept="PBK9_" id="1WsXbHvQKZd" role="7$h09">
             <property role="6I4aa" value="escala" />
-            <node concept="bnVA6" id="3JeayFgUp74" role="nFu$x">
+            <node concept="bnVA6" id="28b5FHUE5kf" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:1f5l6TPm9aI" resolve="Escala" />
             </node>
-            <node concept="b2w3j" id="3R58nntfEkN" role="jy1fo">
-              <node concept="lRVU3" id="1mmKIdDstGN" role="ejez">
-                <ref role="tYG_9" node="1P2SRNYUeU_" resolve="materia" />
+            <node concept="b2w3j" id="2rfh1gDH9Zc" role="jy1fo">
+              <node concept="lRVU3" id="33Lw$KGyotd" role="ejez">
+                <ref role="tYG_9" node="3Ja2lxeHLUk" resolve="materia" />
               </node>
-              <node concept="C9G3Z" id="3Nm4vSeFKu2" role="Qclyd">
+              <node concept="C9G3Z" id="10wZ5qGZiri" role="Qclyd">
                 <ref role="Ky0ZG" node="1bPWt1b9aNv" resolve="escala" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="1kCXe_MACkt" role="SvvUg">
-          <node concept="OYXHK" id="1E_eBGHAWGf" role="edSj1">
-            <node concept="lRVU3" id="28SRV9tIthe" role="Pi$1Y">
-              <ref role="tYG_9" node="388yKGd_CJm" resolve="escala" />
+        <node concept="Idqzc" id="2Fl3$xEp2NR" role="SvvUg">
+          <node concept="OYXHK" id="2bFQ4rh7r3G" role="edSj1">
+            <node concept="lRVU3" id="1zFhRjrWQCY" role="Pi$1Y">
+              <ref role="tYG_9" node="1WsXbHvQKZd" resolve="escala" />
             </node>
-            <node concept="nwJmh" id="2Wro3mqh_sM" role="NEZhs" />
+            <node concept="nwJmh" id="2vSuqX_8DMJ" role="NEZhs" />
           </node>
-          <node concept="7jy7j" id="1m4p6TvNqUS" role="AxgVc">
-            <node concept="Dq0gV" id="1f6JfO_lIqa" role="SvvUg">
-              <node concept="bWK5L" id="2LIGII4rx2I" role="J77PG">
+          <node concept="7jy7j" id="1AFPIhpfvVe" role="AxgVc">
+            <node concept="Dq0gV" id="1ADucpbDbkG" role="SvvUg">
+              <node concept="bWK5L" id="1gTjlKMrPn7" role="J77PG">
                 <property role="isHXV" value="SIN_ESCALA" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="2$AX3kkJstS" role="SvvUg">
-          <node concept="PBK9_" id="2eT0Y0$u2_2" role="7$h09">
+        <node concept="WF6E$" id="2ZuvqdMNy7_" role="SvvUg">
+          <node concept="PBK9_" id="2LadhEVsaA7" role="7$h09">
             <property role="6I4aa" value="acumulado" />
-            <node concept="bR0tw" id="3mtzFUq6aVB" role="nFu$x" />
-            <node concept="b2w3j" id="2f7xwi0qL7n" role="jy1fo">
-              <node concept="F3eBN" id="3Lf5N4i95$d" role="ejez" />
-              <node concept="C9G3Z" id="1d1s$WSeVja" role="Qclyd">
-                <ref role="Ky0ZG" node="2V77Ki03mG_" resolve="acumulado" />
+            <node concept="bR0tw" id="3KPDpvewfaF" role="nFu$x" />
+            <node concept="b2w3j" id="2X614MNJ4QS" role="jy1fo">
+              <node concept="F3eBN" id="3aT7YIDhJ4W" role="ejez" />
+              <node concept="C9G3Z" id="1AKofi33B$$" role="Qclyd">
+                <ref role="Ky0ZG" node="1LfVoLxXCUJ" resolve="acumulado" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="2RwgxBC1Z8Y" role="SvvUg">
-          <node concept="PBK9_" id="3nDQVcOPnhJ" role="7$h09">
+        <node concept="WF6E$" id="1PTf_r2J4KY" role="SvvUg">
+          <node concept="PBK9_" id="2UN3M0HuyQD" role="7$h09">
             <property role="6I4aa" value="pendiente" />
-            <node concept="bR0tw" id="1vS4tgSNAwp" role="nFu$x" />
-            <node concept="b2w3j" id="2PjEBwt7$cw" role="jy1fo">
-              <node concept="F3eBN" id="3Gb0kLCeZTF" role="ejez" />
-              <node concept="C9G3Z" id="1DLCMT58PgL" role="Qclyd">
-                <ref role="Ky0ZG" node="1qgRhzzw2yy" resolve="pesoPendiente" />
+            <node concept="bR0tw" id="2nRWD7iKUKW" role="nFu$x" />
+            <node concept="b2w3j" id="1xIzLrrHMp8" role="jy1fo">
+              <node concept="F3eBN" id="2QaQ95_C234" role="ejez" />
+              <node concept="C9G3Z" id="2zz_3q$xtm3" role="Qclyd">
+                <ref role="Ky0ZG" node="2OI0IPWTU7c" resolve="pesoPendiente" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="15BRkiXX55G" role="SvvUg">
-          <node concept="S9sEK" id="2OX5oRSupXs" role="edSj1">
-            <node concept="lRVU3" id="1_XMK5zZRjO" role="Pi$1Y">
-              <ref role="tYG_9" node="3nDQVcOPnhJ" resolve="pendiente" />
+        <node concept="Idqzc" id="1HDdpshpv2O" role="SvvUg">
+          <node concept="S9sEK" id="2nx7bTDlWlS" role="edSj1">
+            <node concept="lRVU3" id="2Mxxp_CiZVM" role="Pi$1Y">
+              <ref role="tYG_9" node="2UN3M0HuyQD" resolve="pendiente" />
             </node>
-            <node concept="xmS24" id="3_fYCpQRxjK" role="NEZhs">
+            <node concept="xmS24" id="39wMs6uO9TO" role="NEZhs">
               <property role="INXoS" value="0.0001" />
             </node>
           </node>
-          <node concept="7jy7j" id="3wDaE6T_Zc2" role="AxgVc">
-            <node concept="Idqzc" id="3nG4kj5w$2X" role="SvvUg">
-              <node concept="bLogF" id="1JQxJWzEYs5" role="edSj1">
-                <node concept="lRVU3" id="21LAbUdMksB" role="Pi$1Y">
-                  <ref role="tYG_9" node="2eT0Y0$u2_2" resolve="acumulado" />
+          <node concept="7jy7j" id="3TU7bGX3aV5" role="AxgVc">
+            <node concept="Idqzc" id="1r$r9Btrlqz" role="SvvUg">
+              <node concept="bLogF" id="3qIpe2K_rR6" role="edSj1">
+                <node concept="lRVU3" id="2ZtqXMAAvnc" role="Pi$1Y">
+                  <ref role="tYG_9" node="2LadhEVsaA7" resolve="acumulado" />
                 </node>
-                <node concept="b2w3j" id="27MRl2UMtxr" role="NEZhs">
-                  <node concept="lRVU3" id="26PL$Qfq9A1" role="ejez">
-                    <ref role="tYG_9" node="388yKGd_CJm" resolve="escala" />
+                <node concept="b2w3j" id="3fl2ssGDSnh" role="NEZhs">
+                  <node concept="lRVU3" id="35FrkA_sBpP" role="ejez">
+                    <ref role="tYG_9" node="1WsXbHvQKZd" resolve="escala" />
                   </node>
-                  <node concept="C9G3Z" id="14qp$qcsxWa" role="Qclyd">
+                  <node concept="C9G3Z" id="2v9rpfFsLrf" role="Qclyd">
                     <ref role="Ky0ZG" node="1mdh_R9ObRe" resolve="aprobatoriaNum" />
                   </node>
                 </node>
               </node>
-              <node concept="7jy7j" id="33pKVTHz5Nk" role="AxgVc">
-                <node concept="Dq0gV" id="3rGDEDsdWQg" role="SvvUg">
-                  <node concept="bWK5L" id="1ZcSrCL6kdM" role="J77PG">
+              <node concept="7jy7j" id="2LucT2ixR8h" role="AxgVc">
+                <node concept="Dq0gV" id="1C5vmpcOjUs" role="SvvUg">
+                  <node concept="bWK5L" id="3LIJrNm$WMW" role="J77PG">
                     <property role="isHXV" value="APROBADO" />
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="Dq0gV" id="2ZqwEsxoUs1" role="SvvUg">
-              <node concept="bWK5L" id="1eiVCtfzJXs" role="J77PG">
+            <node concept="Dq0gV" id="3tcE2W9nLWS" role="SvvUg">
+              <node concept="bWK5L" id="1I72yj0kekV" role="J77PG">
                 <property role="isHXV" value="REPROBADO" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="37RVHxf_wkv" role="SvvUg">
-          <node concept="bLogF" id="32rH_j74RPO" role="edSj1">
-            <node concept="lRVU3" id="3YTshTWZi9C" role="Pi$1Y">
-              <ref role="tYG_9" node="2eT0Y0$u2_2" resolve="acumulado" />
+        <node concept="Idqzc" id="2J3bQwfZTJm" role="SvvUg">
+          <node concept="bLogF" id="1fc4rzb0nAS" role="edSj1">
+            <node concept="lRVU3" id="3Gw5efeplce" role="Pi$1Y">
+              <ref role="tYG_9" node="2LadhEVsaA7" resolve="acumulado" />
             </node>
-            <node concept="b2w3j" id="2yGXxWIjPa0" role="NEZhs">
-              <node concept="lRVU3" id="1umKATqJlHF" role="ejez">
-                <ref role="tYG_9" node="388yKGd_CJm" resolve="escala" />
+            <node concept="b2w3j" id="19psbUBRG30" role="NEZhs">
+              <node concept="lRVU3" id="1IjrdSrNjgv" role="ejez">
+                <ref role="tYG_9" node="1WsXbHvQKZd" resolve="escala" />
               </node>
-              <node concept="C9G3Z" id="3qntrk1TJd$" role="Qclyd">
+              <node concept="C9G3Z" id="3QlUOh5vd3F" role="Qclyd">
                 <ref role="Ky0ZG" node="1mdh_R9ObRe" resolve="aprobatoriaNum" />
               </node>
             </node>
           </node>
-          <node concept="7jy7j" id="1S6WuN30Wo7" role="AxgVc">
-            <node concept="Dq0gV" id="3SBH49MNfWx" role="SvvUg">
-              <node concept="bWK5L" id="2vT0eVWEuNo" role="J77PG">
+          <node concept="7jy7j" id="1NzeLV2z8$0" role="AxgVc">
+            <node concept="Dq0gV" id="3HpVfMthNtn" role="SvvUg">
+              <node concept="bWK5L" id="3kIK3NsL86R" role="J77PG">
                 <property role="isHXV" value="APROBADO_ANTICIPADO" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="3rRtBYa39VR" role="SvvUg">
-          <node concept="JfwlF" id="3EjYuaaPo91" role="edSj1">
-            <node concept="b2w3j" id="38ctoaMRPdy" role="Pi$1Y">
-              <node concept="F3eBN" id="2oVbOUFa6gv" role="ejez" />
-              <node concept="C9G3Z" id="2PMgYdtDesi" role="Qclyd">
-                <ref role="Ky0ZG" node="2d3trnj8eXD" resolve="notaNecesaria" />
+        <node concept="Idqzc" id="3CcJt1cpKSi" role="SvvUg">
+          <node concept="JfwlF" id="1kjAiHW4Doa" role="edSj1">
+            <node concept="b2w3j" id="1qxhuicMt52" role="Pi$1Y">
+              <node concept="F3eBN" id="3qZTQRdVYdS" role="ejez" />
+              <node concept="C9G3Z" id="29O6wLcbocM" role="Qclyd">
+                <ref role="Ky0ZG" node="1DzFgEgH31l" resolve="notaNecesaria" />
               </node>
             </node>
-            <node concept="b2w3j" id="3Eu8HPUd8Zr" role="NEZhs">
-              <node concept="lRVU3" id="3JOqmVwy9_p" role="ejez">
-                <ref role="tYG_9" node="388yKGd_CJm" resolve="escala" />
+            <node concept="b2w3j" id="3_nBZ4K8nDH" role="NEZhs">
+              <node concept="lRVU3" id="3By1fS9yBjD" role="ejez">
+                <ref role="tYG_9" node="1WsXbHvQKZd" resolve="escala" />
               </node>
-              <node concept="C9G3Z" id="2ToGZyP$zAz" role="Qclyd">
+              <node concept="C9G3Z" id="1H6TkztKABa" role="Qclyd">
                 <ref role="Ky0ZG" node="22hpDYo5QNK" resolve="maximoNum" />
               </node>
             </node>
           </node>
-          <node concept="7jy7j" id="2oFBXW1FoNE" role="AxgVc">
-            <node concept="Dq0gV" id="3J1vaGAYRSr" role="SvvUg">
-              <node concept="bWK5L" id="3MThEMzDU4Q" role="J77PG">
+          <node concept="7jy7j" id="32rVx5JPemM" role="AxgVc">
+            <node concept="Dq0gV" id="3gk2EChwSuZ" role="SvvUg">
+              <node concept="bWK5L" id="2WeGB0hUXFN" role="J77PG">
                 <property role="isHXV" value="IMPOSIBLE_APROBAR" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Dq0gV" id="1UuF9wTn24P" role="SvvUg">
-          <node concept="bWK5L" id="1Yqnv3c8fJJ" role="J77PG">
+        <node concept="Dq0gV" id="3t3d11uY_44" role="SvvUg">
+          <node concept="bWK5L" id="1vyuHb1fPLB" role="J77PG">
             <property role="isHXV" value="EN_CURSO" />
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="1BU3jSW8v4u" role="qn6II">
+    <node concept="rUUhP" id="3eLiByrBrVh" role="qn6II">
       <property role="6I4aa" value="aprobada" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="21O4OeUP_iF" role="16lMp" />
-      <node concept="cfKbg" id="1QgROiZSrNe" role="J$wLh" />
-      <node concept="7jy7j" id="3k31mCbevB5" role="qcTMg">
-        <node concept="WF6E$" id="1gY$nbsZMdj" role="SvvUg">
-          <node concept="PBK9_" id="3XRFPQ3QZPh" role="7$h09">
+      <node concept="m8XgE" id="2Yoqj3820o9" role="16lMp" />
+      <node concept="cfKbg" id="1z4M1ODN2MI" role="J$wLh" />
+      <node concept="7jy7j" id="2XTGOdzU49P" role="qcTMg">
+        <node concept="WF6E$" id="20iOEakuEu1" role="SvvUg">
+          <node concept="PBK9_" id="3kSyhAdoPvj" role="7$h09">
             <property role="6I4aa" value="estado" />
-            <node concept="yQL2B" id="2OI0IPWTU7c" role="nFu$x" />
-            <node concept="b2w3j" id="3UGw0hJwf0p" role="jy1fo">
-              <node concept="F3eBN" id="3_rUhROlKJv" role="ejez" />
-              <node concept="C9G3Z" id="1Dl_Qy9Jz$C" role="Qclyd">
-                <ref role="Ky0ZG" node="1EZ$QTzxtMc" resolve="estado" />
+            <node concept="yQL2B" id="1E5WG42Uswx" role="nFu$x" />
+            <node concept="b2w3j" id="39Q6uABGnGn" role="jy1fo">
+              <node concept="F3eBN" id="2d2$CvFr2tp" role="ejez" />
+              <node concept="C9G3Z" id="2VR4slbvouN" role="Qclyd">
+                <ref role="Ky0ZG" node="1nh8iOLeF5f" resolve="estado" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Dq0gV" id="3bxLhtSKiBt" role="SvvUg">
-          <node concept="cQWaC" id="2AohdHCCjXK" role="J77PG">
-            <node concept="b2w3j" id="24C9FvxtaCY" role="Pi$1Y">
-              <node concept="bWK5L" id="1A4$BSxw$jo" role="ejez">
+        <node concept="Dq0gV" id="3hIOZPKTz1C" role="SvvUg">
+          <node concept="cQWaC" id="3y8rgvhdKUo" role="J77PG">
+            <node concept="b2w3j" id="3s2OEKtd_zR" role="Pi$1Y">
+              <node concept="bWK5L" id="1O_aL4X6T56" role="ejez">
                 <property role="isHXV" value="APROBADO" />
               </node>
-              <node concept="Kvq_g" id="2Gu064O93a6" role="Qclyd">
+              <node concept="Kvq_g" id="1LC46QmcM91" role="Qclyd">
                 <ref role="Ky0ZG" to="JAX05:~String.equals(java.lang.Object)" resolve="equals" />
-                <node concept="lRVU3" id="1KEmPfR49U0" role="i5VtH">
-                  <ref role="tYG_9" node="3XRFPQ3QZPh" resolve="estado" />
+                <node concept="lRVU3" id="39Cc1ZsLlwQ" role="i5VtH">
+                  <ref role="tYG_9" node="3kSyhAdoPvj" resolve="estado" />
                 </node>
               </node>
             </node>
-            <node concept="b2w3j" id="1DzFgEgH31l" role="NEZhs">
-              <node concept="bWK5L" id="1C0$WKX0ulj" role="ejez">
+            <node concept="b2w3j" id="1rsVc8doAF7" role="NEZhs">
+              <node concept="bWK5L" id="2gWZNSPCvBt" role="ejez">
                 <property role="isHXV" value="APROBADO_ANTICIPADO" />
               </node>
-              <node concept="Kvq_g" id="2VAhvyi3DWH" role="Qclyd">
+              <node concept="Kvq_g" id="3Qcwe36j6kQ" role="Qclyd">
                 <ref role="Ky0ZG" to="JAX05:~String.equals(java.lang.Object)" resolve="equals" />
-                <node concept="lRVU3" id="27b7kFacsQ4" role="i5VtH">
-                  <ref role="tYG_9" node="3XRFPQ3QZPh" resolve="estado" />
+                <node concept="lRVU3" id="1E42u3sbam8" role="i5VtH">
+                  <ref role="tYG_9" node="3kSyhAdoPvj" resolve="estado" />
                 </node>
               </node>
             </node>
@@ -3494,158 +3829,158 @@
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="3OUs28x_yRl" role="qn6II">
+    <node concept="rUUhP" id="3Ll$KLnXrXa" role="qn6II">
       <property role="6I4aa" value="resumen" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="3xrjhrLaVuB" role="16lMp" />
-      <node concept="yQL2B" id="1jdCp9PM63j" role="J$wLh" />
-      <node concept="7jy7j" id="3zuJeIOSXtL" role="qcTMg">
-        <node concept="Dq0gV" id="15M30ftYCe5" role="SvvUg">
-          <node concept="IUIQh" id="2okUDKpfNCD" role="J77PG">
-            <node concept="IUIQh" id="1uZiWPXx7VW" role="Pi$1Y">
-              <node concept="IUIQh" id="3dV4DksWAnG" role="Pi$1Y">
-                <node concept="IUIQh" id="1JLU3Cq00B5" role="Pi$1Y">
-                  <node concept="IUIQh" id="2gG_A0yh1Mv" role="Pi$1Y">
-                    <node concept="IUIQh" id="3xtYfb4RTGe" role="Pi$1Y">
-                      <node concept="bWK5L" id="3MKV9msRpvQ" role="Pi$1Y">
+      <node concept="m8XgE" id="2GByJwLmooW" role="16lMp" />
+      <node concept="yQL2B" id="2$J$mYxXRTL" role="J$wLh" />
+      <node concept="7jy7j" id="1WM9iGrHY9j" role="qcTMg">
+        <node concept="Dq0gV" id="35GDCNj18kl" role="SvvUg">
+          <node concept="IUIQh" id="320pxT0OLex" role="J77PG">
+            <node concept="IUIQh" id="2NVqxma9D2F" role="Pi$1Y">
+              <node concept="IUIQh" id="3OAMJU8pSO2" role="Pi$1Y">
+                <node concept="IUIQh" id="3nw0eHWN8sS" role="Pi$1Y">
+                  <node concept="IUIQh" id="3y_UnAbA5Nl" role="Pi$1Y">
+                    <node concept="IUIQh" id="3KMYFJS_4xq" role="Pi$1Y">
+                      <node concept="bWK5L" id="1Z5ZhJrtumv" role="Pi$1Y">
                         <property role="isHXV" value="acumulado " />
                       </node>
-                      <node concept="eNLQe" id="3mScv47PTTx" role="NEZhs">
-                        <node concept="IUIQh" id="1jrGDpvS4yg" role="7SPXT">
-                          <node concept="bWK5L" id="2vyPixxzbLd" role="Pi$1Y">
+                      <node concept="eNLQe" id="1wYCe_xhBE_" role="NEZhs">
+                        <node concept="IUIQh" id="2FtToXAWivV" role="7SPXT">
+                          <node concept="bWK5L" id="13JBzmvWpOm" role="Pi$1Y">
                             <property role="isHXV" value="" />
                           </node>
-                          <node concept="wqadp" id="2W8xsVNEz4C" role="NEZhs">
-                            <node concept="tW$qv" id="1b_F4NLWv9u" role="Pi$1Y">
+                          <node concept="wqadp" id="1AjqulN2P$p" role="NEZhs">
+                            <node concept="tW$qv" id="1xKO9oN59xX" role="Pi$1Y">
                               <ref role="RumkM" to="JAX05:~Math" resolve="Math" />
                               <ref role="Ky0ZG" to="JAX05:~Math.round(double)" resolve="round" />
-                              <node concept="TjY_3" id="3dUVhx_jG6P" role="i5VtH">
-                                <node concept="eNLQe" id="1NdoR3SWHO5" role="Pi$1Y">
-                                  <node concept="b2w3j" id="11xlDd$TKb8" role="7SPXT">
-                                    <node concept="F3eBN" id="1DrvpY4LGnu" role="ejez" />
-                                    <node concept="C9G3Z" id="3QhPuP$9Zze" role="Qclyd">
-                                      <ref role="Ky0ZG" node="2V77Ki03mG_" resolve="acumulado" />
+                              <node concept="TjY_3" id="29rOv_$LqL5" role="i5VtH">
+                                <node concept="eNLQe" id="3ArPQ9E8UWz" role="Pi$1Y">
+                                  <node concept="b2w3j" id="3_f2inP4nxy" role="7SPXT">
+                                    <node concept="F3eBN" id="1sdeL4dYwLu" role="ejez" />
+                                    <node concept="C9G3Z" id="3FAWPOvS5fd" role="Qclyd">
+                                      <ref role="Ky0ZG" node="1LfVoLxXCUJ" resolve="acumulado" />
                                     </node>
                                   </node>
                                 </node>
-                                <node concept="xmS24" id="34UlbgVCCGJ" role="NEZhs">
+                                <node concept="xmS24" id="3BhJLTyabGJ" role="NEZhs">
                                   <property role="INXoS" value="100.0" />
                                 </node>
                               </node>
                             </node>
-                            <node concept="xmS24" id="3WELgQLpvGr" role="NEZhs">
+                            <node concept="xmS24" id="1jq0W58wQ8G" role="NEZhs">
                               <property role="INXoS" value="100.0" />
                             </node>
                           </node>
                         </node>
                       </node>
                     </node>
-                    <node concept="bWK5L" id="3VVUmi1VAcZ" role="NEZhs">
+                    <node concept="bWK5L" id="3K4vF7eCcuY" role="NEZhs">
                       <property role="isHXV" value=" con " />
                     </node>
                   </node>
-                  <node concept="eNLQe" id="1TupedxnB55" role="NEZhs">
-                    <node concept="IUIQh" id="2BLV18Pbquc" role="7SPXT">
-                      <node concept="bWK5L" id="1xjiKrzOGpd" role="Pi$1Y">
+                  <node concept="eNLQe" id="3WkB3F84ASy" role="NEZhs">
+                    <node concept="IUIQh" id="3Rt9mZc7KrF" role="7SPXT">
+                      <node concept="bWK5L" id="1u8X3rKySRN" role="Pi$1Y">
                         <property role="isHXV" value="" />
                       </node>
-                      <node concept="wqadp" id="26fBB25LQpt" role="NEZhs">
-                        <node concept="tW$qv" id="18$CXP0Xh4Z" role="Pi$1Y">
+                      <node concept="wqadp" id="2pmKJtRuLs1" role="NEZhs">
+                        <node concept="tW$qv" id="1JBCrDCovyC" role="Pi$1Y">
                           <ref role="RumkM" to="JAX05:~Math" resolve="Math" />
                           <ref role="Ky0ZG" to="JAX05:~Math.round(double)" resolve="round" />
-                          <node concept="TjY_3" id="3q4REe$DBDr" role="i5VtH">
-                            <node concept="eNLQe" id="2vpw39E_QvJ" role="Pi$1Y">
-                              <node concept="b2w3j" id="31h9gARkF1z" role="7SPXT">
-                                <node concept="F3eBN" id="27mW4G5FNhu" role="ejez" />
-                                <node concept="C9G3Z" id="390VtvWXB_p" role="Qclyd">
-                                  <ref role="Ky0ZG" node="3bNJQNjVLhl" resolve="pesoEvaluado" />
+                          <node concept="TjY_3" id="1T2G0jVhwUv" role="i5VtH">
+                            <node concept="eNLQe" id="33BI7v2KIS1" role="Pi$1Y">
+                              <node concept="b2w3j" id="24LsXUwNT6b" role="7SPXT">
+                                <node concept="F3eBN" id="2WFUt7Avlj9" role="ejez" />
+                                <node concept="C9G3Z" id="2x2fHgjpMGp" role="Qclyd">
+                                  <ref role="Ky0ZG" node="1NeA6B9aS8X" resolve="pesoEvaluado" />
                                 </node>
                               </node>
                             </node>
-                            <node concept="xmS24" id="3en8r8Xfew0" role="NEZhs">
+                            <node concept="xmS24" id="1ENTJHgbPsZ" role="NEZhs">
                               <property role="INXoS" value="100.0" />
                             </node>
                           </node>
                         </node>
-                        <node concept="xmS24" id="21K144Cu2Yv" role="NEZhs">
+                        <node concept="xmS24" id="3zjWloFTP9D" role="NEZhs">
                           <property role="INXoS" value="100.0" />
                         </node>
                       </node>
                     </node>
                   </node>
                 </node>
-                <node concept="bWK5L" id="2HfwvZ2CubH" role="NEZhs">
+                <node concept="bWK5L" id="2z_4Vc1nfGI" role="NEZhs">
                   <property role="isHXV" value="% evaluado; necesita " />
                 </node>
               </node>
-              <node concept="eNLQe" id="1AJyO4R5hWL" role="NEZhs">
-                <node concept="IUIQh" id="30t0PReebTy" role="7SPXT">
-                  <node concept="bWK5L" id="37$nMnUfSyO" role="Pi$1Y">
+              <node concept="eNLQe" id="2VKw3zWlzTd" role="NEZhs">
+                <node concept="IUIQh" id="1SX1usgk2iX" role="7SPXT">
+                  <node concept="bWK5L" id="23ZAUSTrjvk" role="Pi$1Y">
                     <property role="isHXV" value="" />
                   </node>
-                  <node concept="wqadp" id="37uE_6$pZEv" role="NEZhs">
-                    <node concept="tW$qv" id="3Vo79_61J9M" role="Pi$1Y">
+                  <node concept="wqadp" id="2sIkxJftFJC" role="NEZhs">
+                    <node concept="tW$qv" id="13_koT3q8XF" role="Pi$1Y">
                       <ref role="RumkM" to="JAX05:~Math" resolve="Math" />
                       <ref role="Ky0ZG" to="JAX05:~Math.round(double)" resolve="round" />
-                      <node concept="TjY_3" id="1qdUwxNvxg6" role="i5VtH">
-                        <node concept="eNLQe" id="1nh8iOLeF5f" role="Pi$1Y">
-                          <node concept="b2w3j" id="1cagw9$sQkY" role="7SPXT">
-                            <node concept="F3eBN" id="1uixRpfwOml" role="ejez" />
-                            <node concept="C9G3Z" id="3jGnP3D4vMM" role="Qclyd">
-                              <ref role="Ky0ZG" node="2d3trnj8eXD" resolve="notaNecesaria" />
+                      <node concept="TjY_3" id="1QpS94859J4" role="i5VtH">
+                        <node concept="eNLQe" id="3Q6C4AeLlPM" role="Pi$1Y">
+                          <node concept="b2w3j" id="27eFN2aTzUj" role="7SPXT">
+                            <node concept="F3eBN" id="1nd4SONiLqD" role="ejez" />
+                            <node concept="C9G3Z" id="2CXQb1B0hji" role="Qclyd">
+                              <ref role="Ky0ZG" node="1DzFgEgH31l" resolve="notaNecesaria" />
                             </node>
                           </node>
                         </node>
-                        <node concept="xmS24" id="1dTKL6Ze4HI" role="NEZhs">
+                        <node concept="xmS24" id="1tOGx2GBDPp" role="NEZhs">
                           <property role="INXoS" value="100.0" />
                         </node>
                       </node>
                     </node>
-                    <node concept="xmS24" id="3Ja2lxeHLUk" role="NEZhs">
+                    <node concept="xmS24" id="2sSZzFE8b5i" role="NEZhs">
                       <property role="INXoS" value="100.0" />
                     </node>
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="eNLQe" id="3wiRZvG8UQ4" role="NEZhs">
-              <node concept="IUIQh" id="3bFrDzl$Iqd" role="7SPXT">
-                <node concept="IUIQh" id="1N3Bi0GNuVI" role="Pi$1Y">
-                  <node concept="bWK5L" id="1IhmYHUZlSx" role="Pi$1Y">
+            <node concept="eNLQe" id="3AFJ4paJ1e9" role="NEZhs">
+              <node concept="IUIQh" id="1e8DuROdKej" role="7SPXT">
+                <node concept="IUIQh" id="1VVtCrsrN01" role="Pi$1Y">
+                  <node concept="bWK5L" id="2jitPoZ1qYe" role="Pi$1Y">
                     <property role="isHXV" value=" en el " />
                   </node>
-                  <node concept="eNLQe" id="2C50jhpCQMc" role="NEZhs">
-                    <node concept="IUIQh" id="3i30vEOLW0Q" role="7SPXT">
-                      <node concept="bWK5L" id="1WKof7u7kZ7" role="Pi$1Y">
+                  <node concept="eNLQe" id="3zdpkK2XvV3" role="NEZhs">
+                    <node concept="IUIQh" id="3v5Bc5Vcbni" role="7SPXT">
+                      <node concept="bWK5L" id="188ydbLhVZr" role="Pi$1Y">
                         <property role="isHXV" value="" />
                       </node>
-                      <node concept="wqadp" id="1WsXbHvQKZd" role="NEZhs">
-                        <node concept="tW$qv" id="28b5FHUE5kf" role="Pi$1Y">
+                      <node concept="wqadp" id="31gOqYpzoJG" role="NEZhs">
+                        <node concept="tW$qv" id="2onHFDnWgsI" role="Pi$1Y">
                           <ref role="RumkM" to="JAX05:~Math" resolve="Math" />
                           <ref role="Ky0ZG" to="JAX05:~Math.round(double)" resolve="round" />
-                          <node concept="TjY_3" id="2rfh1gDH9Zc" role="i5VtH">
-                            <node concept="eNLQe" id="33Lw$KGyotd" role="Pi$1Y">
-                              <node concept="b2w3j" id="10wZ5qGZiri" role="7SPXT">
-                                <node concept="F3eBN" id="2Fl3$xEp2NR" role="ejez" />
-                                <node concept="C9G3Z" id="2bFQ4rh7r3G" role="Qclyd">
-                                  <ref role="Ky0ZG" node="1qgRhzzw2yy" resolve="pesoPendiente" />
+                          <node concept="TjY_3" id="1AGCIJBHq4k" role="i5VtH">
+                            <node concept="eNLQe" id="3k3kF$f26Z0" role="Pi$1Y">
+                              <node concept="b2w3j" id="3FnV$WQr40B" role="7SPXT">
+                                <node concept="F3eBN" id="1xAcGFdSKb1" role="ejez" />
+                                <node concept="C9G3Z" id="3rk$553Upjr" role="Qclyd">
+                                  <ref role="Ky0ZG" node="2OI0IPWTU7c" resolve="pesoPendiente" />
                                 </node>
                               </node>
                             </node>
-                            <node concept="xmS24" id="1zFhRjrWQCY" role="NEZhs">
+                            <node concept="xmS24" id="2BfDZDQI9SW" role="NEZhs">
                               <property role="INXoS" value="100.0" />
                             </node>
                           </node>
                         </node>
-                        <node concept="xmS24" id="2vSuqX_8DMJ" role="NEZhs">
+                        <node concept="xmS24" id="1XQREjxrSBQ" role="NEZhs">
                           <property role="INXoS" value="100.0" />
                         </node>
                       </node>
                     </node>
                   </node>
                 </node>
-                <node concept="bWK5L" id="1AFPIhpfvVe" role="NEZhs">
+                <node concept="bWK5L" id="1ThRX55l3HO" role="NEZhs">
                   <property role="isHXV" value="% restante" />
                 </node>
               </node>
@@ -3654,24 +3989,24 @@
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="1ADucpbDbkG" role="qn6II">
+    <node concept="rUUhP" id="38LwDRTJOdq" role="qn6II">
       <property role="6I4aa" value="prerrequisitosPendientes" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="1gTjlKMrPn7" role="16lMp" />
-      <node concept="yQL2B" id="2ZuvqdMNy7_" role="J$wLh" />
-      <node concept="7jy7j" id="2LadhEVsaA7" role="qcTMg">
-        <node concept="WF6E$" id="3KPDpvewfaF" role="SvvUg">
-          <node concept="PBK9_" id="2X614MNJ4QS" role="7$h09">
+      <node concept="m8XgE" id="1FLp1VzXo3r" role="16lMp" />
+      <node concept="yQL2B" id="3mD0Nir2oS3" role="J$wLh" />
+      <node concept="7jy7j" id="2Zld5qZu90M" role="qcTMg">
+        <node concept="WF6E$" id="338QDbg9eys" role="SvvUg">
+          <node concept="PBK9_" id="1sS0XT8dnLf" role="7$h09">
             <property role="6I4aa" value="materia" />
-            <node concept="bnVA6" id="3aT7YIDhJ4W" role="nFu$x">
+            <node concept="bnVA6" id="1sEER9hlspe" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
             </node>
-            <node concept="b2w3j" id="1AKofi33B$$" role="jy1fo">
-              <node concept="F3eBN" id="1PTf_r2J4KY" role="ejez" />
-              <node concept="5m1LJ" id="2UN3M0HuyQD" role="Qclyd">
-                <node concept="ravOK" id="2nRWD7iKUKW" role="EsEvE">
-                  <node concept="oLUAB" id="1xIzLrrHMp8" role="TWqAL">
+            <node concept="b2w3j" id="3Eg09kVyWvz" role="jy1fo">
+              <node concept="F3eBN" id="2zlkKPpt6SE" role="ejez" />
+              <node concept="5m1LJ" id="1fu5vNPVLoA" role="Qclyd">
+                <node concept="ravOK" id="3JYUB7Ew7El" role="EsEvE">
+                  <node concept="oLUAB" id="2s$YMZzr1QP" role="TWqAL">
                     <ref role="5lETD" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
                   </node>
                 </node>
@@ -3679,82 +4014,82 @@
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="2QaQ95_C234" role="SvvUg">
-          <node concept="PBK9_" id="2zz_3q$xtm3" role="7$h09">
+        <node concept="WF6E$" id="29245QQUUZX" role="SvvUg">
+          <node concept="PBK9_" id="1mefSdI$_En" role="7$h09">
             <property role="6I4aa" value="txt" />
-            <node concept="yQL2B" id="1HDdpshpv2O" role="nFu$x" />
-            <node concept="bWK5L" id="2nx7bTDlWlS" role="jy1fo">
+            <node concept="yQL2B" id="1cUzAxvGh5m" role="nFu$x" />
+            <node concept="bWK5L" id="1vuwjDb9Pmg" role="jy1fo">
               <property role="isHXV" value="" />
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="2Mxxp_CiZVM" role="SvvUg">
-          <node concept="OYXHK" id="39wMs6uO9TO" role="edSj1">
-            <node concept="lRVU3" id="3TU7bGX3aV5" role="Pi$1Y">
-              <ref role="tYG_9" node="2X614MNJ4QS" resolve="materia" />
+        <node concept="Idqzc" id="18sao1Ij4Fp" role="SvvUg">
+          <node concept="OYXHK" id="3dylQNolLxn" role="edSj1">
+            <node concept="lRVU3" id="3e68ZoEypvJ" role="Pi$1Y">
+              <ref role="tYG_9" node="1sS0XT8dnLf" resolve="materia" />
             </node>
-            <node concept="nwJmh" id="1r$r9Btrlqz" role="NEZhs" />
+            <node concept="nwJmh" id="2EbgTRd5Z1a" role="NEZhs" />
           </node>
-          <node concept="7jy7j" id="3qIpe2K_rR6" role="AxgVc">
-            <node concept="Dq0gV" id="2ZtqXMAAvnc" role="SvvUg">
-              <node concept="lRVU3" id="3fl2ssGDSnh" role="J77PG">
-                <ref role="tYG_9" node="2zz_3q$xtm3" resolve="txt" />
+          <node concept="7jy7j" id="2JvcoN4uprI" role="AxgVc">
+            <node concept="Dq0gV" id="2xX8b2FpEcm" role="SvvUg">
+              <node concept="lRVU3" id="17Fzp85b87F" role="J77PG">
+                <ref role="tYG_9" node="1mefSdI$_En" resolve="txt" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="gYXMt" id="35FrkA_sBpP" role="SvvUg">
-          <node concept="8WhjB" id="2v9rpfFsLrf" role="Ui8om">
+        <node concept="gYXMt" id="3tnVrc5wkjP" role="SvvUg">
+          <node concept="8WhjB" id="2BtEEzkZMH2" role="Ui8om">
             <property role="6I4aa" value="p" />
           </node>
-          <node concept="b2w3j" id="2LucT2ixR8h" role="e84QG">
-            <node concept="lRVU3" id="1C5vmpcOjUs" role="ejez">
-              <ref role="tYG_9" node="2X614MNJ4QS" resolve="materia" />
+          <node concept="b2w3j" id="3RnS1BsIQW6" role="e84QG">
+            <node concept="lRVU3" id="3FcGbuoLGYH" role="ejez">
+              <ref role="tYG_9" node="1sS0XT8dnLf" resolve="materia" />
             </node>
-            <node concept="cuDod" id="3LIJrNm$WMW" role="Qclyd">
+            <node concept="cuDod" id="2Am3RbYt80l" role="Qclyd">
               <ref role="GsZhQ" to="gl9SH:2DYzZH3mAHV" resolve="prerrequisitos" />
             </node>
           </node>
-          <node concept="7jy7j" id="3tcE2W9nLWS" role="GFZTD">
-            <node concept="WF6E$" id="1I72yj0kekV" role="SvvUg">
-              <node concept="PBK9_" id="2J3bQwfZTJm" role="7$h09">
+          <node concept="7jy7j" id="3EncvFA4ge6" role="GFZTD">
+            <node concept="WF6E$" id="1temNPdNGxk" role="SvvUg">
+              <node concept="PBK9_" id="2Dpof_XmJ2R" role="7$h09">
                 <property role="6I4aa" value="pm" />
-                <node concept="bnVA6" id="1fc4rzb0nAS" role="nFu$x">
+                <node concept="bnVA6" id="24S4_OUx2YL" role="nFu$x">
                   <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
                 </node>
-                <node concept="b2w3j" id="3Gw5efeplce" role="jy1fo">
-                  <node concept="RwDTr" id="19psbUBRG30" role="ejez">
-                    <ref role="E9AIj" node="2v9rpfFsLrf" resolve="p" />
+                <node concept="b2w3j" id="2o2zm302K6s" role="jy1fo">
+                  <node concept="RwDTr" id="1qzZUjacksk" role="ejez">
+                    <ref role="E9AIj" node="2BtEEzkZMH2" resolve="p" />
                   </node>
-                  <node concept="uzYYI" id="1IjrdSrNjgv" role="Qclyd">
+                  <node concept="uzYYI" id="1xKtqI0gdq3" role="Qclyd">
                     <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="Idqzc" id="3QlUOh5vd3F" role="SvvUg">
-              <node concept="3GFHx" id="1NzeLV2z8$0" role="edSj1">
-                <node concept="lRVU3" id="3HpVfMthNtn" role="Pi$1Y">
-                  <ref role="tYG_9" node="2J3bQwfZTJm" resolve="pm" />
+            <node concept="Idqzc" id="2auYF0ZPZtK" role="SvvUg">
+              <node concept="3GFHx" id="1a10IW$oGYC" role="edSj1">
+                <node concept="lRVU3" id="3wxmb9WpAkq" role="Pi$1Y">
+                  <ref role="tYG_9" node="2Dpof_XmJ2R" resolve="pm" />
                 </node>
-                <node concept="nwJmh" id="3kIK3NsL86R" role="NEZhs" />
+                <node concept="nwJmh" id="1pU7IPkmW5e" role="NEZhs" />
               </node>
-              <node concept="7jy7j" id="3CcJt1cpKSi" role="AxgVc">
-                <node concept="WF6E$" id="1kjAiHW4Doa" role="SvvUg">
-                  <node concept="PBK9_" id="1qxhuicMt52" role="7$h09">
+              <node concept="7jy7j" id="3D3KMekP1JI" role="AxgVc">
+                <node concept="WF6E$" id="3BAyWpWFTeO" role="SvvUg">
+                  <node concept="PBK9_" id="2_uwPAnKe4j" role="7$h09">
                     <property role="6I4aa" value="filaPre" />
-                    <node concept="bnVA6" id="3qZTQRdVYdS" role="nFu$x">
+                    <node concept="bnVA6" id="3F0_0n0WoZj" role="nFu$x">
                       <ref role="wRAYj" to="gl9SH:1g3r7Q7Ut8w" resolve="FilaEstudiante" />
                     </node>
-                    <node concept="b2w3j" id="29O6wLcbocM" role="jy1fo">
-                      <node concept="lRVU3" id="3_nBZ4K8nDH" role="ejez">
-                        <ref role="tYG_9" node="2J3bQwfZTJm" resolve="pm" />
+                    <node concept="b2w3j" id="2uaYjiICqK9" role="jy1fo">
+                      <node concept="lRVU3" id="1gektubvc96" role="ejez">
+                        <ref role="tYG_9" node="2Dpof_XmJ2R" resolve="pm" />
                       </node>
-                      <node concept="C9G3Z" id="3By1fS9yBjD" role="Qclyd">
+                      <node concept="C9G3Z" id="1f5krZVX598" role="Qclyd">
                         <ref role="Ky0ZG" node="3Gl6eJlI_2I" resolve="filaDe" />
-                        <node concept="b2w3j" id="1H6TkztKABa" role="i5VtH">
-                          <node concept="F3eBN" id="32rVx5JPemM" role="ejez" />
-                          <node concept="uzYYI" id="3gk2EChwSuZ" role="Qclyd">
+                        <node concept="b2w3j" id="1bqESDooa0P" role="i5VtH">
+                          <node concept="F3eBN" id="3qsR2_fN5A9" role="ejez" />
+                          <node concept="uzYYI" id="2F0jooo1MiG" role="Qclyd">
                             <ref role="P5g99" to="gl9SH:2WetXPQCIJR" resolve="estudiante" />
                           </node>
                         </node>
@@ -3762,58 +4097,58 @@
                     </node>
                   </node>
                 </node>
-                <node concept="Idqzc" id="2WeGB0hUXFN" role="SvvUg">
-                  <node concept="cQWaC" id="3t3d11uY_44" role="edSj1">
-                    <node concept="OYXHK" id="1vyuHb1fPLB" role="Pi$1Y">
-                      <node concept="lRVU3" id="3eLiByrBrVh" role="Pi$1Y">
-                        <ref role="tYG_9" node="1qxhuicMt52" resolve="filaPre" />
+                <node concept="Idqzc" id="3pidRx8nHj0" role="SvvUg">
+                  <node concept="cQWaC" id="2Fpcm3pP836" role="edSj1">
+                    <node concept="OYXHK" id="3Vtbin3S0Vf" role="Pi$1Y">
+                      <node concept="lRVU3" id="3bnNQ8ycEdq" role="Pi$1Y">
+                        <ref role="tYG_9" node="2_uwPAnKe4j" resolve="filaPre" />
                       </node>
-                      <node concept="nwJmh" id="2Yoqj3820o9" role="NEZhs" />
+                      <node concept="nwJmh" id="23IqLHP2VZu" role="NEZhs" />
                     </node>
-                    <node concept="UWv4a" id="1z4M1ODN2MI" role="NEZhs">
-                      <node concept="b2w3j" id="2XTGOdzU49P" role="kF_Tg">
-                        <node concept="lRVU3" id="20iOEakuEu1" role="ejez">
-                          <ref role="tYG_9" node="1qxhuicMt52" resolve="filaPre" />
+                    <node concept="UWv4a" id="1oBVvDNhZGs" role="NEZhs">
+                      <node concept="b2w3j" id="3TiISzYgJjh" role="kF_Tg">
+                        <node concept="lRVU3" id="3oG6Hbo100o" role="ejez">
+                          <ref role="tYG_9" node="2_uwPAnKe4j" resolve="filaPre" />
                         </node>
-                        <node concept="C9G3Z" id="3kSyhAdoPvj" role="Qclyd">
-                          <ref role="Ky0ZG" node="1BU3jSW8v4u" resolve="aprobada" />
+                        <node concept="C9G3Z" id="2HaRWYnRWI0" role="Qclyd">
+                          <ref role="Ky0ZG" node="3eLiByrBrVh" resolve="aprobada" />
                         </node>
                       </node>
                     </node>
                   </node>
-                  <node concept="7jy7j" id="1E5WG42Uswx" role="AxgVc">
-                    <node concept="Idqzc" id="39Q6uABGnGn" role="SvvUg">
-                      <node concept="3GFHx" id="2d2$CvFr2tp" role="edSj1">
-                        <node concept="lRVU3" id="2VR4slbvouN" role="Pi$1Y">
-                          <ref role="tYG_9" node="2zz_3q$xtm3" resolve="txt" />
+                  <node concept="7jy7j" id="317k8m5aSTS" role="AxgVc">
+                    <node concept="Idqzc" id="3VKgKoqnq7F" role="SvvUg">
+                      <node concept="3GFHx" id="2YrRpQdr$8G" role="edSj1">
+                        <node concept="lRVU3" id="2cEbZ1RRYWy" role="Pi$1Y">
+                          <ref role="tYG_9" node="1mefSdI$_En" resolve="txt" />
                         </node>
-                        <node concept="bWK5L" id="3hIOZPKTz1C" role="NEZhs">
+                        <node concept="bWK5L" id="1INbpWVm6Gd" role="NEZhs">
                           <property role="isHXV" value="" />
                         </node>
                       </node>
-                      <node concept="7jy7j" id="3y8rgvhdKUo" role="AxgVc">
-                        <node concept="EByE_" id="3s2OEKtd_zR" role="SvvUg">
-                          <node concept="Z6ejp" id="1O_aL4X6T56" role="1kiT$">
-                            <node concept="lRVU3" id="1LC46QmcM91" role="9N7ZC">
-                              <ref role="tYG_9" node="2zz_3q$xtm3" resolve="txt" />
+                      <node concept="7jy7j" id="1RUhwCOogtS" role="AxgVc">
+                        <node concept="EByE_" id="3J82DqxgdWQ" role="SvvUg">
+                          <node concept="Z6ejp" id="1vfz5xp8qQo" role="1kiT$">
+                            <node concept="lRVU3" id="2i7z44QWPX6" role="9N7ZC">
+                              <ref role="tYG_9" node="1mefSdI$_En" resolve="txt" />
                             </node>
-                            <node concept="bWK5L" id="39Cc1ZsLlwQ" role="XU_x$">
+                            <node concept="bWK5L" id="3k7v_lQSrTA" role="XU_x$">
                               <property role="isHXV" value=", " />
                             </node>
                           </node>
                         </node>
                       </node>
                     </node>
-                    <node concept="EByE_" id="1rsVc8doAF7" role="SvvUg">
-                      <node concept="Z6ejp" id="2gWZNSPCvBt" role="1kiT$">
-                        <node concept="lRVU3" id="3Qcwe36j6kQ" role="9N7ZC">
-                          <ref role="tYG_9" node="2zz_3q$xtm3" resolve="txt" />
+                    <node concept="EByE_" id="1mgyFZiSMv4" role="SvvUg">
+                      <node concept="Z6ejp" id="3DDzRNR8Pdw" role="1kiT$">
+                        <node concept="lRVU3" id="1F2Y6P0myGq" role="9N7ZC">
+                          <ref role="tYG_9" node="1mefSdI$_En" resolve="txt" />
                         </node>
-                        <node concept="b2w3j" id="1E42u3sbam8" role="XU_x$">
-                          <node concept="lRVU3" id="3Ll$KLnXrXa" role="ejez">
-                            <ref role="tYG_9" node="2J3bQwfZTJm" resolve="pm" />
+                        <node concept="b2w3j" id="1TTJIc9EeJ0" role="XU_x$">
+                          <node concept="lRVU3" id="2UWOFx4wkZP" role="ejez">
+                            <ref role="tYG_9" node="2Dpof_XmJ2R" resolve="pm" />
                           </node>
-                          <node concept="Y$6ee" id="2GByJwLmooW" role="Qclyd">
+                          <node concept="Y$6ee" id="2EOcqdZuwgA" role="Qclyd">
                             <ref role="hcRSv" to="zG3H6:h0TrG11" resolve="name" />
                           </node>
                         </node>
@@ -3825,48 +4160,48 @@
             </node>
           </node>
         </node>
-        <node concept="Dq0gV" id="2$J$mYxXRTL" role="SvvUg">
-          <node concept="lRVU3" id="1WM9iGrHY9j" role="J77PG">
-            <ref role="tYG_9" node="2zz_3q$xtm3" resolve="txt" />
+        <node concept="Dq0gV" id="1quexV9D9b7" role="SvvUg">
+          <node concept="lRVU3" id="3inkfi3Px8p" role="J77PG">
+            <ref role="tYG_9" node="1mefSdI$_En" resolve="txt" />
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="35GDCNj18kl" role="qn6II">
+    <node concept="rUUhP" id="1tN5JtXIm6F" role="qn6II">
       <property role="6I4aa" value="llenarConNecesaria" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="320pxT0OLex" role="16lMp" />
-      <node concept="bc3qA" id="2NVqxma9D2F" role="J$wLh" />
-      <node concept="7jy7j" id="3OAMJU8pSO2" role="qcTMg">
-        <node concept="WF6E$" id="3nw0eHWN8sS" role="SvvUg">
-          <node concept="PBK9_" id="3y_UnAbA5Nl" role="7$h09">
+      <node concept="m8XgE" id="3HWfUBaQkxZ" role="16lMp" />
+      <node concept="bc3qA" id="38gF836HVoN" role="J$wLh" />
+      <node concept="7jy7j" id="3jJAJ32igMb" role="qcTMg">
+        <node concept="WF6E$" id="23nCIrGaXH$" role="SvvUg">
+          <node concept="PBK9_" id="3nPeIV7OFIH" role="7$h09">
             <property role="6I4aa" value="planilla" />
-            <node concept="bnVA6" id="3KMYFJS_4xq" role="nFu$x">
+            <node concept="bnVA6" id="1s1ljt8VFoI" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
             </node>
-            <node concept="6UK9e" id="1Z5ZhJrtumv" role="jy1fo">
-              <node concept="b2w3j" id="1wYCe_xhBE_" role="bJTkG">
-                <node concept="F3eBN" id="2FtToXAWivV" role="ejez" />
-                <node concept="QF7xe" id="13JBzmvWpOm" role="Qclyd" />
+            <node concept="6UK9e" id="2GSdNafziw9" role="jy1fo">
+              <node concept="b2w3j" id="397I1g_OltA" role="bJTkG">
+                <node concept="F3eBN" id="2x1jXn6vLN4" role="ejez" />
+                <node concept="QF7xe" id="2DdV3hpGc5R" role="Qclyd" />
               </node>
-              <node concept="oLUAB" id="1AjqulN2P$p" role="Zop04">
+              <node concept="oLUAB" id="3pjMOSK0J06" role="Zop04">
                 <ref role="5lETD" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="1xKO9oN59xX" role="SvvUg">
-          <node concept="PBK9_" id="29rOv_$LqL5" role="7$h09">
+        <node concept="WF6E$" id="1Hp7jdUzcED" role="SvvUg">
+          <node concept="PBK9_" id="2$OEOCjOJlD" role="7$h09">
             <property role="6I4aa" value="materia" />
-            <node concept="bnVA6" id="3ArPQ9E8UWz" role="nFu$x">
+            <node concept="bnVA6" id="2p7kbzRSb8D" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
             </node>
-            <node concept="b2w3j" id="3_f2inP4nxy" role="jy1fo">
-              <node concept="F3eBN" id="1sdeL4dYwLu" role="ejez" />
-              <node concept="5m1LJ" id="3FAWPOvS5fd" role="Qclyd">
-                <node concept="ravOK" id="3BhJLTyabGJ" role="EsEvE">
-                  <node concept="oLUAB" id="1jq0W58wQ8G" role="TWqAL">
+            <node concept="b2w3j" id="25TJvsOAQbs" role="jy1fo">
+              <node concept="F3eBN" id="35eqS4E6eO9" role="ejez" />
+              <node concept="5m1LJ" id="3NJ_4x6cWvl" role="Qclyd">
+                <node concept="ravOK" id="1Dv2mi_CF2G" role="EsEvE">
+                  <node concept="oLUAB" id="1oUdVweNZt5" role="TWqAL">
                     <ref role="5lETD" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
                   </node>
                 </node>
@@ -3874,89 +4209,89 @@
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="3K4vF7eCcuY" role="SvvUg">
-          <node concept="cQWaC" id="3WkB3F84ASy" role="edSj1">
-            <node concept="OYXHK" id="3Rt9mZc7KrF" role="Pi$1Y">
-              <node concept="lRVU3" id="1u8X3rKySRN" role="Pi$1Y">
-                <ref role="tYG_9" node="3y_UnAbA5Nl" resolve="planilla" />
+        <node concept="Idqzc" id="10HB9c32Do1" role="SvvUg">
+          <node concept="cQWaC" id="2NIVXE37qXo" role="edSj1">
+            <node concept="OYXHK" id="3$wzDKVC99r" role="Pi$1Y">
+              <node concept="lRVU3" id="1LQSiOILwAe" role="Pi$1Y">
+                <ref role="tYG_9" node="3nPeIV7OFIH" resolve="planilla" />
               </node>
-              <node concept="nwJmh" id="2pmKJtRuLs1" role="NEZhs" />
+              <node concept="nwJmh" id="2EG9Ivpuj0U" role="NEZhs" />
             </node>
-            <node concept="OYXHK" id="1JBCrDCovyC" role="NEZhs">
-              <node concept="lRVU3" id="1T2G0jVhwUv" role="Pi$1Y">
-                <ref role="tYG_9" node="29rOv_$LqL5" resolve="materia" />
+            <node concept="OYXHK" id="1jiVi0X76Uk" role="NEZhs">
+              <node concept="lRVU3" id="1e$g3L0OWG1" role="Pi$1Y">
+                <ref role="tYG_9" node="2$OEOCjOJlD" resolve="materia" />
               </node>
-              <node concept="nwJmh" id="33BI7v2KIS1" role="NEZhs" />
+              <node concept="nwJmh" id="3$shRUl667F" role="NEZhs" />
             </node>
           </node>
-          <node concept="7jy7j" id="24LsXUwNT6b" role="AxgVc">
-            <node concept="Dq0gV" id="2WFUt7Avlj9" role="SvvUg" />
+          <node concept="7jy7j" id="31Iv05dLyqm" role="AxgVc">
+            <node concept="Dq0gV" id="3cs4gCRPOQ2" role="SvvUg" />
           </node>
         </node>
-        <node concept="WF6E$" id="2x2fHgjpMGp" role="SvvUg">
-          <node concept="PBK9_" id="1ENTJHgbPsZ" role="7$h09">
+        <node concept="WF6E$" id="2a94mRo7NZo" role="SvvUg">
+          <node concept="PBK9_" id="2pJ_CNXvEI7" role="7$h09">
             <property role="6I4aa" value="escala" />
-            <node concept="bnVA6" id="3zjWloFTP9D" role="nFu$x">
+            <node concept="bnVA6" id="2wyWQ4k9IwE" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:1f5l6TPm9aI" resolve="Escala" />
             </node>
-            <node concept="b2w3j" id="2z_4Vc1nfGI" role="jy1fo">
-              <node concept="lRVU3" id="2VKw3zWlzTd" role="ejez">
-                <ref role="tYG_9" node="29rOv_$LqL5" resolve="materia" />
+            <node concept="b2w3j" id="1znzllV8xN7" role="jy1fo">
+              <node concept="lRVU3" id="2gqAWrWNq3$" role="ejez">
+                <ref role="tYG_9" node="2$OEOCjOJlD" resolve="materia" />
               </node>
-              <node concept="C9G3Z" id="1SX1usgk2iX" role="Qclyd">
+              <node concept="C9G3Z" id="2yhDMrxxgJm" role="Qclyd">
                 <ref role="Ky0ZG" node="1bPWt1b9aNv" resolve="escala" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="23ZAUSTrjvk" role="SvvUg">
-          <node concept="OYXHK" id="2sIkxJftFJC" role="edSj1">
-            <node concept="lRVU3" id="13_koT3q8XF" role="Pi$1Y">
-              <ref role="tYG_9" node="1ENTJHgbPsZ" resolve="escala" />
+        <node concept="Idqzc" id="3iqkM9bS4oA" role="SvvUg">
+          <node concept="OYXHK" id="3wFDVbI2$cm" role="edSj1">
+            <node concept="lRVU3" id="1$JfyH7oN8G" role="Pi$1Y">
+              <ref role="tYG_9" node="2pJ_CNXvEI7" resolve="escala" />
             </node>
-            <node concept="nwJmh" id="1QpS94859J4" role="NEZhs" />
+            <node concept="nwJmh" id="2VpLRO3tUs1" role="NEZhs" />
           </node>
-          <node concept="7jy7j" id="3Q6C4AeLlPM" role="AxgVc">
-            <node concept="Dq0gV" id="27eFN2aTzUj" role="SvvUg" />
+          <node concept="7jy7j" id="1uPga28uD3w" role="AxgVc">
+            <node concept="Dq0gV" id="1jaa2EN97YV" role="SvvUg" />
           </node>
         </node>
-        <node concept="WF6E$" id="1nd4SONiLqD" role="SvvUg">
-          <node concept="PBK9_" id="2CXQb1B0hji" role="7$h09">
+        <node concept="WF6E$" id="2EQhCOcqXYm" role="SvvUg">
+          <node concept="PBK9_" id="16$9vPrmMv0" role="7$h09">
             <property role="6I4aa" value="necesaria" />
-            <node concept="bR0tw" id="1tOGx2GBDPp" role="nFu$x" />
-            <node concept="b2w3j" id="2sSZzFE8b5i" role="jy1fo">
-              <node concept="F3eBN" id="3AFJ4paJ1e9" role="ejez" />
-              <node concept="C9G3Z" id="1e8DuROdKej" role="Qclyd">
-                <ref role="Ky0ZG" node="2d3trnj8eXD" resolve="notaNecesaria" />
+            <node concept="bR0tw" id="2Wg2I419jVb" role="nFu$x" />
+            <node concept="b2w3j" id="10_fVWpyjrI" role="jy1fo">
+              <node concept="F3eBN" id="2m6bsSN4GZ0" role="ejez" />
+              <node concept="C9G3Z" id="1pXrOBKqSB_" role="Qclyd">
+                <ref role="Ky0ZG" node="1DzFgEgH31l" resolve="notaNecesaria" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="1VVtCrsrN01" role="SvvUg">
-          <node concept="J4Pxy" id="2jitPoZ1qYe" role="edSj1">
-            <node concept="lRVU3" id="3zdpkK2XvV3" role="Pi$1Y">
-              <ref role="tYG_9" node="2CXQb1B0hji" resolve="necesaria" />
+        <node concept="Idqzc" id="3RFElTL7M8y" role="SvvUg">
+          <node concept="J4Pxy" id="1ZCwCXlvdDx" role="edSj1">
+            <node concept="lRVU3" id="2RJg_1_sodD" role="Pi$1Y">
+              <ref role="tYG_9" node="16$9vPrmMv0" resolve="necesaria" />
             </node>
-            <node concept="b2w3j" id="3v5Bc5Vcbni" role="NEZhs">
-              <node concept="lRVU3" id="188ydbLhVZr" role="ejez">
-                <ref role="tYG_9" node="1ENTJHgbPsZ" resolve="escala" />
+            <node concept="b2w3j" id="2SdD6iJtTsK" role="NEZhs">
+              <node concept="lRVU3" id="1dJ$Kc1hbSv" role="ejez">
+                <ref role="tYG_9" node="2pJ_CNXvEI7" resolve="escala" />
               </node>
-              <node concept="C9G3Z" id="31gOqYpzoJG" role="Qclyd">
+              <node concept="C9G3Z" id="1jKtlWEJAjK" role="Qclyd">
                 <ref role="Ky0ZG" node="3xnkQ1LrlmX" resolve="minimoNum" />
               </node>
             </node>
           </node>
-          <node concept="7jy7j" id="2onHFDnWgsI" role="AxgVc">
-            <node concept="EByE_" id="1AGCIJBHq4k" role="SvvUg">
-              <node concept="_gJ8P" id="3k3kF$f26Z0" role="1kiT$">
-                <node concept="lRVU3" id="3FnV$WQr40B" role="9N7ZC">
-                  <ref role="tYG_9" node="2CXQb1B0hji" resolve="necesaria" />
+          <node concept="7jy7j" id="19uzBg9jpwE" role="AxgVc">
+            <node concept="EByE_" id="1zSj_La5_zR" role="SvvUg">
+              <node concept="_gJ8P" id="1wr7Yjm76Y4" role="1kiT$">
+                <node concept="lRVU3" id="1F0VL3ZsHw_" role="9N7ZC">
+                  <ref role="tYG_9" node="16$9vPrmMv0" resolve="necesaria" />
                 </node>
-                <node concept="b2w3j" id="1xAcGFdSKb1" role="XU_x$">
-                  <node concept="lRVU3" id="3rk$553Upjr" role="ejez">
-                    <ref role="tYG_9" node="1ENTJHgbPsZ" resolve="escala" />
+                <node concept="b2w3j" id="1_Ov$ZpMukZ" role="XU_x$">
+                  <node concept="lRVU3" id="2kcjNtR6BZ5" role="ejez">
+                    <ref role="tYG_9" node="2pJ_CNXvEI7" resolve="escala" />
                   </node>
-                  <node concept="C9G3Z" id="2BfDZDQI9SW" role="Qclyd">
+                  <node concept="C9G3Z" id="1ujHDYffBBt" role="Qclyd">
                     <ref role="Ky0ZG" node="3xnkQ1LrlmX" resolve="minimoNum" />
                   </node>
                 </node>
@@ -3964,171 +4299,171 @@
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="1XQREjxrSBQ" role="SvvUg">
-          <node concept="PBK9_" id="1ThRX55l3HO" role="7$h09">
+        <node concept="WF6E$" id="2QgQMVmrs4u" role="SvvUg">
+          <node concept="PBK9_" id="16fTVneTtlm" role="7$h09">
             <property role="6I4aa" value="texto" />
-            <node concept="yQL2B" id="38LwDRTJOdq" role="nFu$x" />
-            <node concept="tW$qv" id="1FLp1VzXo3r" role="jy1fo">
+            <node concept="yQL2B" id="23HpuZ4AKxL" role="nFu$x" />
+            <node concept="tW$qv" id="1cJxiK0xFSd" role="jy1fo">
               <ref role="RumkM" to="JAX05:~String" resolve="String" />
               <ref role="Ky0ZG" to="JAX05:~String.valueOf(double)" resolve="valueOf" />
-              <node concept="wqadp" id="3mD0Nir2oS3" role="i5VtH">
-                <node concept="tW$qv" id="2Zld5qZu90M" role="Pi$1Y">
+              <node concept="wqadp" id="1E58IvIh2fg" role="i5VtH">
+                <node concept="tW$qv" id="2VQ$sw$QElu" role="Pi$1Y">
                   <ref role="RumkM" to="JAX05:~Math" resolve="Math" />
                   <ref role="Ky0ZG" to="JAX05:~Math.ceil(double)" resolve="ceil" />
-                  <node concept="TjY_3" id="338QDbg9eys" role="i5VtH">
-                    <node concept="lRVU3" id="1sS0XT8dnLf" role="Pi$1Y">
-                      <ref role="tYG_9" node="2CXQb1B0hji" resolve="necesaria" />
+                  <node concept="TjY_3" id="16ZgX5jQX_P" role="i5VtH">
+                    <node concept="lRVU3" id="2pxKNHtIdeq" role="Pi$1Y">
+                      <ref role="tYG_9" node="16$9vPrmMv0" resolve="necesaria" />
                     </node>
-                    <node concept="xmS24" id="1sEER9hlspe" role="NEZhs">
+                    <node concept="xmS24" id="35840ByRwYQ" role="NEZhs">
                       <property role="INXoS" value="100.0" />
                     </node>
                   </node>
                 </node>
-                <node concept="xmS24" id="3Eg09kVyWvz" role="NEZhs">
+                <node concept="xmS24" id="2Xb5vS9WWXD" role="NEZhs">
                   <property role="INXoS" value="100.0" />
                 </node>
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="2zlkKPpt6SE" role="SvvUg">
-          <node concept="PBK9_" id="1fu5vNPVLoA" role="7$h09">
+        <node concept="WF6E$" id="1iPV2vglLEn" role="SvvUg">
+          <node concept="PBK9_" id="3$qf7X4EoV7" role="7$h09">
             <property role="6I4aa" value="fila" />
-            <node concept="tRK3V" id="3JYUB7Ew7El" role="nFu$x" />
-            <node concept="b2w3j" id="2s$YMZzr1QP" role="jy1fo">
-              <node concept="b2w3j" id="29245QQUUZX" role="ejez">
-                <node concept="lRVU3" id="1mefSdI$_En" role="ejez">
-                  <ref role="tYG_9" node="3y_UnAbA5Nl" resolve="planilla" />
+            <node concept="tRK3V" id="1jqdJOd8gxq" role="nFu$x" />
+            <node concept="b2w3j" id="2ic8Y6CtYvk" role="jy1fo">
+              <node concept="b2w3j" id="3cdpsRnfTIH" role="ejez">
+                <node concept="lRVU3" id="3W$oUYeyZzF" role="ejez">
+                  <ref role="tYG_9" node="3nPeIV7OFIH" resolve="planilla" />
                 </node>
-                <node concept="cuDod" id="1cUzAxvGh5m" role="Qclyd">
+                <node concept="cuDod" id="20gT1dpJVY_" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:3S2n52NNKkk" resolve="filas" />
                 </node>
               </node>
-              <node concept="CPlt9" id="1vuwjDb9Pmg" role="Qclyd">
-                <node concept="F3eBN" id="18sao1Ij4Fp" role="ubSoj" />
+              <node concept="CPlt9" id="39gCjB1UknP" role="Qclyd">
+                <node concept="F3eBN" id="1gBWwKZlv_C" role="ubSoj" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="3dylQNolLxn" role="SvvUg">
-          <node concept="PBK9_" id="3e68ZoEypvJ" role="7$h09">
+        <node concept="WF6E$" id="3dNiIrGrG16" role="SvvUg">
+          <node concept="PBK9_" id="2a2rCcGLSO7" role="7$h09">
             <property role="6I4aa" value="j" />
-            <node concept="tRK3V" id="2EbgTRd5Z1a" role="nFu$x" />
-            <node concept="lEjvN" id="2JvcoN4uprI" role="jy1fo">
+            <node concept="tRK3V" id="3wqW9HsD7I5" role="nFu$x" />
+            <node concept="lEjvN" id="1XvUKIdvOPF" role="jy1fo">
               <property role="sQ97" value="0" />
             </node>
           </node>
         </node>
-        <node concept="ZRvfl" id="2xX8b2FpEcm" role="SvvUg">
-          <node concept="J4Pxy" id="17Fzp85b87F" role="sQH2i">
-            <node concept="lRVU3" id="3tnVrc5wkjP" role="Pi$1Y">
-              <ref role="tYG_9" node="3e68ZoEypvJ" resolve="j" />
+        <node concept="ZRvfl" id="27OA9tBxzdT" role="SvvUg">
+          <node concept="J4Pxy" id="1TK3zYvmnRb" role="sQH2i">
+            <node concept="lRVU3" id="1eaLH7h6CpG" role="Pi$1Y">
+              <ref role="tYG_9" node="2a2rCcGLSO7" resolve="j" />
             </node>
-            <node concept="b2w3j" id="2BtEEzkZMH2" role="NEZhs">
-              <node concept="b2w3j" id="3RnS1BsIQW6" role="ejez">
-                <node concept="lRVU3" id="3FcGbuoLGYH" role="ejez">
-                  <ref role="tYG_9" node="3y_UnAbA5Nl" resolve="planilla" />
+            <node concept="b2w3j" id="1ZwphVvJR56" role="NEZhs">
+              <node concept="b2w3j" id="18aHhP0MzS0" role="ejez">
+                <node concept="lRVU3" id="3dJe5X8d3D9" role="ejez">
+                  <ref role="tYG_9" node="3nPeIV7OFIH" resolve="planilla" />
                 </node>
-                <node concept="cuDod" id="2Am3RbYt80l" role="Qclyd">
+                <node concept="cuDod" id="1q1Fj$_ozAw" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:2l$9luJhJvK" resolve="columnas" />
                 </node>
               </node>
-              <node concept="XXuU9" id="3EncvFA4ge6" role="Qclyd" />
+              <node concept="XXuU9" id="1TmOevAavLs" role="Qclyd" />
             </node>
           </node>
-          <node concept="7jy7j" id="1temNPdNGxk" role="GFZTD">
-            <node concept="WF6E$" id="2Dpof_XmJ2R" role="SvvUg">
-              <node concept="PBK9_" id="24S4_OUx2YL" role="7$h09">
+          <node concept="7jy7j" id="2iVYDkKTRzc" role="GFZTD">
+            <node concept="WF6E$" id="3rKUgCu8wdS" role="SvvUg">
+              <node concept="PBK9_" id="1AgQvpZ4cFv" role="7$h09">
                 <property role="6I4aa" value="celda" />
-                <node concept="bnVA6" id="2o2zm302K6s" role="nFu$x">
+                <node concept="bnVA6" id="2h1egW9zbEZ" role="nFu$x">
                   <ref role="wRAYj" to="gl9SH:2BQgNe4ewD_" resolve="Celda" />
                 </node>
-                <node concept="b2w3j" id="1qzZUjacksk" role="jy1fo">
-                  <node concept="lRVU3" id="1xKtqI0gdq3" role="ejez">
-                    <ref role="tYG_9" node="3y_UnAbA5Nl" resolve="planilla" />
+                <node concept="b2w3j" id="11o00NncWCx" role="jy1fo">
+                  <node concept="lRVU3" id="2dpD_I8xtwR" role="ejez">
+                    <ref role="tYG_9" node="3nPeIV7OFIH" resolve="planilla" />
                   </node>
-                  <node concept="C9G3Z" id="2auYF0ZPZtK" role="Qclyd">
-                    <ref role="Ky0ZG" node="3W2kBvDXzF8" resolve="celda" />
-                    <node concept="lRVU3" id="1a10IW$oGYC" role="i5VtH">
-                      <ref role="tYG_9" node="1fu5vNPVLoA" resolve="fila" />
+                  <node concept="C9G3Z" id="36RpVrvEPP5" role="Qclyd">
+                    <ref role="Ky0ZG" node="1VaYbJAOmYN" resolve="celda" />
+                    <node concept="lRVU3" id="2d69l5535kS" role="i5VtH">
+                      <ref role="tYG_9" node="3$qf7X4EoV7" resolve="fila" />
                     </node>
-                    <node concept="lRVU3" id="3wxmb9WpAkq" role="i5VtH">
-                      <ref role="tYG_9" node="3e68ZoEypvJ" resolve="j" />
+                    <node concept="lRVU3" id="3UqjWTBKFXB" role="i5VtH">
+                      <ref role="tYG_9" node="2a2rCcGLSO7" resolve="j" />
                     </node>
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="Idqzc" id="1pU7IPkmW5e" role="SvvUg">
-              <node concept="y7zDR" id="3D3KMekP1JI" role="edSj1">
-                <node concept="3GFHx" id="3BAyWpWFTeO" role="Pi$1Y">
-                  <node concept="lRVU3" id="2_uwPAnKe4j" role="Pi$1Y">
-                    <ref role="tYG_9" node="24S4_OUx2YL" resolve="celda" />
+            <node concept="Idqzc" id="2wl1W4ct5Fl" role="SvvUg">
+              <node concept="y7zDR" id="2gCNVVQPEYs" role="edSj1">
+                <node concept="3GFHx" id="3P5SH2VhUMa" role="Pi$1Y">
+                  <node concept="lRVU3" id="1bQRWBHPJX8" role="Pi$1Y">
+                    <ref role="tYG_9" node="1AgQvpZ4cFv" resolve="celda" />
                   </node>
-                  <node concept="nwJmh" id="3F0_0n0WoZj" role="NEZhs" />
+                  <node concept="nwJmh" id="1p6cGdlAu3y" role="NEZhs" />
                 </node>
-                <node concept="b2w3j" id="2uaYjiICqK9" role="NEZhs">
-                  <node concept="lRVU3" id="1gektubvc96" role="ejez">
-                    <ref role="tYG_9" node="24S4_OUx2YL" resolve="celda" />
+                <node concept="b2w3j" id="2gZVnQl10p$" role="NEZhs">
+                  <node concept="lRVU3" id="3MlrtZRv26q" role="ejez">
+                    <ref role="tYG_9" node="1AgQvpZ4cFv" resolve="celda" />
                   </node>
-                  <node concept="URIYd" id="1f5krZVX598" role="Qclyd">
-                    <node concept="oLUAB" id="1bqESDooa0P" role="QXzBR">
+                  <node concept="URIYd" id="2BOKdptQVeG" role="Qclyd">
+                    <node concept="oLUAB" id="3oYKndGdQii" role="QXzBR">
                       <ref role="5lETD" to="gl9SH:2wHIHOoDITk" resolve="CeldaPendiente" />
                     </node>
                   </node>
                 </node>
               </node>
-              <node concept="7jy7j" id="3qsR2_fN5A9" role="AxgVc">
-                <node concept="WF6E$" id="2F0jooo1MiG" role="SvvUg">
-                  <node concept="PBK9_" id="3pidRx8nHj0" role="7$h09">
+              <node concept="7jy7j" id="1VVWcYPBrqu" role="AxgVc">
+                <node concept="WF6E$" id="1l5yilmSgQc" role="SvvUg">
+                  <node concept="PBK9_" id="2G7DMiz0VCm" role="7$h09">
                     <property role="6I4aa" value="nueva" />
-                    <node concept="bnVA6" id="2Fpcm3pP836" role="nFu$x">
+                    <node concept="bnVA6" id="3JJ5mBYZr3I" role="nFu$x">
                       <ref role="wRAYj" to="gl9SH:30i9wIqrr9u" resolve="CeldaNota" />
                     </node>
-                    <node concept="Uo8BG" id="3Vtbin3S0Vf" role="jy1fo">
-                      <node concept="fUY9q" id="3bnNQ8ycEdq" role="FRp8l">
-                        <node concept="bnVA6" id="23IqLHP2VZu" role="IQ9Cl">
+                    <node concept="Uo8BG" id="2zw4PY$DO2O" role="jy1fo">
+                      <node concept="fUY9q" id="2evw9rD$s2f" role="FRp8l">
+                        <node concept="bnVA6" id="21MrVL5uSA3" role="IQ9Cl">
                           <ref role="wRAYj" to="gl9SH:30i9wIqrr9u" resolve="CeldaNota" />
                         </node>
                       </node>
                     </node>
                   </node>
                 </node>
-                <node concept="EByE_" id="1oBVvDNhZGs" role="SvvUg">
-                  <node concept="_gJ8P" id="3TiISzYgJjh" role="1kiT$">
-                    <node concept="b2w3j" id="3oG6Hbo100o" role="9N7ZC">
-                      <node concept="lRVU3" id="2HaRWYnRWI0" role="ejez">
-                        <ref role="tYG_9" node="3pidRx8nHj0" resolve="nueva" />
+                <node concept="EByE_" id="1HGnkDg8ACv" role="SvvUg">
+                  <node concept="_gJ8P" id="2kGpFCqHat8" role="1kiT$">
+                    <node concept="b2w3j" id="2e91vXiMLB7" role="9N7ZC">
+                      <node concept="lRVU3" id="1S4zTYFd_Os" role="ejez">
+                        <ref role="tYG_9" node="2G7DMiz0VCm" resolve="nueva" />
                       </node>
-                      <node concept="Y$6ee" id="317k8m5aSTS" role="Qclyd">
+                      <node concept="Y$6ee" id="2IPWlmIu2NP" role="Qclyd">
                         <ref role="hcRSv" to="gl9SH:2QaSJnezOr4" resolve="valor" />
                       </node>
                     </node>
-                    <node concept="lRVU3" id="3VKgKoqnq7F" role="XU_x$">
-                      <ref role="tYG_9" node="1ThRX55l3HO" resolve="texto" />
+                    <node concept="lRVU3" id="1oVta3sWENs" role="XU_x$">
+                      <ref role="tYG_9" node="16fTVneTtlm" resolve="texto" />
                     </node>
                   </node>
                 </node>
-                <node concept="EByE_" id="2YrRpQdr$8G" role="SvvUg">
-                  <node concept="b2w3j" id="2cEbZ1RRYWy" role="1kiT$">
-                    <node concept="lRVU3" id="1INbpWVm6Gd" role="ejez">
-                      <ref role="tYG_9" node="24S4_OUx2YL" resolve="celda" />
+                <node concept="EByE_" id="2F57WYwhqto" role="SvvUg">
+                  <node concept="b2w3j" id="1NVER$LQobh" role="1kiT$">
+                    <node concept="lRVU3" id="3syp3nvSQ8Q" role="ejez">
+                      <ref role="tYG_9" node="1AgQvpZ4cFv" resolve="celda" />
                     </node>
-                    <node concept="rSdq6" id="1RUhwCOogtS" role="Qclyd">
-                      <node concept="lRVU3" id="3J82DqxgdWQ" role="2kT_Z">
-                        <ref role="tYG_9" node="3pidRx8nHj0" resolve="nueva" />
+                    <node concept="rSdq6" id="3SR4y_l0AOG" role="Qclyd">
+                      <node concept="lRVU3" id="3YSvwb93vwi" role="2kT_Z">
+                        <ref role="tYG_9" node="2G7DMiz0VCm" resolve="nueva" />
                       </node>
                     </node>
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="EByE_" id="1vfz5xp8qQo" role="SvvUg">
-              <node concept="Z6ejp" id="2i7z44QWPX6" role="1kiT$">
-                <node concept="lRVU3" id="3k7v_lQSrTA" role="9N7ZC">
-                  <ref role="tYG_9" node="3e68ZoEypvJ" resolve="j" />
+            <node concept="EByE_" id="1mnrL743kBT" role="SvvUg">
+              <node concept="Z6ejp" id="2sXlLSClufi" role="1kiT$">
+                <node concept="lRVU3" id="2NIfcigJpFJ" role="9N7ZC">
+                  <ref role="tYG_9" node="2a2rCcGLSO7" resolve="j" />
                 </node>
-                <node concept="lEjvN" id="1mgyFZiSMv4" role="XU_x$">
+                <node concept="lEjvN" id="2kPfNxf0N1n" role="XU_x$">
                   <property role="sQ97" value="1" />
                 </node>
               </node>
@@ -4137,93 +4472,93 @@
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="3DDzRNR8Pdw" role="qn6II">
+    <node concept="rUUhP" id="2k4DAopb1NY" role="qn6II">
       <property role="6I4aa" value="esRepetida" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="1F2Y6P0myGq" role="16lMp" />
-      <node concept="cfKbg" id="1TTJIc9EeJ0" role="J$wLh" />
-      <node concept="7jy7j" id="2UWOFx4wkZP" role="qcTMg">
-        <node concept="WF6E$" id="2EOcqdZuwgA" role="SvvUg">
-          <node concept="PBK9_" id="1quexV9D9b7" role="7$h09">
+      <node concept="m8XgE" id="1KX70FG9okf" role="16lMp" />
+      <node concept="cfKbg" id="1w3TB6nxJAs" role="J$wLh" />
+      <node concept="7jy7j" id="1u8bx5PsuGv" role="qcTMg">
+        <node concept="WF6E$" id="3MnHz3_7kZO" role="SvvUg">
+          <node concept="PBK9_" id="12_EyLx1hI_" role="7$h09">
             <property role="6I4aa" value="planilla" />
-            <node concept="bnVA6" id="3inkfi3Px8p" role="nFu$x">
+            <node concept="bnVA6" id="2TRug$gcr4u" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
             </node>
-            <node concept="6UK9e" id="1tN5JtXIm6F" role="jy1fo">
-              <node concept="b2w3j" id="3HWfUBaQkxZ" role="bJTkG">
-                <node concept="F3eBN" id="38gF836HVoN" role="ejez" />
-                <node concept="QF7xe" id="3jJAJ32igMb" role="Qclyd" />
+            <node concept="6UK9e" id="3e0EMwHFPJB" role="jy1fo">
+              <node concept="b2w3j" id="1nUdjaERzdQ" role="bJTkG">
+                <node concept="F3eBN" id="1dmH0Yf0v5b" role="ejez" />
+                <node concept="QF7xe" id="3HYHJ2$pat7" role="Qclyd" />
               </node>
-              <node concept="oLUAB" id="23nCIrGaXH$" role="Zop04">
+              <node concept="oLUAB" id="3SCgoMpAElT" role="Zop04">
                 <ref role="5lETD" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="3nPeIV7OFIH" role="SvvUg">
-          <node concept="OYXHK" id="1s1ljt8VFoI" role="edSj1">
-            <node concept="lRVU3" id="2GSdNafziw9" role="Pi$1Y">
-              <ref role="tYG_9" node="1quexV9D9b7" resolve="planilla" />
+        <node concept="Idqzc" id="3L$eEeojDhr" role="SvvUg">
+          <node concept="OYXHK" id="1KXIEsH_IR$" role="edSj1">
+            <node concept="lRVU3" id="1XvKCpmCsm6" role="Pi$1Y">
+              <ref role="tYG_9" node="12_EyLx1hI_" resolve="planilla" />
             </node>
-            <node concept="nwJmh" id="397I1g_OltA" role="NEZhs" />
+            <node concept="nwJmh" id="1OChGxR2vQR" role="NEZhs" />
           </node>
-          <node concept="7jy7j" id="2x1jXn6vLN4" role="AxgVc">
-            <node concept="Dq0gV" id="2DdV3hpGc5R" role="SvvUg">
-              <node concept="NkNIj" id="3pjMOSK0J06" role="J77PG">
+          <node concept="7jy7j" id="1TtnvsvbjwE" role="AxgVc">
+            <node concept="Dq0gV" id="2EqvooWHNey" role="SvvUg">
+              <node concept="NkNIj" id="13XUhsOWDMA" role="J77PG">
                 <property role="uUIRV" value="false" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="gYXMt" id="1Hp7jdUzcED" role="SvvUg">
-          <node concept="8WhjB" id="2$OEOCjOJlD" role="Ui8om">
+        <node concept="gYXMt" id="1z7SLSJGeJ8" role="SvvUg">
+          <node concept="8WhjB" id="1mLrVDawxJ6" role="Ui8om">
             <property role="6I4aa" value="f" />
           </node>
-          <node concept="b2w3j" id="2p7kbzRSb8D" role="e84QG">
-            <node concept="lRVU3" id="25TJvsOAQbs" role="ejez">
-              <ref role="tYG_9" node="1quexV9D9b7" resolve="planilla" />
+          <node concept="b2w3j" id="1_mpQkmw$xg" role="e84QG">
+            <node concept="lRVU3" id="2Ml2TEbtQ40" role="ejez">
+              <ref role="tYG_9" node="12_EyLx1hI_" resolve="planilla" />
             </node>
-            <node concept="cuDod" id="35eqS4E6eO9" role="Qclyd">
+            <node concept="cuDod" id="2EsHYWNnmSD" role="Qclyd">
               <ref role="GsZhQ" to="gl9SH:3S2n52NNKkk" resolve="filas" />
             </node>
           </node>
-          <node concept="7jy7j" id="3NJ_4x6cWvl" role="GFZTD">
-            <node concept="Idqzc" id="1Dv2mi_CF2G" role="SvvUg">
-              <node concept="OYXHK" id="1oUdVweNZt5" role="edSj1">
-                <node concept="RwDTr" id="10HB9c32Do1" role="Pi$1Y">
-                  <ref role="E9AIj" node="2$OEOCjOJlD" resolve="f" />
+          <node concept="7jy7j" id="1QSevo8HtQc" role="GFZTD">
+            <node concept="Idqzc" id="3n6Jyn$dEyk" role="SvvUg">
+              <node concept="OYXHK" id="20iwkzcCJ27" role="edSj1">
+                <node concept="RwDTr" id="3xKfrL$yYwd" role="Pi$1Y">
+                  <ref role="E9AIj" node="1mLrVDawxJ6" resolve="f" />
                 </node>
-                <node concept="F3eBN" id="2NIVXE37qXo" role="NEZhs" />
+                <node concept="F3eBN" id="3lg0_0ACblP" role="NEZhs" />
               </node>
-              <node concept="7jy7j" id="3$wzDKVC99r" role="AxgVc">
-                <node concept="Dq0gV" id="1LQSiOILwAe" role="SvvUg">
-                  <node concept="NkNIj" id="2EG9Ivpuj0U" role="J77PG">
+              <node concept="7jy7j" id="1$jmORFLeip" role="AxgVc">
+                <node concept="Dq0gV" id="2GbKkqowt5d" role="SvvUg">
+                  <node concept="NkNIj" id="1ObB5giYZP_" role="J77PG">
                     <property role="uUIRV" value="false" />
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="Idqzc" id="1jiVi0X76Uk" role="SvvUg">
-              <node concept="OYXHK" id="1e$g3L0OWG1" role="edSj1">
-                <node concept="b2w3j" id="3$shRUl667F" role="Pi$1Y">
-                  <node concept="RwDTr" id="31Iv05dLyqm" role="ejez">
-                    <ref role="E9AIj" node="2$OEOCjOJlD" resolve="f" />
+            <node concept="Idqzc" id="24Y7oTGbadq" role="SvvUg">
+              <node concept="OYXHK" id="19y5$7u_0E4" role="edSj1">
+                <node concept="b2w3j" id="2jsXWiY$XVo" role="Pi$1Y">
+                  <node concept="RwDTr" id="2LyDwONJHEj" role="ejez">
+                    <ref role="E9AIj" node="1mLrVDawxJ6" resolve="f" />
                   </node>
-                  <node concept="uzYYI" id="3cs4gCRPOQ2" role="Qclyd">
+                  <node concept="uzYYI" id="30E1qS7VtBd" role="Qclyd">
                     <ref role="P5g99" to="gl9SH:2WetXPQCIJR" resolve="estudiante" />
                   </node>
                 </node>
-                <node concept="b2w3j" id="2a94mRo7NZo" role="NEZhs">
-                  <node concept="F3eBN" id="2pJ_CNXvEI7" role="ejez" />
-                  <node concept="uzYYI" id="2wyWQ4k9IwE" role="Qclyd">
+                <node concept="b2w3j" id="26E1dtiiB6a" role="NEZhs">
+                  <node concept="F3eBN" id="33tDhxQ3ZtV" role="ejez" />
+                  <node concept="uzYYI" id="3Q5XRcqFvi9" role="Qclyd">
                     <ref role="P5g99" to="gl9SH:2WetXPQCIJR" resolve="estudiante" />
                   </node>
                 </node>
               </node>
-              <node concept="7jy7j" id="1znzllV8xN7" role="AxgVc">
-                <node concept="Dq0gV" id="2gqAWrWNq3$" role="SvvUg">
-                  <node concept="NkNIj" id="2yhDMrxxgJm" role="J77PG">
+              <node concept="7jy7j" id="2aSq5_5vXTF" role="AxgVc">
+                <node concept="Dq0gV" id="3y2JbTrQJVn" role="SvvUg">
+                  <node concept="NkNIj" id="1ygWIun0N9K" role="J77PG">
                     <property role="uUIRV" value="true" />
                   </node>
                 </node>
@@ -4231,164 +4566,1568 @@
             </node>
           </node>
         </node>
-        <node concept="Dq0gV" id="3iqkM9bS4oA" role="SvvUg">
-          <node concept="NkNIj" id="3wFDVbI2$cm" role="J77PG">
+        <node concept="Dq0gV" id="1l8sRRrPxQU" role="SvvUg">
+          <node concept="NkNIj" id="1xaSGm6UtpV" role="J77PG">
             <property role="uUIRV" value="false" />
           </node>
         </node>
       </node>
     </node>
-    <node concept="rUUhP" id="1$JfyH7oN8G" role="qn6II">
+    <node concept="rUUhP" id="2KRrfjHS6Z0" role="qn6II">
       <property role="6I4aa" value="quitarFila" />
       <property role="ZCSeX" value="false" />
       <property role="4HCNG" value="false" />
-      <node concept="m8XgE" id="2VpLRO3tUs1" role="16lMp" />
-      <node concept="bc3qA" id="1uPga28uD3w" role="J$wLh" />
-      <node concept="7jy7j" id="1jaa2EN97YV" role="qcTMg">
-        <node concept="WF6E$" id="2EQhCOcqXYm" role="SvvUg">
-          <node concept="PBK9_" id="16$9vPrmMv0" role="7$h09">
+      <node concept="m8XgE" id="2eP8dHzGzNH" role="16lMp" />
+      <node concept="bc3qA" id="3ykz_1wzijK" role="J$wLh" />
+      <node concept="7jy7j" id="1Dulk8$YW5H" role="qcTMg">
+        <node concept="WF6E$" id="3aPqBZ0bxgu" role="SvvUg">
+          <node concept="PBK9_" id="1iQaEvW3MWH" role="7$h09">
             <property role="6I4aa" value="planilla" />
-            <node concept="bnVA6" id="2Wg2I419jVb" role="nFu$x">
+            <node concept="bnVA6" id="2Pi$V3FopGO" role="nFu$x">
               <ref role="wRAYj" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
             </node>
-            <node concept="6UK9e" id="10_fVWpyjrI" role="jy1fo">
-              <node concept="b2w3j" id="2m6bsSN4GZ0" role="bJTkG">
-                <node concept="F3eBN" id="1pXrOBKqSB_" role="ejez" />
-                <node concept="QF7xe" id="3RFElTL7M8y" role="Qclyd" />
+            <node concept="6UK9e" id="2aCgeFozwFF" role="jy1fo">
+              <node concept="b2w3j" id="2zlZ7tCMGem" role="bJTkG">
+                <node concept="F3eBN" id="11R5cPDQdka" role="ejez" />
+                <node concept="QF7xe" id="2X2HDZhVkGz" role="Qclyd" />
               </node>
-              <node concept="oLUAB" id="1ZCwCXlvdDx" role="Zop04">
+              <node concept="oLUAB" id="1v$9tiK1Lr8" role="Zop04">
                 <ref role="5lETD" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="Idqzc" id="2RJg_1_sodD" role="SvvUg">
-          <node concept="OYXHK" id="2SdD6iJtTsK" role="edSj1">
-            <node concept="lRVU3" id="1dJ$Kc1hbSv" role="Pi$1Y">
-              <ref role="tYG_9" node="16$9vPrmMv0" resolve="planilla" />
+        <node concept="Idqzc" id="2niOY_ptUcz" role="SvvUg">
+          <node concept="OYXHK" id="261oLWTo7e2" role="edSj1">
+            <node concept="lRVU3" id="2i4M34_RaaK" role="Pi$1Y">
+              <ref role="tYG_9" node="1iQaEvW3MWH" resolve="planilla" />
             </node>
-            <node concept="nwJmh" id="1jKtlWEJAjK" role="NEZhs" />
+            <node concept="nwJmh" id="3oVIHz8ZgP2" role="NEZhs" />
           </node>
-          <node concept="7jy7j" id="19uzBg9jpwE" role="AxgVc">
-            <node concept="Dq0gV" id="1zSj_La5_zR" role="SvvUg" />
+          <node concept="7jy7j" id="3j$s7hN62GG" role="AxgVc">
+            <node concept="Dq0gV" id="1jg2_g86NZM" role="SvvUg" />
           </node>
         </node>
-        <node concept="WF6E$" id="1wr7Yjm76Y4" role="SvvUg">
-          <node concept="PBK9_" id="1F0VL3ZsHw_" role="7$h09">
+        <node concept="WF6E$" id="3_HJjzXIpsu" role="SvvUg">
+          <node concept="PBK9_" id="1IlI1UQx3rx" role="7$h09">
             <property role="6I4aa" value="r" />
-            <node concept="tRK3V" id="1_Ov$ZpMukZ" role="nFu$x" />
-            <node concept="b2w3j" id="2kcjNtR6BZ5" role="jy1fo">
-              <node concept="b2w3j" id="1ujHDYffBBt" role="ejez">
-                <node concept="lRVU3" id="2QgQMVmrs4u" role="ejez">
-                  <ref role="tYG_9" node="16$9vPrmMv0" resolve="planilla" />
+            <node concept="tRK3V" id="3li8DvC2BAg" role="nFu$x" />
+            <node concept="b2w3j" id="2ZClOinACtI" role="jy1fo">
+              <node concept="b2w3j" id="2MrDoExMet2" role="ejez">
+                <node concept="lRVU3" id="3atV7JH0wFe" role="ejez">
+                  <ref role="tYG_9" node="1iQaEvW3MWH" resolve="planilla" />
                 </node>
-                <node concept="cuDod" id="16fTVneTtlm" role="Qclyd">
+                <node concept="cuDod" id="25bnAq7DKRf" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:3S2n52NNKkk" resolve="filas" />
                 </node>
               </node>
-              <node concept="CPlt9" id="23HpuZ4AKxL" role="Qclyd">
-                <node concept="F3eBN" id="1cJxiK0xFSd" role="ubSoj" />
+              <node concept="CPlt9" id="3PAMdTxQnwe" role="Qclyd">
+                <node concept="F3eBN" id="1mY8VYdnRX7" role="ubSoj" />
               </node>
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="1E58IvIh2fg" role="SvvUg">
-          <node concept="PBK9_" id="2VQ$sw$QElu" role="7$h09">
+        <node concept="WF6E$" id="3apHVrugzGc" role="SvvUg">
+          <node concept="PBK9_" id="39hohW$YThC" role="7$h09">
             <property role="6I4aa" value="cols" />
-            <node concept="tRK3V" id="16ZgX5jQX_P" role="nFu$x" />
-            <node concept="b2w3j" id="2pxKNHtIdeq" role="jy1fo">
-              <node concept="b2w3j" id="35840ByRwYQ" role="ejez">
-                <node concept="lRVU3" id="2Xb5vS9WWXD" role="ejez">
-                  <ref role="tYG_9" node="16$9vPrmMv0" resolve="planilla" />
+            <node concept="tRK3V" id="2TfVUOuBMLJ" role="nFu$x" />
+            <node concept="b2w3j" id="3$ba94JeN5E" role="jy1fo">
+              <node concept="b2w3j" id="1zqizDgO47c" role="ejez">
+                <node concept="lRVU3" id="3DBHDiqnWY4" role="ejez">
+                  <ref role="tYG_9" node="1iQaEvW3MWH" resolve="planilla" />
                 </node>
-                <node concept="cuDod" id="1iPV2vglLEn" role="Qclyd">
+                <node concept="cuDod" id="2RkR6Bu0A6a" role="Qclyd">
                   <ref role="GsZhQ" to="gl9SH:2l$9luJhJvK" resolve="columnas" />
                 </node>
               </node>
-              <node concept="XXuU9" id="3$qf7X4EoV7" role="Qclyd" />
+              <node concept="XXuU9" id="17Ee6iCWYWt" role="Qclyd" />
             </node>
           </node>
         </node>
-        <node concept="WF6E$" id="1jqdJOd8gxq" role="SvvUg">
-          <node concept="PBK9_" id="2ic8Y6CtYvk" role="7$h09">
+        <node concept="WF6E$" id="13__WcxDj$u" role="SvvUg">
+          <node concept="PBK9_" id="2zssWqp85I8" role="7$h09">
             <property role="6I4aa" value="k" />
-            <node concept="tRK3V" id="3cdpsRnfTIH" role="nFu$x" />
-            <node concept="lEjvN" id="3W$oUYeyZzF" role="jy1fo">
+            <node concept="tRK3V" id="3dz1XLlEknC" role="nFu$x" />
+            <node concept="lEjvN" id="3sJqZFlGLgQ" role="jy1fo">
               <property role="sQ97" value="0" />
             </node>
           </node>
         </node>
-        <node concept="ZRvfl" id="20gT1dpJVY_" role="SvvUg">
-          <node concept="y7zDR" id="39gCjB1UknP" role="sQH2i">
-            <node concept="J4Pxy" id="1gBWwKZlv_C" role="Pi$1Y">
-              <node concept="lRVU3" id="3dNiIrGrG16" role="Pi$1Y">
-                <ref role="tYG_9" node="2ic8Y6CtYvk" resolve="k" />
+        <node concept="ZRvfl" id="2TFYDGS$Ipa" role="SvvUg">
+          <node concept="y7zDR" id="3iIViGHYoYC" role="sQH2i">
+            <node concept="J4Pxy" id="1xB56cRQ0yE" role="Pi$1Y">
+              <node concept="lRVU3" id="3LefpgMGpe6" role="Pi$1Y">
+                <ref role="tYG_9" node="2zssWqp85I8" resolve="k" />
               </node>
-              <node concept="lRVU3" id="2a2rCcGLSO7" role="NEZhs">
-                <ref role="tYG_9" node="2VQ$sw$QElu" resolve="cols" />
+              <node concept="lRVU3" id="1Rz3dm6kZ7M" role="NEZhs">
+                <ref role="tYG_9" node="39hohW$YThC" resolve="cols" />
               </node>
             </node>
-            <node concept="JfwlF" id="3wqW9HsD7I5" role="NEZhs">
-              <node concept="b2w3j" id="1XvUKIdvOPF" role="Pi$1Y">
-                <node concept="b2w3j" id="27OA9tBxzdT" role="ejez">
-                  <node concept="lRVU3" id="1TK3zYvmnRb" role="ejez">
-                    <ref role="tYG_9" node="16$9vPrmMv0" resolve="planilla" />
+            <node concept="JfwlF" id="2SWv98hsezd" role="NEZhs">
+              <node concept="b2w3j" id="2VKuU$uPFTl" role="Pi$1Y">
+                <node concept="b2w3j" id="2OG4go_bH3O" role="ejez">
+                  <node concept="lRVU3" id="1KTq6fa7CRO" role="ejez">
+                    <ref role="tYG_9" node="1iQaEvW3MWH" resolve="planilla" />
                   </node>
-                  <node concept="cuDod" id="1eaLH7h6CpG" role="Qclyd">
+                  <node concept="cuDod" id="1RS3tY2nsLW" role="Qclyd">
                     <ref role="GsZhQ" to="gl9SH:1HGjq$gNigi" resolve="celdas" />
                   </node>
                 </node>
-                <node concept="XXuU9" id="1ZwphVvJR56" role="Qclyd" />
+                <node concept="XXuU9" id="32tyrC6k5rS" role="Qclyd" />
               </node>
-              <node concept="TjY_3" id="18aHhP0MzS0" role="NEZhs">
-                <node concept="lRVU3" id="3dJe5X8d3D9" role="Pi$1Y">
-                  <ref role="tYG_9" node="1F0VL3ZsHw_" resolve="r" />
+              <node concept="TjY_3" id="1G_sqpLdLMK" role="NEZhs">
+                <node concept="lRVU3" id="33DQjxaxvWM" role="Pi$1Y">
+                  <ref role="tYG_9" node="1IlI1UQx3rx" resolve="r" />
                 </node>
-                <node concept="lRVU3" id="1q1Fj$_ozAw" role="NEZhs">
-                  <ref role="tYG_9" node="2VQ$sw$QElu" resolve="cols" />
+                <node concept="lRVU3" id="1E8BeIBHUqN" role="NEZhs">
+                  <ref role="tYG_9" node="39hohW$YThC" resolve="cols" />
                 </node>
               </node>
             </node>
           </node>
-          <node concept="7jy7j" id="1TmOevAavLs" role="GFZTD">
-            <node concept="EByE_" id="2iVYDkKTRzc" role="SvvUg">
-              <node concept="b2w3j" id="3rKUgCu8wdS" role="1kiT$">
-                <node concept="b2w3j" id="1AgQvpZ4cFv" role="ejez">
-                  <node concept="lRVU3" id="2h1egW9zbEZ" role="ejez">
-                    <ref role="tYG_9" node="16$9vPrmMv0" resolve="planilla" />
+          <node concept="7jy7j" id="2H0QwYny8Cr" role="GFZTD">
+            <node concept="EByE_" id="2ez6vwsP$ot" role="SvvUg">
+              <node concept="b2w3j" id="2roJtpnA3X0" role="1kiT$">
+                <node concept="b2w3j" id="3E5CCL92OFZ" role="ejez">
+                  <node concept="lRVU3" id="1w6mweBNuDP" role="ejez">
+                    <ref role="tYG_9" node="1iQaEvW3MWH" resolve="planilla" />
                   </node>
-                  <node concept="cuDod" id="11o00NncWCx" role="Qclyd">
+                  <node concept="cuDod" id="2u0ei$Qx9Li" role="Qclyd">
                     <ref role="GsZhQ" to="gl9SH:1HGjq$gNigi" resolve="celdas" />
                   </node>
                 </node>
-                <node concept="Efl9B" id="2dpD_I8xtwR" role="Qclyd">
-                  <node concept="TjY_3" id="36RpVrvEPP5" role="uo2uz">
-                    <node concept="lRVU3" id="2d69l5535kS" role="Pi$1Y">
-                      <ref role="tYG_9" node="1F0VL3ZsHw_" resolve="r" />
+                <node concept="Efl9B" id="1FtNAwVtp0V" role="Qclyd">
+                  <node concept="TjY_3" id="2OTy0XaUkGP" role="uo2uz">
+                    <node concept="lRVU3" id="3IUIJCx7Nts" role="Pi$1Y">
+                      <ref role="tYG_9" node="1IlI1UQx3rx" resolve="r" />
                     </node>
-                    <node concept="lRVU3" id="3UqjWTBKFXB" role="NEZhs">
-                      <ref role="tYG_9" node="2VQ$sw$QElu" resolve="cols" />
+                    <node concept="lRVU3" id="3E4t4ZLPPmM" role="NEZhs">
+                      <ref role="tYG_9" node="39hohW$YThC" resolve="cols" />
                     </node>
                   </node>
                 </node>
               </node>
             </node>
-            <node concept="EByE_" id="2wl1W4ct5Fl" role="SvvUg">
-              <node concept="Z6ejp" id="2gCNVVQPEYs" role="1kiT$">
-                <node concept="lRVU3" id="3P5SH2VhUMa" role="9N7ZC">
-                  <ref role="tYG_9" node="2ic8Y6CtYvk" resolve="k" />
+            <node concept="EByE_" id="3X$L6jo4ddV" role="SvvUg">
+              <node concept="Z6ejp" id="1eQyXGb0KZ3" role="1kiT$">
+                <node concept="lRVU3" id="2B0hxmOxUg1" role="9N7ZC">
+                  <ref role="tYG_9" node="2zssWqp85I8" resolve="k" />
                 </node>
-                <node concept="lEjvN" id="1bQRWBHPJX8" role="XU_x$">
+                <node concept="lEjvN" id="3t1VuvCUSAW" role="XU_x$">
                   <property role="sQ97" value="1" />
                 </node>
               </node>
             </node>
           </node>
         </node>
-        <node concept="EByE_" id="1p6cGdlAu3y" role="SvvUg">
-          <node concept="b2w3j" id="2gZVnQl10p$" role="1kiT$">
-            <node concept="F3eBN" id="3MlrtZRv26q" role="ejez" />
-            <node concept="h4rK5" id="2BOKdptQVeG" role="Qclyd" />
+        <node concept="EByE_" id="1tXe6JkracV" role="SvvUg">
+          <node concept="b2w3j" id="2M7y9tPpjKB" role="1kiT$">
+            <node concept="F3eBN" id="2B8wJ7_y84M" role="ejez" />
+            <node concept="h4rK5" id="38VMplxLsD8" role="Qclyd" />
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+  <node concept="Q5jrx" id="2zSMr1f0osC">
+    <ref role="u2ksG" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
+    <node concept="s$Jk9" id="18eRjx6UBmy" role="lfAjS">
+      <node concept="7jy7j" id="2MRL0Kv6p7q" role="aBAY7" />
+    </node>
+    <node concept="rUUhP" id="3GFI3RFXEFw" role="qn6II">
+      <property role="6I4aa" value="ordenTopologico" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="2G3E_RsKfKc" role="16lMp" />
+      <node concept="Oig7t" id="3GehQb4OH_W" role="J$wLh">
+        <node concept="bnVA6" id="3O8Emg1mrcR" role="mcNoy">
+          <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+        </node>
+      </node>
+      <node concept="7jy7j" id="1eUwN_0Kcci" role="qcTMg">
+        <node concept="WF6E$" id="3PIuH8PB1uL" role="SvvUg">
+          <node concept="PBK9_" id="2YxriYtT2Uy" role="7$h09">
+            <property role="6I4aa" value="grado" />
+            <node concept="O1pro" id="3AyTghhI4Hp" role="nFu$x">
+              <node concept="bnVA6" id="36VNavO2J00" role="jkGxR">
+                <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+              </node>
+              <node concept="tRK3V" id="1kNQWbHqqN2" role="_0Pg5" />
+            </node>
+            <node concept="Uo8BG" id="3Bomh6T0ICb" role="jy1fo">
+              <node concept="OyyBc" id="2w9nQmP_j7G" role="FRp8l">
+                <node concept="bnVA6" id="1xCD6Kminjg" role="wRUzN">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+                <node concept="tRK3V" id="3CaTGBcCe0h" role="Ateky" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="WF6E$" id="2s7qIJiq6_z" role="SvvUg">
+          <node concept="PBK9_" id="2g0G83tRF$i" role="7$h09">
+            <property role="6I4aa" value="sucesores" />
+            <node concept="O1pro" id="11rPLH1axA7" role="nFu$x">
+              <node concept="bnVA6" id="2dCMjHzgtUa" role="jkGxR">
+                <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+              </node>
+              <node concept="Oig7t" id="2$6NCyn$H2N" role="_0Pg5">
+                <node concept="bnVA6" id="1y92bTOj4Aj" role="mcNoy">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+              </node>
+            </node>
+            <node concept="Uo8BG" id="2mSooqSLcJ8" role="jy1fo">
+              <node concept="OyyBc" id="1sBXq_EtptQ" role="FRp8l">
+                <node concept="bnVA6" id="3rFyS9jGPha" role="wRUzN">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+                <node concept="Oig7t" id="2dZqaObYtmK" role="Ateky">
+                  <node concept="bnVA6" id="2UtS_uXE$tY" role="mcNoy">
+                    <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="2zsk$$riM$A" role="SvvUg">
+          <node concept="8WhjB" id="1gyoNji159H" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="2CqoSMhXUlG" role="e84QG">
+            <node concept="F3eBN" id="3frj8YGO_o8" role="ejez" />
+            <node concept="cuDod" id="1DzwUoikXuY" role="Qclyd">
+              <ref role="GsZhQ" to="gl9SH:2APAn2fTNrL" resolve="materias" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="12HAtKOC2Wp" role="GFZTD">
+            <node concept="EByE_" id="1YMlFroRS5S" role="SvvUg">
+              <node concept="_gJ8P" id="3vrVNXsr9Cg" role="1kiT$">
+                <node concept="t0kz9" id="3dyQ5rpd9X0" role="9N7ZC">
+                  <node concept="lRVU3" id="2wqSuweJ5kn" role="pBLok">
+                    <ref role="tYG_9" node="2YxriYtT2Uy" resolve="grado" />
+                  </node>
+                  <node concept="RwDTr" id="2Rszm2woUUq" role="8lKiz">
+                    <ref role="E9AIj" node="1gyoNji159H" resolve="m" />
+                  </node>
+                </node>
+                <node concept="lEjvN" id="2_6ZQkJJGa8" role="XU_x$">
+                  <property role="sQ97" value="0" />
+                </node>
+              </node>
+            </node>
+            <node concept="EByE_" id="2TJtnC5yaEg" role="SvvUg">
+              <node concept="_gJ8P" id="1jL8AKwwspo" role="1kiT$">
+                <node concept="t0kz9" id="3YtSfuiFsEb" role="9N7ZC">
+                  <node concept="lRVU3" id="21L1CMe77In" role="pBLok">
+                    <ref role="tYG_9" node="2g0G83tRF$i" resolve="sucesores" />
+                  </node>
+                  <node concept="RwDTr" id="1u66RBOrAO1" role="8lKiz">
+                    <ref role="E9AIj" node="1gyoNji159H" resolve="m" />
+                  </node>
+                </node>
+                <node concept="Uo8BG" id="1uxw0DjS0hn" role="XU_x$">
+                  <node concept="ge8Gy" id="1FafzPAgsss" role="FRp8l">
+                    <node concept="bnVA6" id="2_7AX7_kUSL" role="j_rdR">
+                      <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="34BbXP2nGU6" role="SvvUg">
+          <node concept="8WhjB" id="3bjQx3LPBHE" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="2KkYANYvDo7" role="e84QG">
+            <node concept="F3eBN" id="26Stkaoxmvo" role="ejez" />
+            <node concept="cuDod" id="2o4Tx$6mcsf" role="Qclyd">
+              <ref role="GsZhQ" to="gl9SH:2APAn2fTNrL" resolve="materias" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="2Una3osX3DA" role="GFZTD">
+            <node concept="gYXMt" id="2jsjxuPBEIF" role="SvvUg">
+              <node concept="8WhjB" id="1$wQMFRcbGL" role="Ui8om">
+                <property role="6I4aa" value="p" />
+              </node>
+              <node concept="b2w3j" id="2Bb4bZfTxP3" role="e84QG">
+                <node concept="RwDTr" id="2REjgToQOM6" role="ejez">
+                  <ref role="E9AIj" node="3bjQx3LPBHE" resolve="m" />
+                </node>
+                <node concept="cuDod" id="3Ajrcm_m9sH" role="Qclyd">
+                  <ref role="GsZhQ" to="gl9SH:2DYzZH3mAHV" resolve="prerrequisitos" />
+                </node>
+              </node>
+              <node concept="7jy7j" id="18zgAYGqP3g" role="GFZTD">
+                <node concept="Idqzc" id="1Ymr1nGdECA" role="SvvUg">
+                  <node concept="y7zDR" id="3E6lLP1SU_a" role="edSj1">
+                    <node concept="3GFHx" id="3pwQCO2f_p4" role="Pi$1Y">
+                      <node concept="b2w3j" id="22r9mGhN6Hz" role="Pi$1Y">
+                        <node concept="RwDTr" id="3zCsUHkadeN" role="ejez">
+                          <ref role="E9AIj" node="1$wQMFRcbGL" resolve="p" />
+                        </node>
+                        <node concept="uzYYI" id="39$oeeBk2RO" role="Qclyd">
+                          <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                        </node>
+                      </node>
+                      <node concept="nwJmh" id="20pz1krUZfw" role="NEZhs" />
+                    </node>
+                    <node concept="b2w3j" id="2nUGPeBLcFB" role="NEZhs">
+                      <node concept="lRVU3" id="3ji8Ndr0R_m" role="ejez">
+                        <ref role="tYG_9" node="2YxriYtT2Uy" resolve="grado" />
+                      </node>
+                      <node concept="1cIQy" id="3$o2KqOAlJO" role="Qclyd">
+                        <node concept="b2w3j" id="3FW68nYZ47m" role="K3WfQ">
+                          <node concept="RwDTr" id="2V92cVhqDzp" role="ejez">
+                            <ref role="E9AIj" node="1$wQMFRcbGL" resolve="p" />
+                          </node>
+                          <node concept="uzYYI" id="3cGB1f8Xewu" role="Qclyd">
+                            <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <node concept="7jy7j" id="3sOdEN_$QY$" role="AxgVc">
+                    <node concept="EByE_" id="3bJAYJtn6Li" role="SvvUg">
+                      <node concept="_gJ8P" id="1wi478kO5kw" role="1kiT$">
+                        <node concept="t0kz9" id="2ph4JVKRAe8" role="9N7ZC">
+                          <node concept="lRVU3" id="1GjhzdGJa4z" role="pBLok">
+                            <ref role="tYG_9" node="2YxriYtT2Uy" resolve="grado" />
+                          </node>
+                          <node concept="RwDTr" id="1vjOl1nUzTR" role="8lKiz">
+                            <ref role="E9AIj" node="3bjQx3LPBHE" resolve="m" />
+                          </node>
+                        </node>
+                        <node concept="IUIQh" id="3DQ9rbFueZz" role="XU_x$">
+                          <node concept="t0kz9" id="3FKVzv5_23D" role="Pi$1Y">
+                            <node concept="lRVU3" id="1E1hTY1VLDd" role="pBLok">
+                              <ref role="tYG_9" node="2YxriYtT2Uy" resolve="grado" />
+                            </node>
+                            <node concept="RwDTr" id="2jHFzfitayF" role="8lKiz">
+                              <ref role="E9AIj" node="3bjQx3LPBHE" resolve="m" />
+                            </node>
+                          </node>
+                          <node concept="lEjvN" id="1pWzXRqYQKL" role="NEZhs">
+                            <property role="sQ97" value="1" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                    <node concept="EByE_" id="1qFvEiUKFhq" role="SvvUg">
+                      <node concept="b2w3j" id="2P8_8g2WOad" role="1kiT$">
+                        <node concept="t0kz9" id="14IOK0Y1_Yx" role="ejez">
+                          <node concept="lRVU3" id="1HNXlvBpH1J" role="pBLok">
+                            <ref role="tYG_9" node="2g0G83tRF$i" resolve="sucesores" />
+                          </node>
+                          <node concept="b2w3j" id="1Wi9GcvVfTw" role="8lKiz">
+                            <node concept="RwDTr" id="1dPqzl_yq9s" role="ejez">
+                              <ref role="E9AIj" node="1$wQMFRcbGL" resolve="p" />
+                            </node>
+                            <node concept="uzYYI" id="2Pw0RKYJer_" role="Qclyd">
+                              <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                            </node>
+                          </node>
+                        </node>
+                        <node concept="zu4z8" id="38rtHoI_HoC" role="Qclyd">
+                          <node concept="RwDTr" id="1R1Z_PS2Ctn" role="ubSoj">
+                            <ref role="E9AIj" node="3bjQx3LPBHE" resolve="m" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="WF6E$" id="1U3nRaVo2$m" role="SvvUg">
+          <node concept="PBK9_" id="1HWuEL8NkgC" role="7$h09">
+            <property role="6I4aa" value="cola" />
+            <node concept="Oig7t" id="1JjB_CLi2J$" role="nFu$x">
+              <node concept="bnVA6" id="2ufj5JIBD2w" role="mcNoy">
+                <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+              </node>
+            </node>
+            <node concept="Uo8BG" id="2nNLtjOZ8ng" role="jy1fo">
+              <node concept="ge8Gy" id="33wwVidSZyk" role="FRp8l">
+                <node concept="bnVA6" id="3KMozdqmFcb" role="j_rdR">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="3qeVl0tEsZq" role="SvvUg">
+          <node concept="8WhjB" id="3rD4fIWhBTY" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="2sIFET5jJXg" role="e84QG">
+            <node concept="F3eBN" id="1xPRO8XyM6l" role="ejez" />
+            <node concept="cuDod" id="16$LDwyO5Zg" role="Qclyd">
+              <ref role="GsZhQ" to="gl9SH:2APAn2fTNrL" resolve="materias" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="2cLnBCxVtIw" role="GFZTD">
+            <node concept="Idqzc" id="2JADXSFBqpO" role="SvvUg">
+              <node concept="OYXHK" id="2qnsT7TdXUd" role="edSj1">
+                <node concept="t0kz9" id="1XrvnYj3$$z" role="Pi$1Y">
+                  <node concept="lRVU3" id="13xoAiyzTJ$" role="pBLok">
+                    <ref role="tYG_9" node="2YxriYtT2Uy" resolve="grado" />
+                  </node>
+                  <node concept="RwDTr" id="2Ed6LUtWCMT" role="8lKiz">
+                    <ref role="E9AIj" node="3rD4fIWhBTY" resolve="m" />
+                  </node>
+                </node>
+                <node concept="lEjvN" id="22fT3qrg0MZ" role="NEZhs">
+                  <property role="sQ97" value="0" />
+                </node>
+              </node>
+              <node concept="7jy7j" id="3cscFeUxOrK" role="AxgVc">
+                <node concept="EByE_" id="1V_NHZVHnvn" role="SvvUg">
+                  <node concept="b2w3j" id="3qrWXS4NE31" role="1kiT$">
+                    <node concept="lRVU3" id="1Zn3rTBv2Ez" role="ejez">
+                      <ref role="tYG_9" node="1HWuEL8NkgC" resolve="cola" />
+                    </node>
+                    <node concept="zu4z8" id="1PRvxQxZPFK" role="Qclyd">
+                      <node concept="RwDTr" id="2Ruhv4Ds6sQ" role="ubSoj">
+                        <ref role="E9AIj" node="3rD4fIWhBTY" resolve="m" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="WF6E$" id="1NvcENbWU$s" role="SvvUg">
+          <node concept="PBK9_" id="3AGRbQEmG4n" role="7$h09">
+            <property role="6I4aa" value="orden" />
+            <node concept="Oig7t" id="2RL6DPpzA1w" role="nFu$x">
+              <node concept="bnVA6" id="29F$tx_t87e" role="mcNoy">
+                <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+              </node>
+            </node>
+            <node concept="Uo8BG" id="2qQWT6MwVf7" role="jy1fo">
+              <node concept="ge8Gy" id="3xkfUn7E0xk" role="FRp8l">
+                <node concept="bnVA6" id="3lvq0E3XZvw" role="j_rdR">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="WF6E$" id="1vFCdsQzJxR" role="SvvUg">
+          <node concept="PBK9_" id="2VhfG8XUBgT" role="7$h09">
+            <property role="6I4aa" value="k" />
+            <node concept="tRK3V" id="1HcRSGagJ8l" role="nFu$x" />
+            <node concept="lEjvN" id="3cx3Fc2Oqph" role="jy1fo">
+              <property role="sQ97" value="0" />
+            </node>
+          </node>
+        </node>
+        <node concept="ZRvfl" id="1fKRY$w7$6b" role="SvvUg">
+          <node concept="J4Pxy" id="2oClNtIZ7U4" role="sQH2i">
+            <node concept="lRVU3" id="1BXp4DID036" role="Pi$1Y">
+              <ref role="tYG_9" node="2VhfG8XUBgT" resolve="k" />
+            </node>
+            <node concept="b2w3j" id="13HcPNLYbz6" role="NEZhs">
+              <node concept="lRVU3" id="23LYW45rnyK" role="ejez">
+                <ref role="tYG_9" node="1HWuEL8NkgC" resolve="cola" />
+              </node>
+              <node concept="XXuU9" id="2_4lt15j5VR" role="Qclyd" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="35FiXmuIqgz" role="GFZTD">
+            <node concept="WF6E$" id="3$Ev9Dn2iN1" role="SvvUg">
+              <node concept="PBK9_" id="2u4_FNC4qai" role="7$h09">
+                <property role="6I4aa" value="actual" />
+                <node concept="bnVA6" id="30DcMZMKIbF" role="nFu$x">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+                <node concept="b2w3j" id="3pLEuT_9wQy" role="jy1fo">
+                  <node concept="lRVU3" id="1NUpSsWaIvz" role="ejez">
+                    <ref role="tYG_9" node="1HWuEL8NkgC" resolve="cola" />
+                  </node>
+                  <node concept="UfX0l" id="39hHeFfWs3J" role="Qclyd">
+                    <node concept="lRVU3" id="21ZW2T85Eln" role="ubSoj">
+                      <ref role="tYG_9" node="2VhfG8XUBgT" resolve="k" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node concept="EByE_" id="2866G21tS7q" role="SvvUg">
+              <node concept="Z6ejp" id="1TzZpfJb6Dk" role="1kiT$">
+                <node concept="lRVU3" id="12TlgP2Qfy$" role="9N7ZC">
+                  <ref role="tYG_9" node="2VhfG8XUBgT" resolve="k" />
+                </node>
+                <node concept="lEjvN" id="3jKfskNxPx5" role="XU_x$">
+                  <property role="sQ97" value="1" />
+                </node>
+              </node>
+            </node>
+            <node concept="EByE_" id="2Bgb421J1sN" role="SvvUg">
+              <node concept="b2w3j" id="15JVoYm2AtK" role="1kiT$">
+                <node concept="lRVU3" id="2FUHoITt8w8" role="ejez">
+                  <ref role="tYG_9" node="3AGRbQEmG4n" resolve="orden" />
+                </node>
+                <node concept="zu4z8" id="3$lkEZ5O_RM" role="Qclyd">
+                  <node concept="lRVU3" id="1BozmX5o4Ud" role="ubSoj">
+                    <ref role="tYG_9" node="2u4_FNC4qai" resolve="actual" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node concept="gYXMt" id="3lyg$jPzTZS" role="SvvUg">
+              <node concept="8WhjB" id="2ovDpUM9cRy" role="Ui8om">
+                <property role="6I4aa" value="s" />
+              </node>
+              <node concept="t0kz9" id="2cftuBDiFgW" role="e84QG">
+                <node concept="lRVU3" id="2uHVYnXzFEH" role="pBLok">
+                  <ref role="tYG_9" node="2g0G83tRF$i" resolve="sucesores" />
+                </node>
+                <node concept="lRVU3" id="3O07Jnpfis_" role="8lKiz">
+                  <ref role="tYG_9" node="2u4_FNC4qai" resolve="actual" />
+                </node>
+              </node>
+              <node concept="7jy7j" id="2Xd35ymxYPo" role="GFZTD">
+                <node concept="EByE_" id="3TaFsDh$$ow" role="SvvUg">
+                  <node concept="_gJ8P" id="3xCASk4zzm_" role="1kiT$">
+                    <node concept="t0kz9" id="3kiU3jovP9y" role="9N7ZC">
+                      <node concept="lRVU3" id="3o5r3nzeNXz" role="pBLok">
+                        <ref role="tYG_9" node="2YxriYtT2Uy" resolve="grado" />
+                      </node>
+                      <node concept="RwDTr" id="13NrbAhnsiN" role="8lKiz">
+                        <ref role="E9AIj" node="2ovDpUM9cRy" resolve="s" />
+                      </node>
+                    </node>
+                    <node concept="lWzAA" id="1Y5hLXXiEw1" role="XU_x$">
+                      <node concept="t0kz9" id="1I7KTIw17qn" role="Pi$1Y">
+                        <node concept="lRVU3" id="2i0h4Bs5VOk" role="pBLok">
+                          <ref role="tYG_9" node="2YxriYtT2Uy" resolve="grado" />
+                        </node>
+                        <node concept="RwDTr" id="1evfAYIoQZt" role="8lKiz">
+                          <ref role="E9AIj" node="2ovDpUM9cRy" resolve="s" />
+                        </node>
+                      </node>
+                      <node concept="lEjvN" id="1jwuxtf2ZFj" role="NEZhs">
+                        <property role="sQ97" value="1" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <node concept="Idqzc" id="2Il$kUxQLs4" role="SvvUg">
+                  <node concept="OYXHK" id="2u0Kll8J5ie" role="edSj1">
+                    <node concept="t0kz9" id="3H1lV4BWgbx" role="Pi$1Y">
+                      <node concept="lRVU3" id="2j3kH8n_3Kn" role="pBLok">
+                        <ref role="tYG_9" node="2YxriYtT2Uy" resolve="grado" />
+                      </node>
+                      <node concept="RwDTr" id="2DrUEuyhhW6" role="8lKiz">
+                        <ref role="E9AIj" node="2ovDpUM9cRy" resolve="s" />
+                      </node>
+                    </node>
+                    <node concept="lEjvN" id="1Enz_085F6m" role="NEZhs">
+                      <property role="sQ97" value="0" />
+                    </node>
+                  </node>
+                  <node concept="7jy7j" id="1kMBLTnUAvA" role="AxgVc">
+                    <node concept="EByE_" id="3fQ94U01D5R" role="SvvUg">
+                      <node concept="b2w3j" id="1ShfplpDTcZ" role="1kiT$">
+                        <node concept="lRVU3" id="2nQoUKZC140" role="ejez">
+                          <ref role="tYG_9" node="1HWuEL8NkgC" resolve="cola" />
+                        </node>
+                        <node concept="zu4z8" id="3zs9xsaUhRH" role="Qclyd">
+                          <node concept="RwDTr" id="3gkQdo0GwLe" role="ubSoj">
+                            <ref role="E9AIj" node="2ovDpUM9cRy" resolve="s" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="2FCIs739rF3" role="SvvUg">
+          <node concept="lRVU3" id="1PeJO$qXn66" role="J77PG">
+            <ref role="tYG_9" node="3AGRbQEmG4n" resolve="orden" />
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="rUUhP" id="2CwNlJ3s$5s" role="qn6II">
+      <property role="6I4aa" value="inalcanzables" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="2kGuQH$ot5q" role="16lMp" />
+      <node concept="Oig7t" id="2tQLDTQkHAJ" role="J$wLh">
+        <node concept="bnVA6" id="3IZ8Hssa$I2" role="mcNoy">
+          <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+        </node>
+      </node>
+      <node concept="7jy7j" id="31aLn5DLdyc" role="qcTMg">
+        <node concept="WF6E$" id="3iZsGBL$FLS" role="SvvUg">
+          <node concept="PBK9_" id="3XFJ$Ktex80" role="7$h09">
+            <property role="6I4aa" value="orden" />
+            <node concept="Oig7t" id="1Pd5oPAlcJ9" role="nFu$x">
+              <node concept="bnVA6" id="2kEMEmvf_Vw" role="mcNoy">
+                <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+              </node>
+            </node>
+            <node concept="b2w3j" id="2grZvt9klmO" role="jy1fo">
+              <node concept="F3eBN" id="2LatO60pTaR" role="ejez" />
+              <node concept="C9G3Z" id="2cB4_oYMARU" role="Qclyd">
+                <ref role="Ky0ZG" node="3GFI3RFXEFw" resolve="ordenTopologico" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="WF6E$" id="1i_XEuDfAhr" role="SvvUg">
+          <node concept="PBK9_" id="2Vt_nPLDMxJ" role="7$h09">
+            <property role="6I4aa" value="vistas" />
+            <node concept="2Xfha" id="32rDIP2wDvz" role="nFu$x">
+              <node concept="bnVA6" id="2gI_HC4ygKl" role="iq52j">
+                <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+              </node>
+            </node>
+            <node concept="Uo8BG" id="2DEUsIeZdrs" role="jy1fo">
+              <node concept="3t$TZ" id="1Uuf8WOCh3y" role="FRp8l">
+                <node concept="bnVA6" id="1GWqvqAtOPP" role="j_rdR">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="3vMTBwVeEiS" role="SvvUg">
+          <node concept="8WhjB" id="1LR$RB3Aabx" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="lRVU3" id="1tkEgvK8vE8" role="e84QG">
+            <ref role="tYG_9" node="3XFJ$Ktex80" resolve="orden" />
+          </node>
+          <node concept="7jy7j" id="1man0spWXSj" role="GFZTD">
+            <node concept="EByE_" id="1_fdDLCvsXl" role="SvvUg">
+              <node concept="b2w3j" id="3W5zowOQA$w" role="1kiT$">
+                <node concept="lRVU3" id="2P6rBe3PMvZ" role="ejez">
+                  <ref role="tYG_9" node="2Vt_nPLDMxJ" resolve="vistas" />
+                </node>
+                <node concept="zu4z8" id="1lFpGufeK0r" role="Qclyd">
+                  <node concept="RwDTr" id="3MMDGQTHWlV" role="ubSoj">
+                    <ref role="E9AIj" node="1LR$RB3Aabx" resolve="m" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="WF6E$" id="1inpEr9xrbM" role="SvvUg">
+          <node concept="PBK9_" id="2i0$CeAjuyd" role="7$h09">
+            <property role="6I4aa" value="res" />
+            <node concept="Oig7t" id="17exuLUwLpN" role="nFu$x">
+              <node concept="bnVA6" id="2JFqfyqsPyo" role="mcNoy">
+                <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+              </node>
+            </node>
+            <node concept="Uo8BG" id="2bDpeCPGZjY" role="jy1fo">
+              <node concept="ge8Gy" id="19VIhPIntNI" role="FRp8l">
+                <node concept="bnVA6" id="2m8IrzaAzjM" role="j_rdR">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="3XfL$1XvB2P" role="SvvUg">
+          <node concept="8WhjB" id="1Y6IBlghU90" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="27$K9sflsK$" role="e84QG">
+            <node concept="F3eBN" id="3bgKIYG4ewd" role="ejez" />
+            <node concept="cuDod" id="2MRIVmFABmJ" role="Qclyd">
+              <ref role="GsZhQ" to="gl9SH:2APAn2fTNrL" resolve="materias" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="3NnBSXli2z6" role="GFZTD">
+            <node concept="Idqzc" id="3e2iA8uDFjM" role="SvvUg">
+              <node concept="UWv4a" id="3HzqxFeiQnK" role="edSj1">
+                <node concept="b2w3j" id="2_kTvj4hlz2" role="kF_Tg">
+                  <node concept="lRVU3" id="35QkpaZQO5R" role="ejez">
+                    <ref role="tYG_9" node="2Vt_nPLDMxJ" resolve="vistas" />
+                  </node>
+                  <node concept="3i6TF" id="3eou77ni1oI" role="Qclyd">
+                    <node concept="RwDTr" id="3OOu4082NaE" role="ubSoj">
+                      <ref role="E9AIj" node="1Y6IBlghU90" resolve="m" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node concept="7jy7j" id="2JYOanyD$Tq" role="AxgVc">
+                <node concept="EByE_" id="1C9TyVC6UnI" role="SvvUg">
+                  <node concept="b2w3j" id="1InuAOPrzBK" role="1kiT$">
+                    <node concept="lRVU3" id="16OX9_4FEuG" role="ejez">
+                      <ref role="tYG_9" node="2i0$CeAjuyd" resolve="res" />
+                    </node>
+                    <node concept="zu4z8" id="2Dulkb7A3TR" role="Qclyd">
+                      <node concept="RwDTr" id="2yTh6KAv36R" role="ubSoj">
+                        <ref role="E9AIj" node="1Y6IBlghU90" resolve="m" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="1lrgMPpMCOk" role="SvvUg">
+          <node concept="lRVU3" id="1RBb$eNaEvj" role="J77PG">
+            <ref role="tYG_9" node="2i0$CeAjuyd" resolve="res" />
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="rUUhP" id="3qSSW7JXMYC" role="qn6II">
+      <property role="6I4aa" value="describirOrden" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="3lGeqydykbO" role="16lMp" />
+      <node concept="yQL2B" id="13$CuAYpxtS" role="J$wLh" />
+      <node concept="7jy7j" id="1h5Gp7AYJBW" role="qcTMg">
+        <node concept="WF6E$" id="2rkIWYvHkXS" role="SvvUg">
+          <node concept="PBK9_" id="38$663exxOb" role="7$h09">
+            <property role="6I4aa" value="txt" />
+            <node concept="yQL2B" id="1xJSNraiT5O" role="nFu$x" />
+            <node concept="bWK5L" id="2R4pQmen0H$" role="jy1fo">
+              <property role="isHXV" value="" />
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="3WIBCcXwHqR" role="SvvUg">
+          <node concept="8WhjB" id="3SyD6jUIIdw" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="2tfifA5l7C$" role="e84QG">
+            <node concept="F3eBN" id="2HIdiWsfCa7" role="ejez" />
+            <node concept="C9G3Z" id="2uDa8xtoB6o" role="Qclyd">
+              <ref role="Ky0ZG" node="3GFI3RFXEFw" resolve="ordenTopologico" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="3d_HPJ8tb3V" role="GFZTD">
+            <node concept="Idqzc" id="3DvFdFb8axM" role="SvvUg">
+              <node concept="3GFHx" id="2tpR9JmcZ4d" role="edSj1">
+                <node concept="lRVU3" id="28ZOMUf4cni" role="Pi$1Y">
+                  <ref role="tYG_9" node="38$663exxOb" resolve="txt" />
+                </node>
+                <node concept="bWK5L" id="3RkjEdYvlux" role="NEZhs">
+                  <property role="isHXV" value="" />
+                </node>
+              </node>
+              <node concept="7jy7j" id="3J72D4NPixZ" role="AxgVc">
+                <node concept="EByE_" id="3n0ls8ShoqD" role="SvvUg">
+                  <node concept="Z6ejp" id="2GPk9hKY8Sa" role="1kiT$">
+                    <node concept="lRVU3" id="31uS$SiIin4" role="9N7ZC">
+                      <ref role="tYG_9" node="38$663exxOb" resolve="txt" />
+                    </node>
+                    <node concept="bWK5L" id="3_SBF1dzO8o" role="XU_x$">
+                      <property role="isHXV" value=", " />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node concept="EByE_" id="3zdDL2snvf8" role="SvvUg">
+              <node concept="Z6ejp" id="1fuCwlBZl3e" role="1kiT$">
+                <node concept="lRVU3" id="1fG_1063ixm" role="9N7ZC">
+                  <ref role="tYG_9" node="38$663exxOb" resolve="txt" />
+                </node>
+                <node concept="b2w3j" id="3H6CeQOmHmu" role="XU_x$">
+                  <node concept="RwDTr" id="3_YzJJ8qgOr" role="ejez">
+                    <ref role="E9AIj" node="3SyD6jUIIdw" resolve="m" />
+                  </node>
+                  <node concept="Y$6ee" id="2JeEwDE7XIj" role="Qclyd">
+                    <ref role="hcRSv" to="zG3H6:h0TrG11" resolve="name" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="2gkZIOxUDer" role="SvvUg">
+          <node concept="lRVU3" id="1C6pPWXbkAC" role="J77PG">
+            <ref role="tYG_9" node="38$663exxOb" resolve="txt" />
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="rUUhP" id="2FpOiqBtcui" role="qn6II">
+      <property role="6I4aa" value="describirInalcanzables" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="1t0O6Np2MqG" role="16lMp" />
+      <node concept="yQL2B" id="1tVeA59wZDE" role="J$wLh" />
+      <node concept="7jy7j" id="2EKRxc68Laz" role="qcTMg">
+        <node concept="WF6E$" id="32fWwD_WPER" role="SvvUg">
+          <node concept="PBK9_" id="3IqB34eYJ2j" role="7$h09">
+            <property role="6I4aa" value="txt" />
+            <node concept="yQL2B" id="2rjJDog$wIn" role="nFu$x" />
+            <node concept="bWK5L" id="3UeeENtpLBV" role="jy1fo">
+              <property role="isHXV" value="" />
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="2XAOxQaPND9" role="SvvUg">
+          <node concept="8WhjB" id="1lbGUmDU3L3" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="2ghWRM5sX1C" role="e84QG">
+            <node concept="F3eBN" id="1ugvdKAO6ij" role="ejez" />
+            <node concept="C9G3Z" id="2KqgWMqJVfx" role="Qclyd">
+              <ref role="Ky0ZG" node="2CwNlJ3s$5s" resolve="inalcanzables" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="212bJgqH17S" role="GFZTD">
+            <node concept="Idqzc" id="2lQtRfivRBP" role="SvvUg">
+              <node concept="3GFHx" id="3BjcKjQNkPb" role="edSj1">
+                <node concept="lRVU3" id="3C9DlVXIwys" role="Pi$1Y">
+                  <ref role="tYG_9" node="3IqB34eYJ2j" resolve="txt" />
+                </node>
+                <node concept="bWK5L" id="3bhQylNgqLA" role="NEZhs">
+                  <property role="isHXV" value="" />
+                </node>
+              </node>
+              <node concept="7jy7j" id="1ZqyegVagyw" role="AxgVc">
+                <node concept="EByE_" id="1wI7vK0Tcvu" role="SvvUg">
+                  <node concept="Z6ejp" id="2weYHi$jKGg" role="1kiT$">
+                    <node concept="lRVU3" id="1q9Iy8TCraj" role="9N7ZC">
+                      <ref role="tYG_9" node="3IqB34eYJ2j" resolve="txt" />
+                    </node>
+                    <node concept="bWK5L" id="3RWC9IMyycm" role="XU_x$">
+                      <property role="isHXV" value=", " />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node concept="EByE_" id="27tKOuKsjy$" role="SvvUg">
+              <node concept="Z6ejp" id="1T9YS7EpcLM" role="1kiT$">
+                <node concept="lRVU3" id="1Fd_Lmbsqyg" role="9N7ZC">
+                  <ref role="tYG_9" node="3IqB34eYJ2j" resolve="txt" />
+                </node>
+                <node concept="b2w3j" id="3SD_mSc8wvV" role="XU_x$">
+                  <node concept="RwDTr" id="2zOIbFhQ720" role="ejez">
+                    <ref role="E9AIj" node="1lbGUmDU3L3" resolve="m" />
+                  </node>
+                  <node concept="Y$6ee" id="3czonzKbjki" role="Qclyd">
+                    <ref role="hcRSv" to="zG3H6:h0TrG11" resolve="name" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="1WSdtF3e3T2" role="SvvUg">
+          <node concept="lRVU3" id="2MVA5tx3Utj" role="J77PG">
+            <ref role="tYG_9" node="3IqB34eYJ2j" resolve="txt" />
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="rUUhP" id="2oBAI3ogq6V" role="qn6II">
+      <property role="6I4aa" value="habilitadas" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="3XgghnTvx4g" role="16lMp" />
+      <node concept="Oig7t" id="3lkEZAJlbe2" role="J$wLh">
+        <node concept="bnVA6" id="3WyWqNcG0m4" role="mcNoy">
+          <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+        </node>
+      </node>
+      <node concept="3OnFF" id="3JNJw2Xk5wN" role="W$erc">
+        <property role="6I4aa" value="estudiante" />
+        <node concept="bnVA6" id="1NRisGREhVH" role="nFu$x">
+          <ref role="wRAYj" to="gl9SH:3hHgB3WKwGn" resolve="Estudiante" />
+        </node>
+      </node>
+      <node concept="7jy7j" id="29HMFV$UhNW" role="qcTMg">
+        <node concept="WF6E$" id="2r_bfg3bhRx" role="SvvUg">
+          <node concept="PBK9_" id="3NlwrctNDpx" role="7$h09">
+            <property role="6I4aa" value="res" />
+            <node concept="Oig7t" id="3J__kUN4tRP" role="nFu$x">
+              <node concept="bnVA6" id="2DQuJrQvQ8e" role="mcNoy">
+                <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+              </node>
+            </node>
+            <node concept="Uo8BG" id="1wviv53FkEe" role="jy1fo">
+              <node concept="ge8Gy" id="1VJN_tVM5Ha" role="FRp8l">
+                <node concept="bnVA6" id="1i9b3rljEfc" role="j_rdR">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="1Xx5op1BS2n" role="SvvUg">
+          <node concept="8WhjB" id="36j8TqDpDZo" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="2DhCRvk7gmb" role="e84QG">
+            <node concept="F3eBN" id="1Z2PtkFLPfu" role="ejez" />
+            <node concept="C9G3Z" id="23OIlZkIA5o" role="Qclyd">
+              <ref role="Ky0ZG" node="3GFI3RFXEFw" resolve="ordenTopologico" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="19saXi9JU4t" role="GFZTD">
+            <node concept="Idqzc" id="3xYXyY6Zx5y" role="SvvUg">
+              <node concept="UWv4a" id="1b1fLBnFVgV" role="edSj1">
+                <node concept="b2w3j" id="1XKWC$bwq$y" role="kF_Tg">
+                  <node concept="RwDTr" id="2kXXG1DFNPw" role="ejez">
+                    <ref role="E9AIj" node="36j8TqDpDZo" resolve="m" />
+                  </node>
+                  <node concept="C9G3Z" id="3gVSaOKWmy4" role="Qclyd">
+                    <ref role="Ky0ZG" node="26O0VvzlwW1" resolve="aprobadaPor" />
+                    <node concept="lRVU3" id="1XUff2rCqRK" role="i5VtH">
+                      <ref role="tYG_9" node="3JNJw2Xk5wN" resolve="estudiante" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node concept="7jy7j" id="1m3$HYv2JzC" role="AxgVc">
+                <node concept="WF6E$" id="30Koi3sbviA" role="SvvUg">
+                  <node concept="PBK9_" id="1lkBiF2cW_m" role="7$h09">
+                    <property role="6I4aa" value="ok" />
+                    <node concept="cfKbg" id="2i5ldH2XmYe" role="nFu$x" />
+                    <node concept="NkNIj" id="3t1BlJmY1ZI" role="jy1fo">
+                      <property role="uUIRV" value="true" />
+                    </node>
+                  </node>
+                </node>
+                <node concept="gYXMt" id="1XjwLqPwKh3" role="SvvUg">
+                  <node concept="8WhjB" id="2rdB3WqePZz" role="Ui8om">
+                    <property role="6I4aa" value="p" />
+                  </node>
+                  <node concept="b2w3j" id="2FEZiLRJlPP" role="e84QG">
+                    <node concept="RwDTr" id="1ZhJJh8Ao0S" role="ejez">
+                      <ref role="E9AIj" node="36j8TqDpDZo" resolve="m" />
+                    </node>
+                    <node concept="cuDod" id="11E_UlFo5dD" role="Qclyd">
+                      <ref role="GsZhQ" to="gl9SH:2DYzZH3mAHV" resolve="prerrequisitos" />
+                    </node>
+                  </node>
+                  <node concept="7jy7j" id="1AbxqN7Jq0f" role="GFZTD">
+                    <node concept="Idqzc" id="26iL0v8smjn" role="SvvUg">
+                      <node concept="cQWaC" id="2eFJ7MDPaJA" role="edSj1">
+                        <node concept="OYXHK" id="2OqZsHjpPSW" role="Pi$1Y">
+                          <node concept="b2w3j" id="1Km1QriDUSe" role="Pi$1Y">
+                            <node concept="RwDTr" id="38maUHcrHSv" role="ejez">
+                              <ref role="E9AIj" node="2rdB3WqePZz" resolve="p" />
+                            </node>
+                            <node concept="uzYYI" id="1jzHOpcgtWy" role="Qclyd">
+                              <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                            </node>
+                          </node>
+                          <node concept="nwJmh" id="2NdB$dKceV$" role="NEZhs" />
+                        </node>
+                        <node concept="UWv4a" id="1ERNe6pO5wy" role="NEZhs">
+                          <node concept="b2w3j" id="3VLqLci3odY" role="kF_Tg">
+                            <node concept="b2w3j" id="1hUG4sfcUWM" role="ejez">
+                              <node concept="RwDTr" id="1sguQiypyjX" role="ejez">
+                                <ref role="E9AIj" node="2rdB3WqePZz" resolve="p" />
+                              </node>
+                              <node concept="uzYYI" id="2SdSdQWwB24" role="Qclyd">
+                                <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                              </node>
+                            </node>
+                            <node concept="C9G3Z" id="3hJZn6bvJLA" role="Qclyd">
+                              <ref role="Ky0ZG" node="26O0VvzlwW1" resolve="aprobadaPor" />
+                              <node concept="lRVU3" id="2yfr1Dg$7MN" role="i5VtH">
+                                <ref role="tYG_9" node="3JNJw2Xk5wN" resolve="estudiante" />
+                              </node>
+                            </node>
+                          </node>
+                        </node>
+                      </node>
+                      <node concept="7jy7j" id="2xbZzbc6D$g" role="AxgVc">
+                        <node concept="EByE_" id="2On2w3Ej3m5" role="SvvUg">
+                          <node concept="_gJ8P" id="1oFMo3wqA8L" role="1kiT$">
+                            <node concept="lRVU3" id="2ZdgQhVGV$f" role="9N7ZC">
+                              <ref role="tYG_9" node="1lkBiF2cW_m" resolve="ok" />
+                            </node>
+                            <node concept="NkNIj" id="2$CwknBtbkr" role="XU_x$">
+                              <property role="uUIRV" value="false" />
+                            </node>
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <node concept="Idqzc" id="3Cd5sfqQVjl" role="SvvUg">
+                  <node concept="lRVU3" id="1_ukLPyM1aK" role="edSj1">
+                    <ref role="tYG_9" node="1lkBiF2cW_m" resolve="ok" />
+                  </node>
+                  <node concept="7jy7j" id="3KB6wXlfHu7" role="AxgVc">
+                    <node concept="EByE_" id="12G9og2GNL9" role="SvvUg">
+                      <node concept="b2w3j" id="1Y_l0s6C2xl" role="1kiT$">
+                        <node concept="lRVU3" id="14EfmXKpljX" role="ejez">
+                          <ref role="tYG_9" node="3NlwrctNDpx" resolve="res" />
+                        </node>
+                        <node concept="zu4z8" id="2fOhQugA957" role="Qclyd">
+                          <node concept="RwDTr" id="209lp6xkReA" role="ubSoj">
+                            <ref role="E9AIj" node="36j8TqDpDZo" resolve="m" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="2GPnRKDbebg" role="SvvUg">
+          <node concept="lRVU3" id="2$mWbQ8nJDS" role="J77PG">
+            <ref role="tYG_9" node="3NlwrctNDpx" resolve="res" />
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="rUUhP" id="1FRlmjd$tOG" role="qn6II">
+      <property role="6I4aa" value="semestresRestantes" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="30vNpR8oSJP" role="16lMp" />
+      <node concept="tRK3V" id="1zf$aS_p07M" role="J$wLh" />
+      <node concept="3OnFF" id="3CUGpiJFZh3" role="W$erc">
+        <property role="6I4aa" value="estudiante" />
+        <node concept="bnVA6" id="1m07RBkEFln" role="nFu$x">
+          <ref role="wRAYj" to="gl9SH:3hHgB3WKwGn" resolve="Estudiante" />
+        </node>
+      </node>
+      <node concept="7jy7j" id="3eKHkfXXb6I" role="qcTMg">
+        <node concept="WF6E$" id="3soGKcLSbmf" role="SvvUg">
+          <node concept="PBK9_" id="2R8b_CItzRG" role="7$h09">
+            <property role="6I4aa" value="nivel" />
+            <node concept="O1pro" id="3XPt4C3nTen" role="nFu$x">
+              <node concept="bnVA6" id="3aZogVD6oNe" role="jkGxR">
+                <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+              </node>
+              <node concept="tRK3V" id="2tcFlcGKq68" role="_0Pg5" />
+            </node>
+            <node concept="Uo8BG" id="1vcrzoFv73X" role="jy1fo">
+              <node concept="OyyBc" id="3wH5UQmBPU4" role="FRp8l">
+                <node concept="bnVA6" id="1RCAIxBX1lO" role="wRUzN">
+                  <ref role="wRAYj" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
+                </node>
+                <node concept="tRK3V" id="1$7B02Xf87j" role="Ateky" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="WF6E$" id="1ooQ8EK__ry" role="SvvUg">
+          <node concept="PBK9_" id="1EkMSukpb8s" role="7$h09">
+            <property role="6I4aa" value="maximo" />
+            <node concept="tRK3V" id="17ww$cgXAHG" role="nFu$x" />
+            <node concept="lEjvN" id="2No8xMbmIvB" role="jy1fo">
+              <property role="sQ97" value="0" />
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="2EYl3yc2HFt" role="SvvUg">
+          <node concept="8WhjB" id="2EFDrGc03yT" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="28bt_I$TZNh" role="e84QG">
+            <node concept="F3eBN" id="2B9GFxf5Nij" role="ejez" />
+            <node concept="C9G3Z" id="3B$oFUCc931" role="Qclyd">
+              <ref role="Ky0ZG" node="3GFI3RFXEFw" resolve="ordenTopologico" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="2lc6iRjRWmD" role="GFZTD">
+            <node concept="WF6E$" id="3hRlCfxy0NT" role="SvvUg">
+              <node concept="PBK9_" id="3ZzCyMzdr49" role="7$h09">
+                <property role="6I4aa" value="nv" />
+                <node concept="tRK3V" id="1QyUmC3v1wd" role="nFu$x" />
+                <node concept="lEjvN" id="16pecdxY4ro" role="jy1fo">
+                  <property role="sQ97" value="0" />
+                </node>
+              </node>
+            </node>
+            <node concept="Idqzc" id="3G5k93kO_Jv" role="SvvUg">
+              <node concept="UWv4a" id="2tKHpa_7JRU" role="edSj1">
+                <node concept="b2w3j" id="3Nt3aMq9FPF" role="kF_Tg">
+                  <node concept="RwDTr" id="17$p4nM3zMt" role="ejez">
+                    <ref role="E9AIj" node="2EFDrGc03yT" resolve="m" />
+                  </node>
+                  <node concept="C9G3Z" id="2feLw3x_p53" role="Qclyd">
+                    <ref role="Ky0ZG" node="26O0VvzlwW1" resolve="aprobadaPor" />
+                    <node concept="lRVU3" id="3xdVaBPoW6R" role="i5VtH">
+                      <ref role="tYG_9" node="3CUGpiJFZh3" resolve="estudiante" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node concept="7jy7j" id="2ZHP_0uVm4Q" role="AxgVc">
+                <node concept="EByE_" id="3Dhd5OWZOyU" role="SvvUg">
+                  <node concept="_gJ8P" id="1ICAdhKjcNz" role="1kiT$">
+                    <node concept="lRVU3" id="38KiSExR3SW" role="9N7ZC">
+                      <ref role="tYG_9" node="3ZzCyMzdr49" resolve="nv" />
+                    </node>
+                    <node concept="lEjvN" id="1aAob3B6QHg" role="XU_x$">
+                      <property role="sQ97" value="1" />
+                    </node>
+                  </node>
+                </node>
+                <node concept="gYXMt" id="1y7ufAAj_8E" role="SvvUg">
+                  <node concept="8WhjB" id="1zvnY$P33UW" role="Ui8om">
+                    <property role="6I4aa" value="p" />
+                  </node>
+                  <node concept="b2w3j" id="3uZuXi188Uf" role="e84QG">
+                    <node concept="RwDTr" id="2ZXfGGbabEj" role="ejez">
+                      <ref role="E9AIj" node="2EFDrGc03yT" resolve="m" />
+                    </node>
+                    <node concept="cuDod" id="2o0C1Pp3ZVs" role="Qclyd">
+                      <ref role="GsZhQ" to="gl9SH:2DYzZH3mAHV" resolve="prerrequisitos" />
+                    </node>
+                  </node>
+                  <node concept="7jy7j" id="3FqlfbWCxjA" role="GFZTD">
+                    <node concept="Idqzc" id="1M5md$T$tn0" role="SvvUg">
+                      <node concept="y7zDR" id="2_k2L9Gkb00" role="edSj1">
+                        <node concept="b2w3j" id="1IPjU44oeUR" role="Pi$1Y">
+                          <node concept="lRVU3" id="1NLMRPJwoha" role="ejez">
+                            <ref role="tYG_9" node="2R8b_CItzRG" resolve="nivel" />
+                          </node>
+                          <node concept="1cIQy" id="2rVKztTlwDd" role="Qclyd">
+                            <node concept="b2w3j" id="2IwvQU$ZOsz" role="K3WfQ">
+                              <node concept="RwDTr" id="2JR7PBbwn_g" role="ejez">
+                                <ref role="E9AIj" node="1zvnY$P33UW" resolve="p" />
+                              </node>
+                              <node concept="uzYYI" id="1MIlqRugx6G" role="Qclyd">
+                                <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                              </node>
+                            </node>
+                          </node>
+                        </node>
+                        <node concept="JfwlF" id="3i7Aa1T0iqk" role="NEZhs">
+                          <node concept="IUIQh" id="3eUBlQHRHy5" role="Pi$1Y">
+                            <node concept="t0kz9" id="2cvw4SX37wB" role="Pi$1Y">
+                              <node concept="lRVU3" id="3HVklZ$IjnW" role="pBLok">
+                                <ref role="tYG_9" node="2R8b_CItzRG" resolve="nivel" />
+                              </node>
+                              <node concept="b2w3j" id="3MCUXKhiG$s" role="8lKiz">
+                                <node concept="RwDTr" id="24ZHH8gf$WK" role="ejez">
+                                  <ref role="E9AIj" node="1zvnY$P33UW" resolve="p" />
+                                </node>
+                                <node concept="uzYYI" id="2Ak488ZbOJa" role="Qclyd">
+                                  <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                                </node>
+                              </node>
+                            </node>
+                            <node concept="lEjvN" id="10CCPgOzkpJ" role="NEZhs">
+                              <property role="sQ97" value="1" />
+                            </node>
+                          </node>
+                          <node concept="lRVU3" id="2HqtAEll_Qa" role="NEZhs">
+                            <ref role="tYG_9" node="3ZzCyMzdr49" resolve="nv" />
+                          </node>
+                        </node>
+                      </node>
+                      <node concept="7jy7j" id="2pft$dhKqUV" role="AxgVc">
+                        <node concept="EByE_" id="2T2Iy3$LKhu" role="SvvUg">
+                          <node concept="_gJ8P" id="1h9qKQzb154" role="1kiT$">
+                            <node concept="lRVU3" id="3$N1jKJl$aI" role="9N7ZC">
+                              <ref role="tYG_9" node="3ZzCyMzdr49" resolve="nv" />
+                            </node>
+                            <node concept="IUIQh" id="1iABl2OPRsd" role="XU_x$">
+                              <node concept="t0kz9" id="3yFHtE0nFnZ" role="Pi$1Y">
+                                <node concept="lRVU3" id="262bZ49fBdP" role="pBLok">
+                                  <ref role="tYG_9" node="2R8b_CItzRG" resolve="nivel" />
+                                </node>
+                                <node concept="b2w3j" id="3ZM4r8$Yvgu" role="8lKiz">
+                                  <node concept="RwDTr" id="12Rwz4ZCyi9" role="ejez">
+                                    <ref role="E9AIj" node="1zvnY$P33UW" resolve="p" />
+                                  </node>
+                                  <node concept="uzYYI" id="1eN79AO7Wvd" role="Qclyd">
+                                    <ref role="P5g99" to="gl9SH:38UWxO_mm3I" resolve="materia" />
+                                  </node>
+                                </node>
+                              </node>
+                              <node concept="lEjvN" id="2ZBXwvtqR1k" role="NEZhs">
+                                <property role="sQ97" value="1" />
+                              </node>
+                            </node>
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node concept="EByE_" id="3xP1VWFqJlp" role="SvvUg">
+              <node concept="_gJ8P" id="3LZIVI6ffOI" role="1kiT$">
+                <node concept="t0kz9" id="3KtgidqWY9K" role="9N7ZC">
+                  <node concept="lRVU3" id="361xJx7PAVK" role="pBLok">
+                    <ref role="tYG_9" node="2R8b_CItzRG" resolve="nivel" />
+                  </node>
+                  <node concept="RwDTr" id="2JEYlUC9mk7" role="8lKiz">
+                    <ref role="E9AIj" node="2EFDrGc03yT" resolve="m" />
+                  </node>
+                </node>
+                <node concept="lRVU3" id="3iSBk1H0UBC" role="XU_x$">
+                  <ref role="tYG_9" node="3ZzCyMzdr49" resolve="nv" />
+                </node>
+              </node>
+            </node>
+            <node concept="Idqzc" id="2r56aOx5NV6" role="SvvUg">
+              <node concept="JfwlF" id="3JiaFRFZSCx" role="edSj1">
+                <node concept="lRVU3" id="2EQ0hh0a9oT" role="Pi$1Y">
+                  <ref role="tYG_9" node="3ZzCyMzdr49" resolve="nv" />
+                </node>
+                <node concept="lRVU3" id="1kLReM6WF_c" role="NEZhs">
+                  <ref role="tYG_9" node="1EkMSukpb8s" resolve="maximo" />
+                </node>
+              </node>
+              <node concept="7jy7j" id="1prJpze8ehG" role="AxgVc">
+                <node concept="EByE_" id="2_Ld93RXwYD" role="SvvUg">
+                  <node concept="_gJ8P" id="35FLx1YngCs" role="1kiT$">
+                    <node concept="lRVU3" id="2ZY9dSkA7Ui" role="9N7ZC">
+                      <ref role="tYG_9" node="1EkMSukpb8s" resolve="maximo" />
+                    </node>
+                    <node concept="lRVU3" id="1eNJWLw47Xb" role="XU_x$">
+                      <ref role="tYG_9" node="3ZzCyMzdr49" resolve="nv" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="3K4KlKNIAQH" role="SvvUg">
+          <node concept="lRVU3" id="112rNg4SZlS" role="J77PG">
+            <ref role="tYG_9" node="1EkMSukpb8s" resolve="maximo" />
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+  <node concept="Q5jrx" id="3e4n6IXn5_C">
+    <ref role="u2ksG" to="gl9SH:3hHgB3WKwGn" resolve="Estudiante" />
+    <node concept="s$Jk9" id="1zMFJYoe$ft" role="lfAjS">
+      <node concept="7jy7j" id="1_l3$YFEgZE" role="aBAY7" />
+    </node>
+    <node concept="rUUhP" id="2uqZhULkBTM" role="qn6II">
+      <property role="6I4aa" value="habilitadas" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="2i_qoWOeV4n" role="16lMp" />
+      <node concept="yQL2B" id="3K1csWpWB1G" role="J$wLh" />
+      <node concept="7jy7j" id="385Es1uNj35" role="qcTMg">
+        <node concept="WF6E$" id="2y7o9jKSfBy" role="SvvUg">
+          <node concept="PBK9_" id="2DXzmddDWqL" role="7$h09">
+            <property role="6I4aa" value="programa" />
+            <node concept="bnVA6" id="3n$qxPHSorb" role="nFu$x">
+              <ref role="wRAYj" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
+            </node>
+            <node concept="b2w3j" id="1viW2J2j8XS" role="jy1fo">
+              <node concept="F3eBN" id="1GpKrlIKZGg" role="ejez" />
+              <node concept="5m1LJ" id="3C$6VYf4pOR" role="Qclyd">
+                <node concept="ravOK" id="3MZrzY06meM" role="EsEvE">
+                  <node concept="oLUAB" id="1n9LrFKS5fj" role="TWqAL">
+                    <ref role="5lETD" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Idqzc" id="1dXlPBAD3aS" role="SvvUg">
+          <node concept="OYXHK" id="3WUAPErjUPp" role="edSj1">
+            <node concept="lRVU3" id="1lBm9SdpzqS" role="Pi$1Y">
+              <ref role="tYG_9" node="2DXzmddDWqL" resolve="programa" />
+            </node>
+            <node concept="nwJmh" id="2oTAN4siN3I" role="NEZhs" />
+          </node>
+          <node concept="7jy7j" id="17gHf94frxu" role="AxgVc">
+            <node concept="Dq0gV" id="3pln$H8Fy8d" role="SvvUg">
+              <node concept="bWK5L" id="3cVCcEEGa_Y" role="J77PG">
+                <property role="isHXV" value="" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="WF6E$" id="3unCyHZlf8v" role="SvvUg">
+          <node concept="PBK9_" id="2t986VzfFpn" role="7$h09">
+            <property role="6I4aa" value="txt" />
+            <node concept="yQL2B" id="1I7fAPjxo8O" role="nFu$x" />
+            <node concept="bWK5L" id="1omi6pDwX5w" role="jy1fo">
+              <property role="isHXV" value="" />
+            </node>
+          </node>
+        </node>
+        <node concept="gYXMt" id="23EllEXDiWX" role="SvvUg">
+          <node concept="8WhjB" id="1HqleVHHuFr" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="127t5f0pFvn" role="e84QG">
+            <node concept="lRVU3" id="2glZ9eo_yOS" role="ejez">
+              <ref role="tYG_9" node="2DXzmddDWqL" resolve="programa" />
+            </node>
+            <node concept="C9G3Z" id="1yH7n2CL3Ed" role="Qclyd">
+              <ref role="Ky0ZG" node="2oBAI3ogq6V" resolve="habilitadas" />
+              <node concept="F3eBN" id="1cs2_UtqWLq" role="i5VtH" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="29NSJaftSm4" role="GFZTD">
+            <node concept="Idqzc" id="3CYmXa_qLPw" role="SvvUg">
+              <node concept="3GFHx" id="1RihKm1$e6m" role="edSj1">
+                <node concept="lRVU3" id="18BlxWt21NW" role="Pi$1Y">
+                  <ref role="tYG_9" node="2t986VzfFpn" resolve="txt" />
+                </node>
+                <node concept="bWK5L" id="2v2g4o2qMfA" role="NEZhs">
+                  <property role="isHXV" value="" />
+                </node>
+              </node>
+              <node concept="7jy7j" id="2FnP0wBQtB1" role="AxgVc">
+                <node concept="EByE_" id="34j48KmEQDL" role="SvvUg">
+                  <node concept="Z6ejp" id="2wXfqAIwmq7" role="1kiT$">
+                    <node concept="lRVU3" id="24VDc2XcQEs" role="9N7ZC">
+                      <ref role="tYG_9" node="2t986VzfFpn" resolve="txt" />
+                    </node>
+                    <node concept="bWK5L" id="3KS2N0qW38u" role="XU_x$">
+                      <property role="isHXV" value=", " />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node concept="EByE_" id="1bV3n4l7nSG" role="SvvUg">
+              <node concept="Z6ejp" id="1bcYNOQlg0S" role="1kiT$">
+                <node concept="lRVU3" id="2_fiF1khSoT" role="9N7ZC">
+                  <ref role="tYG_9" node="2t986VzfFpn" resolve="txt" />
+                </node>
+                <node concept="b2w3j" id="1E$1CtLyZkd" role="XU_x$">
+                  <node concept="RwDTr" id="2HkBcT9qPN9" role="ejez">
+                    <ref role="E9AIj" node="1HqleVHHuFr" resolve="m" />
+                  </node>
+                  <node concept="Y$6ee" id="1nVI_Tl5N7N" role="Qclyd">
+                    <ref role="hcRSv" to="zG3H6:h0TrG11" resolve="name" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="1aGmb0uJriI" role="SvvUg">
+          <node concept="lRVU3" id="3oknQeFLaKW" role="J77PG">
+            <ref role="tYG_9" node="2t986VzfFpn" resolve="txt" />
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="rUUhP" id="1MiQ4c7zK4Y" role="qn6II">
+      <property role="6I4aa" value="semestresRestantes" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="3QmBtZNq3n7" role="16lMp" />
+      <node concept="tRK3V" id="1zvIqHDQOYy" role="J$wLh" />
+      <node concept="7jy7j" id="3EJ$iazYTC0" role="qcTMg">
+        <node concept="WF6E$" id="1yj39SXkXtN" role="SvvUg">
+          <node concept="PBK9_" id="1Cye0X70t_S" role="7$h09">
+            <property role="6I4aa" value="programa" />
+            <node concept="bnVA6" id="17ImWjREStL" role="nFu$x">
+              <ref role="wRAYj" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
+            </node>
+            <node concept="b2w3j" id="338mM$YvISH" role="jy1fo">
+              <node concept="F3eBN" id="3enHwwa_2dh" role="ejez" />
+              <node concept="5m1LJ" id="18nXMHREEay" role="Qclyd">
+                <node concept="ravOK" id="1sRUX0Tv8MB" role="EsEvE">
+                  <node concept="oLUAB" id="3pOFR0UfkmW" role="TWqAL">
+                    <ref role="5lETD" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Idqzc" id="3Mduvqxq_fH" role="SvvUg">
+          <node concept="OYXHK" id="1ZolSBqw5rS" role="edSj1">
+            <node concept="lRVU3" id="35ZRfH$3RR2" role="Pi$1Y">
+              <ref role="tYG_9" node="1Cye0X70t_S" resolve="programa" />
+            </node>
+            <node concept="nwJmh" id="2ifvLAzCQJj" role="NEZhs" />
+          </node>
+          <node concept="7jy7j" id="2ScSvnAes7$" role="AxgVc">
+            <node concept="Dq0gV" id="1RXE7IUxfWZ" role="SvvUg">
+              <node concept="lEjvN" id="2nBzMuoAdHu" role="J77PG">
+                <property role="sQ97" value="0" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Dq0gV" id="3MZRMIA2ylZ" role="SvvUg">
+          <node concept="b2w3j" id="2$Gnme3mreh" role="J77PG">
+            <node concept="lRVU3" id="3sLhVX3H1cI" role="ejez">
+              <ref role="tYG_9" node="1Cye0X70t_S" resolve="programa" />
+            </node>
+            <node concept="C9G3Z" id="1PhNWsQJUoj" role="Qclyd">
+              <ref role="Ky0ZG" node="1FRlmjd$tOG" resolve="semestresRestantes" />
+              <node concept="F3eBN" id="3VQOCWqNkD0" role="i5VtH" />
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="rUUhP" id="3M0vz8E5GlW" role="qn6II">
+      <property role="6I4aa" value="inscribirEnHabilitadas" />
+      <property role="ZCSeX" value="false" />
+      <property role="4HCNG" value="false" />
+      <node concept="m8XgE" id="10H5vlCwbji" role="16lMp" />
+      <node concept="bc3qA" id="1BOMzThiWQa" role="J$wLh" />
+      <node concept="7jy7j" id="14_pBKUdYUv" role="qcTMg">
+        <node concept="WF6E$" id="2R$qPlKFwCV" role="SvvUg">
+          <node concept="PBK9_" id="1nv2E5HMmA$" role="7$h09">
+            <property role="6I4aa" value="programa" />
+            <node concept="bnVA6" id="350gk2cd60E" role="nFu$x">
+              <ref role="wRAYj" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
+            </node>
+            <node concept="b2w3j" id="1Aacs1PVEiq" role="jy1fo">
+              <node concept="F3eBN" id="3azYjREYpI0" role="ejez" />
+              <node concept="5m1LJ" id="1clbAxhJc6E" role="Qclyd">
+                <node concept="ravOK" id="2ALzTIod14T" role="EsEvE">
+                  <node concept="oLUAB" id="1ud_2GuSZI8" role="TWqAL">
+                    <ref role="5lETD" to="gl9SH:1ccR8_V$w5l" resolve="ProgramaAcademico" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="Idqzc" id="2lvAN$iXnem" role="SvvUg">
+          <node concept="OYXHK" id="2PeXNT9mdbE" role="edSj1">
+            <node concept="lRVU3" id="3jP4idMsVF4" role="Pi$1Y">
+              <ref role="tYG_9" node="1nv2E5HMmA$" resolve="programa" />
+            </node>
+            <node concept="nwJmh" id="1mF41XPk6Dw" role="NEZhs" />
+          </node>
+          <node concept="7jy7j" id="2GTOm$jV449" role="AxgVc">
+            <node concept="Dq0gV" id="2QPwsY4MN7S" role="SvvUg" />
+          </node>
+        </node>
+        <node concept="gYXMt" id="2w$cskXb1Qh" role="SvvUg">
+          <node concept="8WhjB" id="2ejjcXE1Wsf" role="Ui8om">
+            <property role="6I4aa" value="m" />
+          </node>
+          <node concept="b2w3j" id="3zuUIzbQZMW" role="e84QG">
+            <node concept="lRVU3" id="2IT9oyetGPM" role="ejez">
+              <ref role="tYG_9" node="1nv2E5HMmA$" resolve="programa" />
+            </node>
+            <node concept="C9G3Z" id="3R51$fV$8u0" role="Qclyd">
+              <ref role="Ky0ZG" node="2oBAI3ogq6V" resolve="habilitadas" />
+              <node concept="F3eBN" id="1H$KPBP08X1" role="i5VtH" />
+            </node>
+          </node>
+          <node concept="7jy7j" id="1l2XXotIaqi" role="GFZTD">
+            <node concept="WF6E$" id="3zr73mXBpFq" role="SvvUg">
+              <node concept="PBK9_" id="3PwNwRtM5$x" role="7$h09">
+                <property role="6I4aa" value="pla" />
+                <node concept="bnVA6" id="19yQf3R1t12" role="nFu$x">
+                  <ref role="wRAYj" to="gl9SH:1jB9cxZvsFJ" resolve="Planilla" />
+                </node>
+                <node concept="b2w3j" id="3fD2eXWrCef" role="jy1fo">
+                  <node concept="RwDTr" id="29$lOSLGPbm" role="ejez">
+                    <ref role="E9AIj" node="2ejjcXE1Wsf" resolve="m" />
+                  </node>
+                  <node concept="uzYYI" id="2mkIQIJVtTl" role="Qclyd">
+                    <ref role="P5g99" to="gl9SH:2WStrpjal2k" resolve="planilla" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node concept="Idqzc" id="2eFqZfhdof_" role="SvvUg">
+              <node concept="y7zDR" id="3blED9MaU4i" role="edSj1">
+                <node concept="3GFHx" id="1HevPVkJyee" role="Pi$1Y">
+                  <node concept="lRVU3" id="2FMjymFiNwG" role="Pi$1Y">
+                    <ref role="tYG_9" node="3PwNwRtM5$x" resolve="pla" />
+                  </node>
+                  <node concept="nwJmh" id="2Zgkst8XNND" role="NEZhs" />
+                </node>
+                <node concept="OYXHK" id="2FBoX5FJ1GZ" role="NEZhs">
+                  <node concept="b2w3j" id="3ZyHix9S1zW" role="Pi$1Y">
+                    <node concept="RwDTr" id="1vnGahbrpjs" role="ejez">
+                      <ref role="E9AIj" node="2ejjcXE1Wsf" resolve="m" />
+                    </node>
+                    <node concept="C9G3Z" id="16L5Oa9H8FE" role="Qclyd">
+                      <ref role="Ky0ZG" node="3Gl6eJlI_2I" resolve="filaDe" />
+                      <node concept="F3eBN" id="24Wpb7BZmDU" role="i5VtH" />
+                    </node>
+                  </node>
+                  <node concept="nwJmh" id="1lqcTU8Zr$U" role="NEZhs" />
+                </node>
+              </node>
+              <node concept="7jy7j" id="2GeCwyciI5s" role="AxgVc">
+                <node concept="WF6E$" id="2nRty4sKd7D" role="SvvUg">
+                  <node concept="PBK9_" id="20sa2jjgnbY" role="7$h09">
+                    <property role="6I4aa" value="fila" />
+                    <node concept="bnVA6" id="1jSywM6vvbw" role="nFu$x">
+                      <ref role="wRAYj" to="gl9SH:1g3r7Q7Ut8w" resolve="FilaEstudiante" />
+                    </node>
+                    <node concept="Uo8BG" id="1IOOSwRyf$3" role="jy1fo">
+                      <node concept="fUY9q" id="35Hd8bTXlD4" role="FRp8l">
+                        <node concept="bnVA6" id="2LCgVrXw5So" role="IQ9Cl">
+                          <ref role="wRAYj" to="gl9SH:1g3r7Q7Ut8w" resolve="FilaEstudiante" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <node concept="EByE_" id="2$mZh9JU5ES" role="SvvUg">
+                  <node concept="_gJ8P" id="27dpi_zVbli" role="1kiT$">
+                    <node concept="b2w3j" id="1RmnRtXi_R2" role="9N7ZC">
+                      <node concept="lRVU3" id="28WXya1PS3g" role="ejez">
+                        <ref role="tYG_9" node="20sa2jjgnbY" resolve="fila" />
+                      </node>
+                      <node concept="uzYYI" id="3NwBSRx6lur" role="Qclyd">
+                        <ref role="P5g99" to="gl9SH:2WetXPQCIJR" resolve="estudiante" />
+                      </node>
+                    </node>
+                    <node concept="F3eBN" id="2Wx0nE7U1bR" role="XU_x$" />
+                  </node>
+                </node>
+                <node concept="EByE_" id="2QBSHr553gB" role="SvvUg">
+                  <node concept="b2w3j" id="285aAAKirNF" role="1kiT$">
+                    <node concept="b2w3j" id="3YQu_WydPrV" role="ejez">
+                      <node concept="lRVU3" id="3zJQTJlwMjU" role="ejez">
+                        <ref role="tYG_9" node="3PwNwRtM5$x" resolve="pla" />
+                      </node>
+                      <node concept="cuDod" id="3ENlrTkCmWq" role="Qclyd">
+                        <ref role="GsZhQ" to="gl9SH:3S2n52NNKkk" resolve="filas" />
+                      </node>
+                    </node>
+                    <node concept="zu4z8" id="27FhT069cEX" role="Qclyd">
+                      <node concept="lRVU3" id="1cVkSe0AekS" role="ubSoj">
+                        <ref role="tYG_9" node="20sa2jjgnbY" resolve="fila" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <node concept="EByE_" id="2DZjrtAdBCj" role="SvvUg">
+                  <node concept="b2w3j" id="30abOxDdyd$" role="1kiT$">
+                    <node concept="lRVU3" id="3uE4Tj5gJQo" role="ejez">
+                      <ref role="tYG_9" node="3PwNwRtM5$x" resolve="pla" />
+                    </node>
+                    <node concept="C9G3Z" id="1MmQ9sO8UaI" role="Qclyd">
+                      <ref role="Ky0ZG" node="2_S2b3T142p" resolve="completarCeldas" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
           </node>
         </node>
       </node>

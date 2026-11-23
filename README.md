@@ -40,6 +40,7 @@ solutions/notas.tests      tests con jetbrains.mps.lang.test
 - **IngenieriaSistemas_2026_2**: Programacion I y II (II requiere I), 4 estudiantes. La planilla es una **tabla** (filas = estudiantes, columnas = evaluaciones, `-` = nota pendiente). El razonador muestra en el editor mensajes informativos y avisos por estudiante: Ana aprobada (4.08), Bruno en curso y necesita 4.39 en lo pendiente, Diego **imposible de aprobar** (necesitaría 6.49 sobre 5.0).
 - **Maestria_Seminario**: escala distinta y un solo corte.
 - **Matematicas_Basicas**: varios prerrequisitos en forma de diamante (sin ciclo).
+- **Plan_Software**: 6 materias en 4 niveles de prerrequisitos. Muestra el **plan de estudios**: Ana tiene habilitada Estructuras de Datos y le faltan al menos 3 semestres; Luis tiene habilitadas Introducción y Discretas y le faltan 4.
 
 ### Modelos inválidos (`notas.sandbox.invalidos`), deben salir en rojo
 
@@ -84,10 +85,11 @@ Fragmento real:
 ```
 
 ### Correr los tests
-Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 34 casos:
+Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 43 casos:
 - anotaciones de error esperado sobre los modelos inválidos;
 - 6 tests del razonador: nota necesaria de Bruno, Diego imposible, Ana aprobada, pesos de PRG1, ciclo detectado y diamante sin ciclo;
-- 10 tests de las ayudas de edición.
+- 10 tests de las ayudas de edición;
+- 7 tests del plan de estudios y la alcanzabilidad: orden topológico, planes de Ana y Luis, materias inalcanzables por ciclo, diamante sin inalcanzables, quitar prerrequisito inalcanzable e inscribir en habilitadas.
 
 > En la ejecución por línea de comandos, la primera corrida justo después de recompilar a veces falla con *ClassLoader ... disposed*. La segunda sale verde. Si te pasa en el IDE, vuelve a ejecutarlos.
 
@@ -98,8 +100,8 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 | 10–15+ conceptos con `extends` e interfaces | `structure`: ProgramaAcademico, Escala, Materia, Prerrequisito, Corte, Evaluacion (abstracta) y sus 5 subconceptos Parcial/Quiz/Taller/Proyecto/ExamenFinal, Estudiante, Planilla, ColumnaEvaluacion, FilaEstudiante, Celda (abstracta) con CeldaNota/CeldaPendiente; interfaces IPonderable e IReportable; tipo de dato NotaValor con expresión regular |
 | Proyección de tabla (`jetbrains.mps.lang.editor.table`) | `editor`: Planilla usa `CellModel_Table` + `XYCTableModel` |
 | Scoping en constraints | `constraints`: prerrequisitos solo de otras materias del programa, columnas solo con evaluaciones de la propia materia, filas solo con estudiantes declarados; validadores de peso (1–100) y créditos (0–12) |
-| Reglas de chequeo (typesystem) | `typesystem`: 7 reglas, errores, avisos e informativos |
-| Razonador | `behavior`: ponderación, acumulado, nota necesaria, estado, DFS para ciclos de prerrequisitos |
+| Reglas de chequeo (typesystem) | `typesystem`: 9 reglas con errores, avisos e informativos, más 8 quick fixes |
+| Razonador | `behavior`: ponderación, acumulado, nota necesaria y estado; DFS para ciclos; **algoritmo de Kahn** para el orden topológico, las materias inalcanzables, las habilitadas y el mínimo de semestres por estudiante |
 | Generador / TextGen | `textGen`: reporte `.json` por programa |
 | 3 modelos válidos y 3 inválidos | sandbox (hay 4 inválidos) |
 | Tests `jetbrains.mps.lang.test` | `notas.tests` |
@@ -107,13 +109,38 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 ### Relación con Teoría de la Computación
 - `NotaValor` es un **lenguaje regular** (`[0-9](\.[0-9]{1,2})?`) y lo reconoce un autómata finito.
 - Las restricciones de scoping son una **gramática sensible al contexto**: si una referencia es válida depende de dónde aparece.
-- Los prerrequisitos forman un **grafo dirigido**, y el razonador busca ciclos con DFS.
+- Los prerrequisitos forman un **grafo dirigido** G = (V, E): V son las materias y hay una arista p → m si p es prerrequisito de m.
+
+#### Razonador sobre el grafo de prerrequisitos (`ProgramaAcademico_Behavior`)
+1. **Orden topológico (algoritmo de Kahn).**
+   - Se calcula el grado de entrada de cada materia.
+   - Se encolan las de grado 0 y, al sacar una, se resta 1 a sus sucesoras.
+   - Usa mapas hash, así que cuesta **O(V + E)**.
+   - Da un orden válido para cursar el plan.
+2. **Alcanzabilidad.** Las materias que Kahn nunca saca de la cola son exactamente las que están en un ciclo o dependen de uno, directa o transitivamente. Esas materias son **imposibles de cursar**:
+   - si la materia está en el ciclo, el editor marca error;
+   - si solo depende de él (por ejemplo Redes), marca aviso.
+
+   Es el mismo problema que decidir si un grafo es acíclico. Es **decidible** y se resuelve en tiempo lineal.
+3. **Plan por estudiante.**
+   - *Habilitadas*: materias pendientes cuyos prerrequisitos ya aprobó el estudiante.
+   - *Mínimo de semestres restantes*: el **camino más largo** de materias pendientes en el DAG. Se calcula con programación dinámica sobre el orden topológico: nivel(m) = 1 + máx nivel(prerrequisitos pendientes), y las materias aprobadas tienen nivel 0. También es O(V + E).
+
+   El camino más largo es NP-difícil en grafos generales, pero en un DAG es lineal gracias al orden topológico. Por eso el razonador primero comprueba que no haya ciclos.
+4. **Decidibilidad del resto.** Todas las propiedades que verifica el DSL son decidibles y de costo polinomial, porque el modelo es finito:
+   - pesos que suman 100;
+   - nota dentro de la escala;
+   - dimensiones de la planilla;
+   - ciclos y alcanzabilidad;
+   - nota necesaria.
+
+   Por eso el razonador puede correr en cada edición.
 
 ## 5. Qué está verificado y qué no
 
 **Verificado** (MPS 2024.3.5 y 2026.2 sin interfaz gráfica, en Linux):
 - el proyecto compila completo (`BUILD SUCCESSFUL`);
-- los 34 tests pasan;
+- los 43 tests pasan;
 - el *model checker* de MPS, ejecutado sin interfaz, no reporta errores en el lenguaje ni en `validos`; los únicos errores son los que se esperan en `invalidos`;
 - los JSON generados son válidos y los valores calculados son correctos.
 

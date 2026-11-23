@@ -103,6 +103,22 @@ No hay que ejecutar nada: el razonador corre mientras editas.
 - **Amarillo (aviso):** algo que conviene saber. Por ejemplo "ya no puede aprobar: necesitaría 6.49", "reprobó con 2.92" o "cursa sin haber aprobado Cálculo I".
 - **Azul o gris (info):** el estado de cada estudiante, como "aprueba la materia" o "acumulado 1.24 con 60 % evaluado; necesita 4.39 en el 40 % restante".
 
+### Plan de estudios y materias imposibles de cursar
+
+El razonador también analiza el **grafo de prerrequisitos** de todo el programa:
+
+- **Plan de cada estudiante.** Pasa el mouse sobre el nombre de un estudiante en la lista `estudiantes:` del programa. Aparece algo como *"Plan: Ana Rios tiene habilitadas: Estructuras de Datos; le faltan al menos 3 semestre(s)"*.
+  - *Habilitadas*: materias que aún no aprobó y cuyos prerrequisitos ya aprobó.
+  - *Semestres*: la cadena más larga de materias pendientes que dependen una de otra, es decir, el mínimo de semestres si cursara todo lo habilitado cada semestre.
+  - "Aprobó" significa que tiene fila en la planilla de esa materia con estado APROBADO o APROBADO_ANTICIPADO.
+- **Materias imposibles de cursar.** Si una materia depende de otra que está en un ciclo, sale en **amarillo**: *"Materia imposible de cursar: depende de un ciclo de prerrequisitos (vía Algoritmos)"*. Las materias del ciclo salen en rojo. Ejemplo: `invalidos > Invalido_CicloPrerrequisitos > Redes`.
+- El ejemplo completo está en `validos > Plan_Software`: 6 materias en 4 niveles, con Ana y Luis.
+- En el JSON aparecen:
+  - `ordenTopologico`: un orden válido para cursar todo el programa;
+  - `materiasInalcanzables`;
+  - `planes`: habilitadas y semestres de cada estudiante;
+  - en cada materia, `"alcanzable": true/false`.
+
 Pasa el mouse sobre lo subrayado para leer el mensaje. La lista completa sale con clic derecho sobre el modelo → **Check Model**.
 
 ## 9. Ayudas con ⌥+Enter (lista completa)
@@ -120,8 +136,12 @@ Pasa el mouse sobre lo subrayado para leer el mensaje. La lista completa sale co
 | Nombre del estudiante en la fila | Quitar esta fila repetida | si el estudiante ya tiene otra fila |
 | Una nota | Llevar la nota al rango de la escala | siempre |
 | Escala | Corregir la escala | si es incoherente |
+| Materia imposible de cursar | Quitar los prerrequisitos que la vuelven imposible de cursar | si depende de un ciclo |
+| Estudiante (en la lista `estudiantes:`) | Inscribir al estudiante en sus materias habilitadas | si tiene habilitadas; le agrega una fila con "-" en la planilla de cada una |
 
-Los errores de pesos, planilla descuadrada, nota fuera de escala, ciclo, fila repetida y escala incoherente traen además su arreglo como *quick fix*: ⌥+Enter sobre lo subrayado en rojo.
+Los errores de pesos, planilla descuadrada, nota fuera de escala, ciclo, fila repetida, escala incoherente y el aviso de materia imposible de cursar traen además su arreglo como *quick fix*: ⌥+Enter sobre lo subrayado en rojo.
+
+Ejemplo de plan: en `Plan_Software`, pon el cursor en **Luis Vega** (lista de estudiantes) → **Inscribir al estudiante en sus materias habilitadas**. Queda inscrito en Matemáticas Discretas, con una fila nueva de notas pendientes.
 
 Ejemplo para la presentación: en `Bruno Diaz` (IngenieriaSistemas, Programación I) usa **Llenar lo pendiente con la nota necesaria**. Se llenan sus `-` con 4.39 y su estado pasa a APROBADO.
 
@@ -133,7 +153,7 @@ Ejemplo para la presentación: en `Bruno Diaz` (IngenieriaSistemas, Programació
 ## 11. Correr los tests
 
 1. **Build > Rebuild Project**. En el aviso *Check Before Generation*, pulsa **Ignore Errors**: esos errores son los que los tests esperan.
-2. Clic derecho sobre `notas.tests` → **Run tests**. Deben pasar 34.
+2. Clic derecho sobre `notas.tests` → **Run tests**. Deben pasar 43.
 
 ## 12. Errores comunes y cómo salir
 
