@@ -531,10 +531,21 @@
           <node concept="7jy7j" id="3pqrsxxmkJs" role="aBAY7">
             <node concept="EByE_" id="38rX26g22Da" role="SvvUg">
               <node concept="b2w3j" id="20ULJFuoGfH" role="1kiT$">
-                <node concept="lBrrj" id="27D8ns5GPvg" role="ejez" />
-                <node concept="Kvq_g" id="2ZgmezgDtat" role="Qclyd">
+                <node concept="b2w3j" id="27D8ns5GPvg" role="ejez">
+                  <node concept="lBrrj" id="2ZgmezgDtat" role="ejez" />
+                  <node concept="Kvq_g" id="2nOPwN36WYD" role="Qclyd">
+                    <ref role="Ky0ZG" to="JAX05:~String.replace(java.lang.CharSequence,java.lang.CharSequence)" resolve="replace" />
+                    <node concept="bWK5L" id="3mMtV99tjlm" role="i5VtH">
+                      <property role="isHXV" value="-" />
+                    </node>
+                    <node concept="bWK5L" id="2QYrgYCPzb8" role="i5VtH">
+                      <property role="isHXV" value="" />
+                    </node>
+                  </node>
+                </node>
+                <node concept="Kvq_g" id="1$bXkt1NQ_8" role="Qclyd">
                   <ref role="Ky0ZG" to="JAX05:~String.matches(java.lang.String)" resolve="matches" />
-                  <node concept="bWK5L" id="2nOPwN36WYD" role="i5VtH">
+                  <node concept="bWK5L" id="1PdivQD9Vyt" role="i5VtH">
                     <property role="isHXV" value="[0-9](\\.[0-9]{1,2})?" />
                   </node>
                 </node>
@@ -543,39 +554,50 @@
           </node>
         </node>
       </node>
-      <node concept="X0Ind" id="3mMtV99tjlm" role="7pwc9">
-        <node concept="7jy7j" id="2QYrgYCPzb8" role="aBAY7">
-          <node concept="WF6E$" id="1$bXkt1NQ_8" role="SvvUg">
-            <node concept="PBK9_" id="1PdivQD9Vyt" role="7$h09">
+      <node concept="X0Ind" id="1PguzglOOf$" role="7pwc9">
+        <node concept="7jy7j" id="1NDsMwxyChD" role="aBAY7">
+          <node concept="WF6E$" id="2GPrG4MQqZg" role="SvvUg">
+            <node concept="PBK9_" id="2ZLvLZsVuIv" role="7$h09">
               <property role="6I4aa" value="celda" />
-              <node concept="bnVA6" id="1PguzglOOf$" role="nFu$x">
+              <node concept="bnVA6" id="1YAhjn_EKMd" role="nFu$x">
                 <ref role="wRAYj" to="gl9SH:30i9wIqrr9u" resolve="CeldaNota" />
               </node>
-              <node concept="Uo8BG" id="1NDsMwxyChD" role="jy1fo">
-                <node concept="fUY9q" id="2GPrG4MQqZg" role="FRp8l">
-                  <node concept="bnVA6" id="2ZLvLZsVuIv" role="IQ9Cl">
+              <node concept="Uo8BG" id="3SvDDc0F3zq" role="jy1fo">
+                <node concept="fUY9q" id="3K94Nqb2Yjy" role="FRp8l">
+                  <node concept="bnVA6" id="3DFk4lVPevW" role="IQ9Cl">
                     <ref role="wRAYj" to="gl9SH:30i9wIqrr9u" resolve="CeldaNota" />
                   </node>
                 </node>
               </node>
             </node>
           </node>
-          <node concept="EByE_" id="1YAhjn_EKMd" role="SvvUg">
-            <node concept="_gJ8P" id="3SvDDc0F3zq" role="1kiT$">
-              <node concept="b2w3j" id="3K94Nqb2Yjy" role="9N7ZC">
-                <node concept="lRVU3" id="3DFk4lVPevW" role="ejez">
-                  <ref role="tYG_9" node="1PdivQD9Vyt" resolve="celda" />
+          <node concept="EByE_" id="3$$rxWQNIxL" role="SvvUg">
+            <node concept="_gJ8P" id="2lXRzFADfte" role="1kiT$">
+              <node concept="b2w3j" id="1YGQhcjshp5" role="9N7ZC">
+                <node concept="lRVU3" id="2_GPyTTCzhk" role="ejez">
+                  <ref role="tYG_9" node="2ZLvLZsVuIv" resolve="celda" />
                 </node>
-                <node concept="Y$6ee" id="3$$rxWQNIxL" role="Qclyd">
+                <node concept="Y$6ee" id="2EAPIU4CxVG" role="Qclyd">
                   <ref role="hcRSv" to="gl9SH:2QaSJnezOr4" resolve="valor" />
                 </node>
               </node>
-              <node concept="lBrrj" id="2lXRzFADfte" role="XU_x$" />
+              <node concept="b2w3j" id="2RvZdELrxA8" role="XU_x$">
+                <node concept="lBrrj" id="3HPnmm7z1Oe" role="ejez" />
+                <node concept="Kvq_g" id="3ITumqnWox5" role="Qclyd">
+                  <ref role="Ky0ZG" to="JAX05:~String.replace(java.lang.CharSequence,java.lang.CharSequence)" resolve="replace" />
+                  <node concept="bWK5L" id="1lPxilqgsan" role="i5VtH">
+                    <property role="isHXV" value="-" />
+                  </node>
+                  <node concept="bWK5L" id="3ebjOzLPfXw" role="i5VtH">
+                    <property role="isHXV" value="" />
+                  </node>
+                </node>
+              </node>
             </node>
           </node>
-          <node concept="Dq0gV" id="1YGQhcjshp5" role="SvvUg">
-            <node concept="lRVU3" id="2_GPyTTCzhk" role="J77PG">
-              <ref role="tYG_9" node="1PdivQD9Vyt" resolve="celda" />
+          <node concept="Dq0gV" id="3ZVBjX0fqRc" role="SvvUg">
+            <node concept="lRVU3" id="1LdevAHaPrS" role="J77PG">
+              <ref role="tYG_9" node="2ZLvLZsVuIv" resolve="celda" />
             </node>
           </node>
         </node>
