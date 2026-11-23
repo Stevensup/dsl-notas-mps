@@ -16,7 +16,7 @@ Descarga: https://www.jetbrains.com/mps/download/ (2026.2) o https://www.jetbrai
 ## 2. Abrir y compilar
 
 1. Clona el repo: `git clone https://github.com/Stevensup/dsl-notas-mps.git`
-2. Abre MPS 2024.3.5 → **File > Open…** → selecciona la carpeta `dsl-notas-mps` (la que contiene `.mps/`). Si pregunta si confías en el proyecto, di que sí.
+2. Abre MPS → **File > Open…** → selecciona la carpeta `dsl-notas-mps` (la que contiene `.mps/`). Si pregunta si confías en el proyecto, di que sí.
 3. Espera a que termine de indexar (barra inferior).
 4. **Build > Rebuild Project**. Esto genera el lenguaje, los modelos del sandbox y los tests.
    - Aparecerá el diálogo *Check Before Generation* con unos 14 errores en `notas.tests@tests / RazonadorNotasTest`. **Es normal:** son los errores que los tests esperan encontrar en los programas inválidos (aparecen marcados con `<check ... has error ...>`). Pulsa **Ignore Errors** y la generación continúa. Si no quieres que vuelva a salir, marca *Don't check models before generation*.
@@ -49,6 +49,22 @@ Este modelo está marcado como *do not generate*, así que el Rebuild no lo gene
 
 Pasa el mouse sobre lo subrayado para leer el mensaje. No se implementaron correcciones rápidas (*quick fixes*), así que Alt+Enter no ofrece arreglos del lenguaje.
 
+### Ayudas de edición (Alt+Enter)
+Pon el cursor sobre el elemento y pulsa **Alt+Enter** (en Mac, **⌥+Enter**). Aparece un menú con las acciones que aplican en ese punto.
+
+| Dónde está el cursor | Acción | Qué hace |
+|---|---|---|
+| Una materia | Repartir los pesos de los cortes para que sumen 100% | Reparte el 100 % en partes iguales; el residuo va al primero (p. ej. 34/33/33). Solo aparece si no suman 100. |
+| Una materia sin planilla | Crear planilla de notas | Crea la tabla con una columna por evaluación y una fila por estudiante del programa, toda en "-". |
+| Un corte o una de sus evaluaciones | Repartir los pesos de las evaluaciones para que sumen 100% | Igual que el anterior, dentro del corte. |
+| Cualquier parte de la planilla | Agregar a la planilla los estudiantes del programa que faltan | Añade filas para los estudiantes declarados que no están, con celdas "-". |
+| Cualquier parte de la planilla | Completar la planilla con celdas pendientes | Agrega o quita celdas "-" hasta que cuadren filas × columnas. Solo aparece si no cuadran. |
+| Una nota | Llevar la nota al rango de la escala | Si la nota es mayor que el máximo (o menor que el mínimo), la cambia por ese límite. |
+
+Además, cuatro errores traen arreglo rápido (*quick fix*): pesos de cortes, pesos de evaluaciones, planilla con celdas que no cuadran y nota fuera de escala. Pon el cursor en lo subrayado en rojo y pulsa Alt+Enter: el arreglo sale arriba en el menú.
+
+Para crear una materia nueva: en la lista `materias:` pulsa Enter, escribe `materia`, y luego llena el nombre, los cortes y las evaluaciones (Enter agrega más). Al final usa **Crear planilla de notas**.
+
 ### Ver el JSON generado
 - Clic derecho sobre un programa (raíz `ProgramaAcademico`) → **Preview Generated Text**, o
 - después del Rebuild, abre `solutions/notas.sandbox/source_gen/notas/sandbox/validos/*.json`.
@@ -61,7 +77,10 @@ Fragmento real:
 ```
 
 ### Correr los tests
-Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 24 casos: anotaciones de error esperado sobre los modelos inválidos, y 6 tests del razonador (nota necesaria de Bruno, Diego imposible, Ana aprobada, pesos de PRG1, ciclo detectado, diamante sin ciclo).
+Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 29 casos:
+- anotaciones de error esperado sobre los modelos inválidos;
+- 6 tests del razonador: nota necesaria de Bruno, Diego imposible, Ana aprobada, pesos de PRG1, ciclo detectado y diamante sin ciclo;
+- 5 tests de las ayudas de edición.
 
 > En la ejecución por línea de comandos, la primera corrida justo después de recompilar a veces falla con *ClassLoader ... disposed*. La segunda sale verde. Si te pasa en el IDE, vuelve a ejecutarlos.
 
@@ -87,7 +106,7 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 
 **Verificado** (MPS 2024.3.5 y 2026.2 sin interfaz gráfica, en Linux):
 - el proyecto compila completo (`BUILD SUCCESSFUL`);
-- los 24 tests pasan;
+- los 29 tests pasan;
 - el *model checker* de MPS, ejecutado sin interfaz, no reporta errores en el lenguaje ni en `validos`; los únicos errores son los que se esperan en `invalidos`;
 - los JSON generados son válidos y los valores calculados son correctos.
 
