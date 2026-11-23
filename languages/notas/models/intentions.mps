@@ -118,7 +118,7 @@
   </node>
   <node concept="XruhA" id="1FRlmjd$tOG">
     <property role="6I4aa" value="RepartirPesosCortes" />
-    <property role="HLU$n" value="false" />
+    <property role="HLU$n" value="true" />
     <ref role="NTzlw" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
     <node concept="Fvtx7" id="30vNpR8oSJP" role="7jPn8">
       <node concept="7jy7j" id="1zf$aS_p07M" role="aBAY7">
@@ -161,7 +161,7 @@
   </node>
   <node concept="XruhA" id="2EYl3yc2HFt">
     <property role="6I4aa" value="CrearPlanilla" />
-    <property role="HLU$n" value="false" />
+    <property role="HLU$n" value="true" />
     <ref role="NTzlw" to="gl9SH:2YAy2xATCFs" resolve="Materia" />
     <node concept="Fvtx7" id="2EFDrGc03yT" role="7jPn8">
       <node concept="7jy7j" id="28bt_I$TZNh" role="aBAY7">
