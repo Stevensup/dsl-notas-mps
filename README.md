@@ -2,7 +2,7 @@
 
 Lenguaje de dominio específico (LDE) en **JetBrains MPS** para describir programas académicos, materias con cortes y evaluaciones ponderadas, y la planilla de notas de cada estudiante. Un **razonador** calcula el acumulado, la nota necesaria en lo pendiente y el estado del estudiante, y verifica la consistencia del plan (pesos que suman 100 %, ciclos de prerrequisitos, notas fuera de escala, planillas mal formadas). Un **generador TextGen** produce un reporte JSON.
 
-Proyecto del curso de Teoría de la Computación.
+Proyecto del curso de Compiladores.
 
 📘 **¿Primera vez con MPS?** Lee el [MANUAL.md](MANUAL.md): explica paso a paso cómo crear programas, materias, prerrequisitos, cortes, planillas y cómo usar las ayudas con ⌥+Enter.
 
@@ -73,7 +73,7 @@ Pon el cursor sobre el elemento y pulsa **Alt+Enter** (en Mac, **⌥+Enter**). A
 | Una materia imposible de cursar | **Quitar los prerrequisitos que la vuelven imposible de cursar** | Quita los prerrequisitos que la hacen depender de un ciclo. |
 | Un estudiante (en la lista `estudiantes:`) | **Inscribir al estudiante en sus materias habilitadas** | Le agrega una fila con "-" en la planilla de cada materia habilitada. |
 
-Además, hay ocho arreglos rápidos (*quick fixes*) asociados a errores y avisos: pesos de cortes, pesos de evaluaciones, planilla con celdas que no cuadran, nota fuera de escala, ciclo de prerrequisitos, fila repetida, escala incoherente y materia imposible de cursar. Pon el cursor en lo subrayado y pulsa Alt+Enter: el arreglo sale arriba en el menú.
+Además, siete errores traen arreglo rápido (*quick fix*): pesos de cortes, pesos de evaluaciones, planilla con celdas que no cuadran, nota fuera de escala, ciclo de prerrequisitos, fila repetida y escala incoherente. Además, el aviso de materia imposible de cursar tiene un octavo arreglo rápido: quitar los prerrequisitos que la vuelven imposible de cursar. Pon el cursor en lo subrayado y pulsa Alt+Enter: el arreglo sale arriba en el menú.
 
 Para crear una materia nueva: en la lista `materias:` pulsa Enter, escribe `materia`, y luego llena el nombre, los cortes y las evaluaciones (Enter agrega más). Al final usa **Crear planilla de notas**.
 
@@ -107,7 +107,7 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 | Reglas de chequeo (typesystem) | `typesystem`: 9 reglas con errores, avisos e informativos, más 8 quick fixes |
 | Razonador | `behavior`: ponderación, acumulado, nota necesaria y estado; DFS para ciclos; **algoritmo de Kahn** para el orden topológico, las materias inalcanzables, las habilitadas y el mínimo de semestres por estudiante |
 | Generador / TextGen | `textGen`: reporte `.json` por programa |
-| Al menos 3 modelos válidos y 3 inválidos | sandbox (4 válidos y 4 inválidos) |
+| 3 modelos válidos y 3 inválidos | sandbox (hay 4 programas válidos y 4 inválidos) |
 | Tests `jetbrains.mps.lang.test` | `notas.tests` |
 
 ### Relación con Teoría de la Computación
@@ -142,16 +142,10 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 
 ## 5. Qué está verificado y qué no
 
-**Verificado en la interfaz gráfica de MPS 2026.2** (Windows):
-- **Build > Rebuild Project** compila sin errores. El primer Rebuild, antes de que el lenguaje esté compilado, muestra miles de errores en el chequeo previo; se pulsa **Ignore Errors** y el segundo Rebuild sale limpio. MPS pide aplicar migraciones al abrir el proyecto: ya están aplicadas y subidas;
-- los 43 tests pasan desde el IDE (**Run tests** sobre `notas.tests`);
-- la planilla se ve como tabla, se puede escribir una nota sobre un `-` y las intenciones de Alt+Enter funcionan (poner nota, dejar pendiente, llenar lo pendiente con la nota necesaria, repartir pesos, agregar corte con examen final);
-- los mensajes del razonador aparecen al pasar el mouse sobre cada estudiante (Ana aprobada con 4.08, Bruno necesita 4.39, Diego imposible de aprobar);
-- se creó un programa nuevo desde cero (escala, estudiantes, materia, corte, evaluaciones y planilla) y su JSON es válido;
-- un nombre con comillas, por ejemplo `Laura "La Pro" Gomez`, rompía el JSON. Se corrigió: el generador ahora escapa comillas y barras invertidas.
+**Verificado** (MPS 2024.3.5 y 2026.2 sin interfaz gráfica, en Linux):
+- el proyecto compila completo (`BUILD SUCCESSFUL`);
+- los 43 tests pasan;
+- el *model checker* de MPS, ejecutado sin interfaz, no reporta errores en el lenguaje ni en `validos`; los únicos errores son los que se esperan en `invalidos`;
+- los JSON generados son válidos y los valores calculados son correctos.
 
-Detalle de uso: al pulsar Enter en la lista de evaluaciones de un corte se crea una evaluación sin tipo (sale en rojo). Para darle tipo, selecciona la línea completa (Ctrl+W o Ctrl+↑) y pulsa Ctrl+Espacio.
-
-**No verificado:** después de la migración a 2026.2, el proyecto no se ha vuelto a abrir en MPS 2024.3.5.
-
-La explicación de cada módulo y las limitaciones conocidas están en la [guía del código](docs/GUIA_DEL_CODIGO.md).
+**Pruebas en la interfaz gráfica:** Nicolás Pardo probó el proyecto el 27 de noviembre de 2026 en JetBrains MPS 2026.2 (build MPS-262.11879.701) con Windows 11 Pro. Pasaron las 43 pruebas y funcionaron la tabla de notas, Alt+Enter y un ejemplo creado desde cero. La prueba del JSON con comillas falló al principio; se corrigió y ahora pasa la validación. Detalle en [docs/PRUEBAS.md](docs/PRUEBAS.md).
