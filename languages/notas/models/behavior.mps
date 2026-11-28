@@ -1317,6 +1317,7 @@
         </node>
       </node>
       <node concept="3clFbS" id="3RfQUoLYw_l" role="3clF47">
+        <!-- DFS: la materia actual entra al camino. -->
         <node concept="3clFbF" id="3JsABzRloUT" role="3cqZAp">
           <node concept="2OqwBi" id="23kawr1TPyB" role="3clFbG">
             <node concept="37vLTw" id="2EEVH$iYZaP" role="2Oq$k0">
@@ -1327,6 +1328,7 @@
             </node>
           </node>
         </node>
+        <!-- Se recorre cada prerrequisito: si es el objetivo hay ciclo; si no se ha visitado, se explora. -->
         <node concept="2Gpval" id="3A2iyZW_ebO" role="3cqZAp">
           <node concept="2GrKxI" id="1xLWQN7$dtt" role="2Gsz3X">
             <property role="TrG5h" value="p" />
@@ -1449,6 +1451,7 @@
             </node>
           </node>
         </node>
+        <!-- Sin ciclo por esta rama: se retrocede y se saca la materia del camino. -->
         <node concept="3clFbF" id="24_Hz2z6Aam" role="3cqZAp">
           <node concept="2OqwBi" id="3GmKHapeJNZ" role="3clFbG">
             <node concept="37vLTw" id="3C1ifeRjWnT" role="2Oq$k0">
@@ -3164,6 +3167,7 @@
       <node concept="3Tm1VV" id="2wTTdKikMaC" role="1B3o_S" />
       <node concept="10P55v" id="1Nb1XgOXvxz" role="3clF45" />
       <node concept="3clFbS" id="1RU_tzF$fqz" role="3clF47">
+        <!-- La fila pertenece a una planilla; sus celdas están en una lista plana. -->
         <node concept="3cpWs8" id="3wIYzFdnBQ6" role="3cqZAp">
           <node concept="3cpWsn" id="1EoH6KfLnpl" role="3cpWs9">
             <property role="TrG5h" value="planilla" />
@@ -3233,6 +3237,7 @@
             </node>
           </node>
         </node>
+        <!-- Solo suman las celdas con nota: nota por peso final dividido entre 100. -->
         <node concept="2Gpval" id="1be4BJF8SGu" role="3cqZAp">
           <node concept="2GrKxI" id="3Zos8kuYDnk" role="2Gsz3X">
             <property role="TrG5h" value="col" />
@@ -3621,6 +3626,7 @@
             </node>
           </node>
         </node>
+        <!-- Sin escala o sin peso pendiente no hay nota que calcular. -->
         <node concept="3clFbJ" id="31h9gARkF1z" role="3cqZAp">
           <node concept="22lmx$" id="27mW4G5FNhu" role="3clFbw">
             <node concept="3clFbC" id="390VtvWXB_p" role="3uHU7B">
@@ -3646,6 +3652,7 @@
             </node>
           </node>
         </node>
+        <!-- Lo que falta para aprobar, repartido en el porcentaje pendiente. -->
         <node concept="3cpWs6" id="1qdUwxNvxg6" role="3cqZAp">
           <node concept="FJ1c_" id="1nh8iOLeF5f" role="3cqZAk">
             <node concept="17qRlL" id="1cagw9$sQkY" role="3uHU7B">
@@ -4955,6 +4962,7 @@
         </node>
       </node>
       <node concept="3clFbS" id="1wi478kO5kw" role="3clF47">
+        <!-- Kahn, paso 1: grado de entrada de cada materia (cuántos prerrequisitos tiene). -->
         <node concept="3cpWs8" id="2ph4JVKRAe8" role="3cqZAp">
           <node concept="3cpWsn" id="1GjhzdGJa4z" role="3cpWs9">
             <property role="TrG5h" value="grado" />
@@ -4974,6 +4982,7 @@
             </node>
           </node>
         </node>
+        <!-- Lista de sucesoras: qué materias exigen a cada una. -->
         <node concept="3cpWs8" id="2P8_8g2WOad" role="3cqZAp">
           <node concept="3cpWsn" id="14IOK0Y1_Yx" role="3cpWs9">
             <property role="TrG5h" value="sucesores" />
@@ -5048,6 +5057,7 @@
             </node>
           </node>
         </node>
+        <!-- Cada prerrequisito es una arista: suma al grado y registra la sucesora. -->
         <node concept="2Gpval" id="1PRvxQxZPFK" role="3cqZAp">
           <node concept="2GrKxI" id="2Ruhv4Ds6sQ" role="2Gsz3X">
             <property role="TrG5h" value="m" />
@@ -5155,6 +5165,7 @@
             </node>
           </node>
         </node>
+        <!-- Paso 2: la cola empieza con las materias sin prerrequisitos. -->
         <node concept="3cpWs8" id="3o5r3nzeNXz" role="3cqZAp">
           <node concept="3cpWsn" id="13NrbAhnsiN" role="3cpWs9">
             <property role="TrG5h" value="cola" />
@@ -5240,6 +5251,7 @@
             </node>
           </node>
         </node>
+        <!-- Paso 3: se saca una materia y se descuenta a sus sucesoras; las que llegan a 0 entran a la cola. -->
         <node concept="2$JKZl" id="2gI_HC4ygKl" role="3cqZAp">
           <node concept="3eOVzh" id="2DEUsIeZdrs" role="2$JKZa">
             <node concept="37vLTw" id="1Uuf8WOCh3y" role="3uHU7B">
@@ -5364,6 +5376,7 @@
             </node>
           </node>
         </node>
+        <!-- Las materias que nunca entraron están en un ciclo o dependen de uno. -->
         <node concept="3cpWs6" id="2HIdiWsfCa7" role="3cqZAp">
           <node concept="37vLTw" id="2uDa8xtoB6o" role="3cqZAk">
             <ref role="3cqZAo" node="3iZsGBL$FLS" resolve="orden" />
@@ -5383,6 +5396,7 @@
         </node>
       </node>
       <node concept="3clFbS" id="3RkjEdYvlux" role="3clF47">
+        <!-- Se parte del orden topológico. -->
         <node concept="3cpWs8" id="3J72D4NPixZ" role="3cqZAp">
           <node concept="3cpWsn" id="3n0ls8ShoqD" role="3cpWs9">
             <property role="TrG5h" value="orden" />
@@ -5455,6 +5469,7 @@
             </node>
           </node>
         </node>
+        <!-- Inalcanzable es toda materia que no aparece en ese orden. -->
         <node concept="2Gpval" id="3bhQylNgqLA" role="3cqZAp">
           <node concept="2GrKxI" id="1ZqyegVagyw" role="2Gsz3X">
             <property role="TrG5h" value="m" />
@@ -5825,6 +5840,7 @@
         </node>
       </node>
       <node concept="3clFbS" id="2ZBXwvtqR1k" role="3clF47">
+        <!-- Nivel de cada materia: en qué semestre, como mínimo, se podría aprobar. -->
         <node concept="3cpWs8" id="3xP1VWFqJlp" role="3cqZAp">
           <node concept="3cpWsn" id="3LZIVI6ffOI" role="3cpWs9">
             <property role="TrG5h" value="nivel" />
@@ -5853,6 +5869,7 @@
             </node>
           </node>
         </node>
+        <!-- Programación dinámica en orden topológico: cada pendiente queda un nivel por encima de sus prerrequisitos. -->
         <node concept="2Gpval" id="2ZY9dSkA7Ui" role="3cqZAp">
           <node concept="2GrKxI" id="1eNJWLw47Xb" role="2Gsz3X">
             <property role="TrG5h" value="m" />
@@ -6023,6 +6040,7 @@
             </node>
           </node>
         </node>
+        <!-- El nivel más alto es el camino más largo: los semestres que faltan. -->
         <node concept="3cpWs6" id="2ScSvnAes7$" role="3cqZAp">
           <node concept="37vLTw" id="1RXE7IUxfWZ" role="3cqZAk">
             <ref role="3cqZAo" node="1prJpze8ehG" resolve="maximo" />
