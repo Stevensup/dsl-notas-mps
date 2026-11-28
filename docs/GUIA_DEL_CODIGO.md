@@ -66,7 +66,7 @@ Los modelos `.mps` también tienen comentarios XML junto a cada elemento. **MPS 
 | `acumulado` | Suma de nota × peso final en las celdas calificadas |
 | `pesoEvaluado`, `pesoPendiente` | Porcentaje ya calificado y el que falta |
 | `notaNecesaria` | (aprobatoria − acumulado) × 100 / peso pendiente |
-| `estado` | APROBADO, REPROBADO, APROBADO_ANTICIPADO, IMPOSIBLE_APROBAR o EN_CURSO |
+| `estado` | APROBADO, REPROBADO, APROBADO_ANTICIPADO, IMPOSIBLE_APROBAR o EN_CURSO (compara con tolerancia de 1e-9) |
 | `aprobada`, `resumen` | Si está aprobada y el texto informativo |
 | `prerrequisitosPendientes` | Prerrequisitos que el estudiante no ha aprobado |
 | `llenarConNecesaria` | Llena lo pendiente con la nota necesaria |
@@ -87,7 +87,6 @@ Los modelos `.mps` también tienen comentarios XML junto a cada elemento. **MPS 
 
 Detectadas al revisar el código; todavía no están corregidas.
 
-- **Redondeo:** las notas se calculan con `double` y se comparan con la aprobatoria sin tolerancia. Un promedio exacto de 3.0 puede quedar en 2.9999999999999996 (reproducido fuera de MPS con la misma operación).
 - **Escalas con mínimo mayor que 0:** la nota necesaria y el estado no tienen en cuenta ese mínimo.
 - **Créditos:** el mínimo de semestres no considera un tope de créditos por semestre.
 - **Costo:** O(V + E) corresponde a una ejecución de cada algoritmo; las reglas de chequeo pueden repetirlo por cada materia.

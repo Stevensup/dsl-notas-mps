@@ -3685,7 +3685,7 @@
         </node>
       </node>
     </node>
-    <!-- APROBADO, REPROBADO, APROBADO_ANTICIPADO, IMPOSIBLE_APROBAR o EN_CURSO. Compara con double sin tolerancia (limitación conocida). -->
+    <!-- APROBADO, REPROBADO, APROBADO_ANTICIPADO, IMPOSIBLE_APROBAR o EN_CURSO. Compara con una tolerancia de 1e-9. -->
     <node concept="13i0hz" id="1WKof7u7kZ7" role="13h7CS">
       <property role="TrG5h" value="estado" />
       <property role="13i0it" value="false" />
@@ -3766,6 +3766,7 @@
             </node>
           </node>
         </node>
+        <!-- Todo evaluado: aprobado o reprobado. La tolerancia 1e-9 absorbe el error de punto flotante. -->
         <node concept="3clFbJ" id="1C5vmpcOjUs" role="3cqZAp">
           <node concept="2dkUwp" id="3LIJrNm$WMW" role="3clFbw">
             <node concept="37vLTw" id="3tcE2W9nLWS" role="3uHU7B">
@@ -3781,12 +3782,17 @@
                 <node concept="37vLTw" id="19psbUBRG30" role="3uHU7B">
                   <ref role="3cqZAo" node="2nx7bTDlWlS" resolve="acumulado" />
                 </node>
-                <node concept="2OqwBi" id="1IjrdSrNjgv" role="3uHU7w">
-                  <node concept="37vLTw" id="3QlUOh5vd3F" role="2Oq$k0">
-                    <ref role="3cqZAo" node="2ZuvqdMNy7_" resolve="escala" />
+                <node concept="3cpWsd" id="1tBSAcMfnKa" role="3uHU7w">
+                  <node concept="2OqwBi" id="1IjrdSrNjgv" role="3uHU7B">
+                    <node concept="37vLTw" id="3QlUOh5vd3F" role="2Oq$k0">
+                      <ref role="3cqZAo" node="2ZuvqdMNy7_" resolve="escala" />
+                    </node>
+                    <node concept="3zqWPK" id="ubyei8XQin" role="2OqNvi">
+                      <ref role="37wK5l" node="2o4DB8CjAfz" resolve="aprobatoriaNum" />
+                    </node>
                   </node>
-                  <node concept="3zqWPK" id="ubyei8XQin" role="2OqNvi">
-                    <ref role="37wK5l" node="2o4DB8CjAfz" resolve="aprobatoriaNum" />
+                  <node concept="3b6qkQ" id="1wN58E6A5we" role="3uHU7w">
+                    <property role="$nhwW" value="0.000000001" />
                   </node>
                 </node>
               </node>
@@ -3805,17 +3811,23 @@
             </node>
           </node>
         </node>
+        <!-- Con peso pendiente, si ya alcanza la aprobatoria queda aprobado anticipado. -->
         <node concept="3clFbJ" id="3qZTQRdVYdS" role="3cqZAp">
           <node concept="2d3UOw" id="29O6wLcbocM" role="3clFbw">
             <node concept="37vLTw" id="3_nBZ4K8nDH" role="3uHU7B">
               <ref role="3cqZAo" node="2nx7bTDlWlS" resolve="acumulado" />
             </node>
-            <node concept="2OqwBi" id="3By1fS9yBjD" role="3uHU7w">
-              <node concept="37vLTw" id="1H6TkztKABa" role="2Oq$k0">
-                <ref role="3cqZAo" node="2ZuvqdMNy7_" resolve="escala" />
+            <node concept="3cpWsd" id="1otNFbUJRRM" role="3uHU7w">
+              <node concept="2OqwBi" id="3By1fS9yBjD" role="3uHU7B">
+                <node concept="37vLTw" id="1H6TkztKABa" role="2Oq$k0">
+                  <ref role="3cqZAo" node="2ZuvqdMNy7_" resolve="escala" />
+                </node>
+                <node concept="3zqWPK" id="ubyei8XQip" role="2OqNvi">
+                  <ref role="37wK5l" node="2o4DB8CjAfz" resolve="aprobatoriaNum" />
+                </node>
               </node>
-              <node concept="3zqWPK" id="ubyei8XQip" role="2OqNvi">
-                <ref role="37wK5l" node="2o4DB8CjAfz" resolve="aprobatoriaNum" />
+              <node concept="3b6qkQ" id="1AesZBntsCq" role="3uHU7w">
+                <property role="$nhwW" value="0.000000001" />
               </node>
             </node>
           </node>
@@ -3827,6 +3839,7 @@
             </node>
           </node>
         </node>
+        <!-- Si ni la nota máxima alcanza, ya no puede aprobar. -->
         <node concept="3clFbJ" id="1vyuHb1fPLB" role="3cqZAp">
           <node concept="3eOSWO" id="3eLiByrBrVh" role="3clFbw">
             <node concept="2OqwBi" id="2Yoqj3820o9" role="3uHU7B">
@@ -3835,12 +3848,17 @@
                 <ref role="37wK5l" node="1JLU3Cq00B5" resolve="notaNecesaria" />
               </node>
             </node>
-            <node concept="2OqwBi" id="20iOEakuEu1" role="3uHU7w">
-              <node concept="37vLTw" id="3kSyhAdoPvj" role="2Oq$k0">
-                <ref role="3cqZAo" node="2ZuvqdMNy7_" resolve="escala" />
+            <node concept="3cpWs3" id="1vDzlSUHPN4" role="3uHU7w">
+              <node concept="2OqwBi" id="20iOEakuEu1" role="3uHU7B">
+                <node concept="37vLTw" id="3kSyhAdoPvj" role="2Oq$k0">
+                  <ref role="3cqZAo" node="2ZuvqdMNy7_" resolve="escala" />
+                </node>
+                <node concept="3zqWPK" id="ubyei8XQit" role="2OqNvi">
+                  <ref role="37wK5l" node="2omJbZ0i9C0" resolve="maximoNum" />
+                </node>
               </node>
-              <node concept="3zqWPK" id="ubyei8XQit" role="2OqNvi">
-                <ref role="37wK5l" node="2omJbZ0i9C0" resolve="maximoNum" />
+              <node concept="3b6qkQ" id="1P56ybq7k3Z" role="3uHU7w">
+                <property role="$nhwW" value="0.000000001" />
               </node>
             </node>
           </node>
