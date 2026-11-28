@@ -9,7 +9,7 @@ Proyecto del curso de Compiladores.
 1. Requisitos
 
 Herramienta	Versión
-JetBrains MPS	2026.2 o 2024.3.5. Se compiló y probó sin interfaz gráfica con las dos versiones.
+JetBrains MPS	2026.2 (recomendada). Probado en la interfaz gráfica. El proyecto está migrado a 2026.2; con 2024.3.5 solo se probó antes de la migración.
 Java	No hace falta instalarlo: MPS trae su propio JDK 21
 	Descarga: https://www.jetbrains.com/mps/download/ (2026.2) o https://www.jetbrains.com/mps/download/other.html (2024.3.5).
 
@@ -132,10 +132,14 @@ nota necesaria.
 
 5. Qué está verificado y qué no
 
-Verificado (MPS 2024.3.5 y 2026.2 sin interfaz gráfica, en Linux):
-el proyecto compila completo (BUILD SUCCESSFUL);
-los 43 tests pasan;
-el model checker de MPS, ejecutado sin interfaz, no reporta errores en el lenguaje ni en validos; los únicos errores son los que se esperan en invalidos;
-los JSON generados son válidos y los valores calculados son correctos.
+Verificado en la interfaz gráfica de MPS 2026.2 (Windows):
+Build > Rebuild Project compila sin errores. El primer Rebuild, antes de que el lenguaje esté compilado, muestra miles de errores en el chequeo previo; se pulsa Ignore Errors y el segundo Rebuild sale limpio. MPS pide aplicar migraciones al abrir el proyecto: ya están aplicadas y subidas;
+los 43 tests pasan desde el IDE (Run tests sobre notas.tests);
+la planilla se ve como tabla, se puede escribir una nota sobre un "-" y las intenciones de Alt+Enter funcionan (poner nota, dejar pendiente, llenar lo pendiente con la nota necesaria, repartir pesos, agregar corte con examen final);
+los mensajes del razonador aparecen al pasar el mouse sobre cada estudiante (Ana aprobada con 4.08, Bruno necesita 4.39, Diego imposible de aprobar);
+se creó un programa nuevo desde cero (escala, estudiantes, materia, corte, evaluaciones y planilla) y su JSON es válido;
+un nombre con comillas, por ejemplo Laura "La Pro" Gomez, rompía el JSON. Se corrigió: el generador ahora escapa comillas y barras invertidas, y el JSON sale válido.
 
-No verificado: el proyecto nunca se abrió en la interfaz gráfica de MPS. Los editores, incluida la tabla, están definidos y compilan, pero no se ha visto cómo se ven ni cómo se editan. Puede que haga falta ajustar espacios, sangrías o el orden de las celdas. Si algo se ve raro, eso es lo primero que hay que revisar.
+Detalle de uso: al pulsar Enter en la lista de evaluaciones de un corte se crea una evaluación sin tipo (sale en rojo). Para darle tipo, selecciona la línea completa (Ctrl+W o Ctrl+↑) y pulsa Ctrl+Espacio; aparecen parcial, quiz, taller, proyecto y examen final.
+
+No verificado: después de la migración a 2026.2, el proyecto no se ha vuelto a abrir en MPS 2024.3.5.
