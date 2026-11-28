@@ -1,6 +1,6 @@
 # Manual de uso del DSL de notas (MPS)
 
-Este manual es para alguien que nunca ha usado JetBrains MPS. Los atajos son de **Mac**. Si usas el *keymap* de VS Code dentro de MPS, en la tabla aparece la alternativa.
+Este manual es para alguien que nunca ha usado JetBrains MPS. Los atajos son de **Mac**. Si usas el *keymap* de VS Code dentro de MPS, en la tabla aparece la alternativa. En **Windows**, donde diga ⌥+Enter usa **Alt+Enter**, y donde diga ⌘Z usa **Ctrl+Z**.
 
 ## 0. Lo que hay que saber de MPS antes de empezar
 
@@ -94,8 +94,7 @@ Un prerrequisito es una **referencia** a otra materia del mismo programa. No es 
    - **Escribir encima:** haz clic justo a la derecha del `-` y escribe el número, por ejemplo `4.5`. Al primer dígito el `-` se convierte en nota y sigues escribiendo. Si aparece una lista con `4.5  nota`, pulsa Enter o Escape.
    - **Ctrl+Espacio:** sobre el `-`, pulsa **Ctrl+Espacio**, elige **nota** y escribe el valor.
    - **⌥+Enter (Alt+Enter):** sobre el `-`, elige **Poner nota en esta celda**. Se pone la nota aprobatoria de la escala (3.0) y luego la cambias.
-   Para devolver una nota a pendiente, pon el cursor sobre la nota, ⌥+Enter y **Dejar esta celda pendiente (-)**. No uses Delete sobre la celda: borrarla deja la fila con una celda menos (aparece el error de dimensiones).
-3. Para volver a dejarla pendiente, selecciona la nota y elige `-` (CeldaPendiente) con Ctrl+Espacio.
+3. Para devolver una nota a pendiente, pon el cursor sobre la nota y usa **⌥+Enter → Dejar esta celda pendiente (-)**, o selecciónala y elige `-` (CeldaPendiente) con Ctrl+Espacio. No uses Delete sobre la celda: borrarla deja la fila con una celda menos (aparece el error de dimensiones).
 4. Si después agregas estudiantes al programa: **⌥+Enter → Agregar a la planilla los estudiantes que faltan**.
 5. Si la tabla queda descuadrada (faltan o sobran celdas): **⌥+Enter → Completar la planilla con celdas pendientes**.
 
