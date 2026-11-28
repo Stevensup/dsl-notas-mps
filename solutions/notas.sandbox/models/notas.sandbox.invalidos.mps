@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Modelos con errores a propósito, para probar que el lenguaje los detecta.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:e4d6f8a0-5b7c-4d9e-8f2a-6b8c0d2e3f54(notas.sandbox.invalidos)">
   <persistence version="9" />
   <attribute name="doNotGenerate" value="true" />
@@ -64,6 +68,7 @@
       </concept>
     </language>
   </registry>
+  <!-- Error esperado: pesos que no suman 100. -->
   <node concept="14StBB" id="1h4spwPJBRh">
     <property role="TrG5h" value="Invalido_PesosNoSuman100" />
     <node concept="3tYHn7" id="3R9XYMRsi_1" role="31zhwn">
@@ -134,6 +139,7 @@
       </node>
     </node>
   </node>
+  <!-- Error esperado: ciclo de prerrequisitos y materia bloqueada. -->
   <node concept="14StBB" id="12M0ZEtP6fx">
     <property role="TrG5h" value="Invalido_CicloPrerrequisitos" />
     <node concept="3tYHn7" id="2J3qCnPtRdE" role="31zhwn">
@@ -206,6 +212,7 @@
       </node>
     </node>
   </node>
+  <!-- Errores esperados: nota fuera de escala, tabla descuadrada, repetidos y alcance. -->
   <node concept="14StBB" id="3RY8WpTAZo0">
     <property role="TrG5h" value="Invalido_PlanillaYEscala" />
     <node concept="3tYHn7" id="1LTJKv5e67M" role="31zhwn">
@@ -281,6 +288,7 @@
       </node>
     </node>
   </node>
+  <!-- Error esperado: aprobatoria fuera de la escala. -->
   <node concept="14StBB" id="1w5AvlVpofJ">
     <property role="TrG5h" value="Invalido_EscalaIncoherente" />
     <node concept="3tYHn7" id="2lbGsyYICVr" role="31zhwn">

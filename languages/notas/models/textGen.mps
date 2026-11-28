@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Generador: traduce cada programa académico a un reporte JSON.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:c4a7d3e8-9f21-4b6a-8c3d-2e5f7a9b1d86(notas.textGen)">
   <persistence version="9" />
   <languages>
@@ -111,6 +115,7 @@
       </concept>
     </language>
   </registry>
+  <!-- Raíz del JSON: escala, orden topológico, inalcanzables, planes y materias. Los textos se escapan. -->
   <node concept="WtQ9Q" id="2$FoSkzsWZ9">
     <ref role="WuzLi" to="hoq0:1ccR8_V$w5l" resolve="ProgramaAcademico" />
     <node concept="11bSqf" id="31MsrvfvuzL" role="11c4hB">
@@ -446,6 +451,7 @@
       </node>
     </node>
   </node>
+  <!-- Plan de cada estudiante: habilitadas y semestres restantes. -->
   <node concept="WtQ9Q" id="3rN74Cg7gl2">
     <ref role="WuzLi" to="hoq0:1jKJhS2LAQk" resolve="Estudiante" />
     <node concept="11bSqf" id="3tqMc8ZH87F" role="11c4hB">
@@ -557,6 +563,7 @@
       </node>
     </node>
   </node>
+  <!-- Datos de la materia, ciclo, alcanzabilidad y estudiantes. -->
   <node concept="WtQ9Q" id="3DvKEGWwc7k">
     <ref role="WuzLi" to="hoq0:2YAy2xATCFs" resolve="Materia" />
     <node concept="11bSqf" id="3$0qkaCKJar" role="11c4hB">
@@ -880,6 +887,7 @@
       </node>
     </node>
   </node>
+  <!-- Nombre del prerrequisito en el JSON. -->
   <node concept="WtQ9Q" id="1A3zAPe5Awr">
     <ref role="WuzLi" to="hoq0:1a30qMJcX5u" resolve="Prerrequisito" />
     <node concept="11bSqf" id="2EqIMIEBnSg" role="11c4hB">
@@ -937,6 +945,7 @@
       </node>
     </node>
   </node>
+  <!-- Acumulado, porcentaje evaluado, nota necesaria y estado. -->
   <node concept="WtQ9Q" id="1Tfldjn4aPX">
     <ref role="WuzLi" to="hoq0:2WetXPQCIJR" resolve="FilaEstudiante" />
     <node concept="11bSqf" id="3qIn5PxWjI8" role="11c4hB">

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Metamodelo (sintaxis abstracta): conceptos, propiedades, hijos y referencias.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:9c1d2a77-41b0-4c55-8f3e-6a0b1d2e3f41(notas.structure)">
   <persistence version="9" />
   <languages>
@@ -60,11 +64,13 @@
       </concept>
     </language>
   </registry>
+  <!-- Lenguaje regular de una nota: un dígito y opcionalmente punto con uno o dos decimales. -->
   <node concept="Az7Fb" id="3eueuCPqqP5">
     <property role="TrG5h" value="NotaValor" />
     <property role="FLfZY" value="[0-9](\\.[0-9]{1,2})?" />
     <property role="3F6X1D" value="1681129370766263613" />
   </node>
+  <!-- Interfaz de lo que tiene peso porcentual (cortes y evaluaciones). -->
   <node concept="PlHQZ" id="1RVLKQr86cv">
     <property role="TrG5h" value="IPonderable" />
     <property role="EcuMT" value="1592882813705349622" />
@@ -75,6 +81,7 @@
       <ref role="AX2Wp" to="tpck:fKAQMTA" resolve="integer" />
     </node>
   </node>
+  <!-- Interfaz de lo que aparece en el reporte. -->
   <node concept="PlHQZ" id="2ESI4EkmNDq">
     <property role="TrG5h" value="IReportable" />
     <property role="EcuMT" value="2969311568229531327" />
@@ -83,6 +90,7 @@
       <ref role="PrY4T" to="tpck:h0TrEE$" resolve="INamedConcept" />
     </node>
   </node>
+  <!-- Raíz del modelo: contiene la escala, los estudiantes y las materias. -->
   <node concept="1TIwiD" id="1ccR8_V$w5l">
     <property role="TrG5h" value="ProgramaAcademico" />
     <property role="EcuMT" value="2812692694196381949" />
@@ -115,6 +123,7 @@
       <ref role="20lvS9" node="1jKJhS2LAQk" resolve="Estudiante" />
     </node>
   </node>
+  <!-- Nota mínima, máxima y aprobatoria. -->
   <node concept="1TIwiD" id="1f5l6TPm9aI">
     <property role="TrG5h" value="Escala" />
     <property role="EcuMT" value="3682070957153029569" />
@@ -137,6 +146,7 @@
       <ref role="AX2Wp" node="3eueuCPqqP5" resolve="NotaValor" />
     </node>
   </node>
+  <!-- Materia con prerrequisitos, cortes y una planilla opcional. -->
   <node concept="1TIwiD" id="2YAy2xATCFs">
     <property role="TrG5h" value="Materia" />
     <property role="EcuMT" value="4123074214075359008" />
@@ -176,6 +186,7 @@
       <ref role="20lvS9" node="2l$9luJhJvK" resolve="Planilla" />
     </node>
   </node>
+  <!-- Referencia a otra materia; forma las aristas del grafo. -->
   <node concept="1TIwiD" id="1a30qMJcX5u">
     <property role="TrG5h" value="Prerrequisito" />
     <property role="EcuMT" value="2814292826688005848" />
@@ -191,6 +202,7 @@
       <ref role="RPilL" node="38UWxO_mm3I" resolve="materia" />
     </node>
   </node>
+  <!-- Periodo con peso dentro de la materia; contiene evaluaciones. -->
   <node concept="1TIwiD" id="1gJfQbpsYdR">
     <property role="TrG5h" value="Corte" />
     <property role="EcuMT" value="3922242022723650439" />
@@ -210,6 +222,7 @@
       <ref role="20lvS9" node="3Rqwm8BxD0D" resolve="Evaluacion" />
     </node>
   </node>
+  <!-- Concepto abstracto de evaluación, con peso dentro del corte. -->
   <node concept="1TIwiD" id="3Rqwm8BxD0D">
     <property role="TrG5h" value="Evaluacion" />
     <property role="EcuMT" value="1365438719085588805" />
@@ -223,36 +236,42 @@
       <ref role="PrY4T" node="1RVLKQr86cv" resolve="IPonderable" />
     </node>
   </node>
+  <!-- Evaluación de tipo parcial. -->
   <node concept="1TIwiD" id="2AoqgmCuzRZ">
     <property role="TrG5h" value="Parcial" />
     <property role="EcuMT" value="1721916854396734433" />
     <property role="34LRSv" value="parcial" />
     <ref role="1TJDcQ" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
+  <!-- Evaluación de tipo quiz. -->
   <node concept="1TIwiD" id="3admOFNLO4c">
     <property role="TrG5h" value="Quiz" />
     <property role="EcuMT" value="3049249984941861190" />
     <property role="34LRSv" value="quiz" />
     <ref role="1TJDcQ" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
+  <!-- Evaluación de tipo taller. -->
   <node concept="1TIwiD" id="2Ncn6OWZYEI">
     <property role="TrG5h" value="Taller" />
     <property role="EcuMT" value="3090038467998698355" />
     <property role="34LRSv" value="taller" />
     <ref role="1TJDcQ" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
+  <!-- Evaluación de tipo proyecto. -->
   <node concept="1TIwiD" id="3pkf0MI9QPG">
     <property role="TrG5h" value="Proyecto" />
     <property role="EcuMT" value="2717909763435224065" />
     <property role="34LRSv" value="proyecto" />
     <ref role="1TJDcQ" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
+  <!-- Evaluación de tipo examen final. -->
   <node concept="1TIwiD" id="3hHgB3WKwGn">
     <property role="TrG5h" value="ExamenFinal" />
     <property role="EcuMT" value="4206804051714343134" />
     <property role="34LRSv" value="examen final" />
     <ref role="1TJDcQ" node="3Rqwm8BxD0D" resolve="Evaluacion" />
   </node>
+  <!-- Estudiante del programa, con documento. -->
   <node concept="1TIwiD" id="1jKJhS2LAQk">
     <property role="TrG5h" value="Estudiante" />
     <property role="EcuMT" value="2183392596629883269" />
@@ -267,6 +286,7 @@
       <ref role="AX2Wp" to="tpck:fKAOsGN" resolve="string" />
     </node>
   </node>
+  <!-- Matriz de notas: columnas, filas y una lista plana de celdas. -->
   <node concept="1TIwiD" id="2l$9luJhJvK">
     <property role="TrG5h" value="Planilla" />
     <property role="EcuMT" value="1817301066515261264" />
@@ -295,6 +315,7 @@
       <ref role="20lvS9" node="30i9wIqrr9u" resolve="Celda" />
     </node>
   </node>
+  <!-- Columna de la planilla: referencia a una evaluación. -->
   <node concept="1TIwiD" id="3I_HDq6myCY">
     <property role="TrG5h" value="ColumnaEvaluacion" />
     <property role="EcuMT" value="2894952233524006378" />
@@ -307,6 +328,7 @@
       <ref role="20lvS9" node="3Rqwm8BxD0D" resolve="Evaluacion" />
     </node>
   </node>
+  <!-- Fila de la planilla: referencia a un estudiante. -->
   <node concept="1TIwiD" id="2WetXPQCIJR">
     <property role="TrG5h" value="FilaEstudiante" />
     <property role="EcuMT" value="2344679997159376166" />
@@ -319,6 +341,7 @@
       <ref role="20lvS9" node="1jKJhS2LAQk" resolve="Estudiante" />
     </node>
   </node>
+  <!-- Concepto abstracto de celda. -->
   <node concept="1TIwiD" id="30i9wIqrr9u">
     <property role="TrG5h" value="Celda" />
     <property role="EcuMT" value="4049898829950886739" />
@@ -326,6 +349,7 @@
     <property role="R4oN_" value="celda de la planilla" />
     <ref role="1TJDcQ" to="tpck:gw2VY9q" resolve="BaseConcept" />
   </node>
+  <!-- Celda con una nota registrada. -->
   <node concept="1TIwiD" id="2QaSJnezOr4">
     <property role="TrG5h" value="CeldaNota" />
     <property role="EcuMT" value="4391324291239958386" />
@@ -337,6 +361,7 @@
       <ref role="AX2Wp" node="3eueuCPqqP5" resolve="NotaValor" />
     </node>
   </node>
+  <!-- Celda sin nota todavía (se muestra como guion). -->
   <node concept="1TIwiD" id="1Q3LGsBIGJm">
     <property role="TrG5h" value="CeldaPendiente" />
     <property role="EcuMT" value="2388786152791763030" />

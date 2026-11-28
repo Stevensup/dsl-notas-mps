@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ayudas de edición que aparecen con Alt+Enter.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:3b7d9f12-4c6e-4a8b-9d1f-2e4a6c8b0d17(notas.intentions)">
   <persistence version="9" />
   <languages>
@@ -86,6 +90,7 @@
       <concept id="1165530316231" name="jetbrains.mps.baseLanguage.collections.structure.IsEmptyOperation" flags="nn" index="1v1jN8" />
     </language>
   </registry>
+  <!-- Repartir los pesos de las evaluaciones de un corte. -->
   <node concept="2S6QgY" id="24tx9gwjN2P">
     <property role="TrG5h" value="RepartirPesosEvaluaciones" />
     <property role="2ZfUl0" value="true" />
@@ -129,6 +134,7 @@
       </node>
     </node>
   </node>
+  <!-- Repartir los pesos de los cortes. -->
   <node concept="2S6QgY" id="1XEAflRwR8L">
     <property role="TrG5h" value="RepartirPesosCortes" />
     <property role="2ZfUl0" value="true" />
@@ -172,6 +178,7 @@
       </node>
     </node>
   </node>
+  <!-- Crear la planilla de una materia. -->
   <node concept="2S6QgY" id="2I9Qfp0r8ty">
     <property role="TrG5h" value="CrearPlanilla" />
     <property role="2ZfUl0" value="true" />
@@ -213,6 +220,7 @@
       </node>
     </node>
   </node>
+  <!-- Completar la planilla con estudiantes que faltan. -->
   <node concept="2S6QgY" id="36ILFQ2FZF7">
     <property role="TrG5h" value="AgregarEstudiantesFaltantes" />
     <property role="2ZfUl0" value="true" />
@@ -239,6 +247,7 @@
       </node>
     </node>
   </node>
+  <!-- Cuadrar la cantidad de celdas. -->
   <node concept="2S6QgY" id="3f0lwqUe_8E">
     <property role="TrG5h" value="CompletarCeldas" />
     <property role="2ZfUl0" value="true" />
@@ -279,6 +288,7 @@
       </node>
     </node>
   </node>
+  <!-- Ajustar una nota al rango de la escala. -->
   <node concept="2S6QgY" id="37PQmlJMa1e">
     <property role="TrG5h" value="AjustarNotaAEscala" />
     <property role="2ZfUl0" value="false" />
@@ -305,6 +315,7 @@
       </node>
     </node>
   </node>
+  <!-- Quitar el prerrequisito que cierra un ciclo. -->
   <node concept="2S6QgY" id="2TYfd5pKi3t">
     <property role="TrG5h" value="RomperCiclo" />
     <property role="2ZfUl0" value="true" />
@@ -348,6 +359,7 @@
       </node>
     </node>
   </node>
+  <!-- Agregar un corte con examen final. -->
   <node concept="2S6QgY" id="2yXtIjyu36E">
     <property role="TrG5h" value="AgregarCorteFinal" />
     <property role="2ZfUl0" value="true" />
@@ -374,6 +386,7 @@
       </node>
     </node>
   </node>
+  <!-- Simular las notas necesarias para aprobar. -->
   <node concept="2S6QgY" id="3WzJEL5eV_M">
     <property role="TrG5h" value="LlenarConNecesaria" />
     <property role="2ZfUl0" value="false" />
@@ -420,6 +433,7 @@
       </node>
     </node>
   </node>
+  <!-- Eliminar una fila duplicada. -->
   <node concept="2S6QgY" id="2UFTzu99VYQ">
     <property role="TrG5h" value="QuitarFilaRepetida" />
     <property role="2ZfUl0" value="false" />
@@ -458,6 +472,7 @@
       </node>
     </node>
   </node>
+  <!-- Corregir una escala incoherente. -->
   <node concept="2S6QgY" id="3aN9cZ$2J$M">
     <property role="TrG5h" value="CorregirEscala" />
     <property role="2ZfUl0" value="true" />
@@ -536,6 +551,7 @@
       </node>
     </node>
   </node>
+  <!-- Desbloquear una materia imposible de cursar. -->
   <node concept="2S6QgY" id="2rV$Cr_rori">
     <property role="TrG5h" value="QuitarPrerrequisitosInalcanzables" />
     <property role="2ZfUl0" value="true" />
@@ -579,6 +595,7 @@
       </node>
     </node>
   </node>
+  <!-- Inscribir al estudiante en lo que ya puede cursar. -->
   <node concept="2S6QgY" id="2aHDgyOzjk3">
     <property role="TrG5h" value="InscribirEnHabilitadas" />
     <property role="2ZfUl0" value="true" />
@@ -622,6 +639,7 @@
       </node>
     </node>
   </node>
+  <!-- Convertir una celda pendiente en nota. -->
   <node concept="2S6QgY" id="1xapQ2K0WP3">
     <property role="TrG5h" value="PonerNota" />
     <property role="2ZfUl0" value="false" />
@@ -648,6 +666,7 @@
       </node>
     </node>
   </node>
+  <!-- Devolver una nota a pendiente. -->
   <node concept="2S6QgY" id="333$9hiPcuh">
     <property role="TrG5h" value="DejarPendiente" />
     <property role="2ZfUl0" value="false" />

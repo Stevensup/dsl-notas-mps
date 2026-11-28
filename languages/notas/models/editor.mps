@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Editor proyectivo (sintaxis concreta), incluida la planilla como tabla.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:8e4f1a62-2b9d-4c3e-a7f5-0d6c2b8e9a75(notas.editor)">
   <persistence version="9" />
   <languages>
@@ -171,6 +175,7 @@
       </concept>
     </language>
   </registry>
+  <!-- Vista principal: escala, estudiantes y materias. -->
   <node concept="24kQdi" id="2L7TqNKuukK">
     <ref role="1XX52x" to="hoq0:1ccR8_V$w5l" resolve="ProgramaAcademico" />
     <node concept="3EZMnI" id="3WYglPbQJgv" role="2wV5jI">
@@ -231,6 +236,7 @@
       </node>
     </node>
   </node>
+  <!-- Proyección de la escala en una línea. -->
   <node concept="24kQdi" id="35dpj8vUo10">
     <ref role="1XX52x" to="hoq0:1f5l6TPm9aI" resolve="Escala" />
     <node concept="3EZMnI" id="35PxWo1SyCG" role="2wV5jI">
@@ -255,6 +261,7 @@
       </node>
     </node>
   </node>
+  <!-- Nombre y documento. -->
   <node concept="24kQdi" id="1orLl4P0exy">
     <ref role="1XX52x" to="hoq0:1jKJhS2LAQk" resolve="Estudiante" />
     <node concept="3EZMnI" id="1rzvPCSwV$7" role="2wV5jI">
@@ -271,6 +278,7 @@
       </node>
     </node>
   </node>
+  <!-- Encabezado, prerrequisitos, cortes y planilla. -->
   <node concept="24kQdi" id="2Q02SNpVk3S">
     <ref role="1XX52x" to="hoq0:2YAy2xATCFs" resolve="Materia" />
     <node concept="3EZMnI" id="1lgg$QbOeqq" role="2wV5jI">
@@ -356,6 +364,7 @@
       </node>
     </node>
   </node>
+  <!-- Muestra el nombre de la materia referenciada. -->
   <node concept="24kQdi" id="1h1tKW$Hh89">
     <ref role="1XX52x" to="hoq0:1a30qMJcX5u" resolve="Prerrequisito" />
     <node concept="1iCGBv" id="3dPNpq9VAfM" role="2wV5jI">
@@ -368,6 +377,7 @@
       </node>
     </node>
   </node>
+  <!-- Corte con su peso y sus evaluaciones. -->
   <node concept="24kQdi" id="1hzQX0Sxyha">
     <ref role="1XX52x" to="hoq0:1gJfQbpsYdR" resolve="Corte" />
     <node concept="3EZMnI" id="2tLWVATo99d" role="2wV5jI">
@@ -404,6 +414,7 @@
       </node>
     </node>
   </node>
+  <!-- Tipo, nombre y peso de la evaluación. -->
   <node concept="24kQdi" id="1fMEp4XJ2pG">
     <ref role="1XX52x" to="hoq0:3Rqwm8BxD0D" resolve="Evaluacion" />
     <node concept="3EZMnI" id="3KQgt7F8R2L" role="2wV5jI">
@@ -425,6 +436,7 @@
       </node>
     </node>
   </node>
+  <!-- Proyección tabular con editor.table (XYCTableModel). -->
   <node concept="24kQdi" id="3_Ze7_lqrKS">
     <ref role="1XX52x" to="hoq0:2l$9luJhJvK" resolve="Planilla" />
     <node concept="3EZMnI" id="31ojBqQpQ2l" role="2wV5jI">
@@ -461,6 +473,7 @@
       </node>
     </node>
   </node>
+  <!-- Encabezado de columna: nombre de la evaluación. -->
   <node concept="24kQdi" id="2JNY9Hs_RWi">
     <ref role="1XX52x" to="hoq0:3I_HDq6myCY" resolve="ColumnaEvaluacion" />
     <node concept="1iCGBv" id="2pACkJHGLQV" role="2wV5jI">
@@ -473,6 +486,7 @@
       </node>
     </node>
   </node>
+  <!-- Encabezado de fila: nombre del estudiante. -->
   <node concept="24kQdi" id="3SRe6OcKdDO">
     <ref role="1XX52x" to="hoq0:2WetXPQCIJR" resolve="FilaEstudiante" />
     <node concept="1iCGBv" id="1HmwM36avCp" role="2wV5jI">
@@ -485,12 +499,14 @@
       </node>
     </node>
   </node>
+  <!-- Muestra el valor de la nota. -->
   <node concept="24kQdi" id="1VUedzuU0ea">
     <ref role="1XX52x" to="hoq0:2QaSJnezOr4" resolve="CeldaNota" />
     <node concept="3F0A7n" id="38DD6vWMxF9" role="2wV5jI">
       <ref role="1NtTu8" to="hoq0:2wHIHOoDITk" resolve="valor" />
     </node>
   </node>
+  <!-- Muestra un guion editable. -->
   <node concept="24kQdi" id="1vzgPN9wlfw">
     <ref role="1XX52x" to="hoq0:1Q3LGsBIGJm" resolve="CeldaPendiente" />
     <node concept="3F0ifn" id="3MDbcPT7eBj" role="2wV5jI">
@@ -500,6 +516,7 @@
       </node>
     </node>
   </node>
+  <!-- Al escribir un número sobre el guion, la celda se convierte en nota. -->
   <node concept="3p309x" id="2UMu6gQStzO">
     <property role="TrG5h" value="Celda_NotaAlEscribir" />
     <node concept="2kknPJ" id="2jYUnyrLrhB" role="1IG6uw">

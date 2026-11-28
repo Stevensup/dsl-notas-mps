@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Reglas de chequeo (errores, avisos, mensajes) y arreglos rápidos.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:0f6e2b14-7a3c-4d8e-b5f1-1c9a8d7e6f53(notas.typesystem)">
   <persistence version="9" />
   <languages>
@@ -203,6 +207,7 @@
       <concept id="1165530316231" name="jetbrains.mps.baseLanguage.collections.structure.IsEmptyOperation" flags="nn" index="1v1jN8" />
     </language>
   </registry>
+  <!-- Error si los cortes no suman 100 o si la materia está en un ciclo. -->
   <node concept="18kY7G" id="37u8J1ayaCz">
     <property role="TrG5h" value="check_Materia" />
     <node concept="1YaCAy" id="2r27uHBZpJ6" role="1YuTPh">
@@ -318,6 +323,7 @@
       </node>
     </node>
   </node>
+  <!-- Error si las evaluaciones del corte no suman 100. -->
   <node concept="18kY7G" id="16AfdF_ehpC">
     <property role="TrG5h" value="check_Corte" />
     <node concept="1YaCAy" id="3YnmmwtcyOO" role="1YuTPh">
@@ -380,6 +386,7 @@
       </node>
     </node>
   </node>
+  <!-- Error si la nota está vacía o fuera de la escala. -->
   <node concept="18kY7G" id="2ag2OI0iggt">
     <property role="TrG5h" value="check_CeldaNota" />
     <node concept="1YaCAy" id="3u6BcbDcLwb" role="1YuTPh">
@@ -637,6 +644,7 @@
       </node>
     </node>
   </node>
+  <!-- Error si no se cumple mínimo <= aprobatoria <= máximo. -->
   <node concept="18kY7G" id="1d8gTRmpA69">
     <property role="TrG5h" value="check_Escala" />
     <node concept="1YaCAy" id="3eVWbO88La7" role="1YuTPh">
@@ -705,6 +713,7 @@
       </node>
     </node>
   </node>
+  <!-- Error si la cantidad de celdas no es filas por columnas. -->
   <node concept="18kY7G" id="1QlYwZiJ0Ua">
     <property role="TrG5h" value="check_Planilla" />
     <node concept="1YaCAy" id="17XGZdXDcp5" role="1YuTPh">
@@ -773,6 +782,7 @@
       </node>
     </node>
   </node>
+  <!-- Error si una evaluación aparece dos veces. -->
   <node concept="18kY7G" id="1SsgaQGxhrX">
     <property role="TrG5h" value="check_ColumnaEvaluacion" />
     <node concept="1YaCAy" id="29vTgYttDdm" role="1YuTPh">
@@ -845,6 +855,7 @@
       </node>
     </node>
   </node>
+  <!-- Estudiante repetido, estado de cada estudiante y prerrequisitos sin aprobar. -->
   <node concept="18kY7G" id="2D9T81DNKZ6">
     <property role="TrG5h" value="check_FilaEstudiante" />
     <node concept="1YaCAy" id="269ElDNDbZf" role="1YuTPh">
@@ -1362,6 +1373,7 @@
       </node>
     </node>
   </node>
+  <!-- Aviso si la materia depende de un ciclo. -->
   <node concept="18kY7G" id="2ghRXuXkK6A">
     <property role="TrG5h" value="check_MateriaAlcanzable" />
     <node concept="1YaCAy" id="1WJhd0F7Dhu" role="1YuTPh">
@@ -1443,6 +1455,7 @@
       </node>
     </node>
   </node>
+  <!-- Informa las materias habilitadas y los semestres restantes. -->
   <node concept="18kY7G" id="3WASlAUelay">
     <property role="TrG5h" value="check_EstudiantePlan" />
     <node concept="1YaCAy" id="3oGN8rSh8T3" role="1YuTPh">
@@ -1577,6 +1590,7 @@
       </node>
     </node>
   </node>
+  <!-- Arreglo rápido: reparte los pesos de los cortes. -->
   <node concept="Q5z_Y" id="1FSXTikUk1n">
     <property role="TrG5h" value="fix_RepartirPesosCortes" />
     <node concept="Q6JDH" id="3zERyuiHiIb" role="Q6Id_">
@@ -1609,6 +1623,7 @@
       </node>
     </node>
   </node>
+  <!-- Arreglo rápido: reparte los pesos de las evaluaciones. -->
   <node concept="Q5z_Y" id="12Y6kclTTQj">
     <property role="TrG5h" value="fix_RepartirPesosEvaluaciones" />
     <node concept="Q6JDH" id="1jqp6o0fG09" role="Q6Id_">
@@ -1641,6 +1656,7 @@
       </node>
     </node>
   </node>
+  <!-- Arreglo rápido: cuadra las celdas. -->
   <node concept="Q5z_Y" id="2rCiG$5uf7a">
     <property role="TrG5h" value="fix_CompletarCeldas" />
     <node concept="Q6JDH" id="3kQ8boQGXdL" role="Q6Id_">
@@ -1673,6 +1689,7 @@
       </node>
     </node>
   </node>
+  <!-- Arreglo rápido: ajusta la nota a la escala. -->
   <node concept="Q5z_Y" id="1cQN4$FkpzY">
     <property role="TrG5h" value="fix_AjustarNotaAEscala" />
     <node concept="Q6JDH" id="1cxoQcJ8S0H" role="Q6Id_">
@@ -1705,6 +1722,7 @@
       </node>
     </node>
   </node>
+  <!-- Arreglo rápido: rompe el ciclo. -->
   <node concept="Q5z_Y" id="2PsfcWSjstl">
     <property role="TrG5h" value="fix_RomperCiclo" />
     <node concept="Q6JDH" id="1tfLNEO1Vm$" role="Q6Id_">
@@ -1737,6 +1755,7 @@
       </node>
     </node>
   </node>
+  <!-- Arreglo rápido: quita la fila repetida. -->
   <node concept="Q5z_Y" id="3b3EV4vELtw">
     <property role="TrG5h" value="fix_QuitarFilaRepetida" />
     <node concept="Q6JDH" id="31$Jynh0O48" role="Q6Id_">
@@ -1769,6 +1788,7 @@
       </node>
     </node>
   </node>
+  <!-- Arreglo rápido: corrige la escala. -->
   <node concept="Q5z_Y" id="3OMNz6IsIgu">
     <property role="TrG5h" value="fix_CorregirEscala" />
     <node concept="Q6JDH" id="38HdU$_QMTj" role="Q6Id_">
@@ -1801,6 +1821,7 @@
       </node>
     </node>
   </node>
+  <!-- Arreglo rápido: quita los prerrequisitos que bloquean. -->
   <node concept="Q5z_Y" id="10dPGXXU7n0">
     <property role="TrG5h" value="fix_QuitarPrerrequisitosInalcanzables" />
     <node concept="Q6JDH" id="2YPxervsGl4" role="Q6Id_">

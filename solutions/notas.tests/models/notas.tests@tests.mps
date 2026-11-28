@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Pruebas con jetbrains.mps.lang.test.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:f5e7a9b1-6c8d-4eaf-9a3b-7c9d1e3f4a65(notas.tests@tests)">
   <persistence version="9" />
   <languages>
@@ -219,8 +223,10 @@
       <concept id="1165530316231" name="jetbrains.mps.baseLanguage.collections.structure.IsEmptyOperation" flags="nn" index="1v1jN8" />
     </language>
   </registry>
+  <!-- Casos de prueba del razonador, las ayudas y el plan de estudios. -->
   <node concept="1lH9Xt" id="3dpAcLvrU0N">
     <property role="TrG5h" value="RazonadorNotasTest" />
+    <!-- Modelo de prueba. Caso principal: dos materias y cuatro estudiantes con distintos estados. -->
     <node concept="1qefOq" id="16LCWsfCqk5" role="1SKRRt">
       <node concept="14StBB" id="2WuqrolBv2M" role="1qenE9">
         <property role="TrG5h" value="IngenieriaSistemas_2026_2" />
@@ -472,6 +478,7 @@
         </node>
       </node>
     </node>
+    <!-- Modelo de prueba. Prerrequisitos en diamante, sin ciclo. -->
     <node concept="1qefOq" id="1JBrFoRZbxJ" role="1SKRRt">
       <node concept="14StBB" id="1qMIm2wTsrr" role="1qenE9">
         <property role="TrG5h" value="Matematicas_Basicas" />
@@ -764,6 +771,7 @@
         </node>
       </node>
     </node>
+    <!-- Modelo de prueba. Seis materias en cuatro niveles, para el plan de estudios. -->
     <node concept="1qefOq" id="3ewC_t0B6Pn" role="1SKRRt">
       <node concept="14StBB" id="3vhRHfLBfFR" role="1qenE9">
         <property role="TrG5h" value="Plan_Software" />
@@ -928,6 +936,7 @@
         </node>
       </node>
     </node>
+    <!-- Modelo de prueba. Error esperado: pesos que no suman 100. -->
     <node concept="1qefOq" id="3aCes1OuxaH" role="1SKRRt">
       <node concept="14StBB" id="1InIwV_dEAE" role="1qenE9">
         <property role="TrG5h" value="Invalido_PesosNoSuman100" />
@@ -1020,6 +1029,7 @@
         </node>
       </node>
     </node>
+    <!-- Modelo de prueba. Error esperado: ciclo de prerrequisitos y materia bloqueada. -->
     <node concept="1qefOq" id="1Sn4$l_vPbz" role="1SKRRt">
       <node concept="14StBB" id="1E5F97uS0Mx" role="1qenE9">
         <property role="TrG5h" value="Invalido_CicloPrerrequisitos" />
@@ -1128,6 +1138,7 @@
         </node>
       </node>
     </node>
+    <!-- Modelo de prueba. Errores esperados: nota fuera de escala, tabla descuadrada, repetidos y alcance. -->
     <node concept="1qefOq" id="1LgoRSiWQ3A" role="1SKRRt">
       <node concept="14StBB" id="22aDOpPIu6Y" role="1qenE9">
         <property role="TrG5h" value="Invalido_PlanillaYEscala" />
@@ -1236,6 +1247,7 @@
         </node>
       </node>
     </node>
+    <!-- Modelo de prueba. Error esperado: aprobatoria fuera de la escala. -->
     <node concept="1qefOq" id="3rLboj1Bzix" role="1SKRRt">
       <node concept="14StBB" id="1pLEmc6agrP" role="1qenE9">
         <property role="TrG5h" value="Invalido_EscalaIncoherente" />
@@ -1291,6 +1303,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: nota necesaria bruno. -->
     <node concept="1LZb2c" id="12oP7LdJzif" role="1SL9yI">
       <property role="TrG5h" value="notaNecesariaBruno" />
       <node concept="3cqZAl" id="1Hj9wttJJIW" role="3clF45" />
@@ -1402,6 +1415,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: imposible diego. -->
     <node concept="1LZb2c" id="2sYqHftn_MO" role="1SL9yI">
       <property role="TrG5h" value="imposibleDiego" />
       <node concept="3cqZAl" id="2YwEXuRE78Z" role="3clF45" />
@@ -1455,6 +1469,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: aprobada ana. -->
     <node concept="1LZb2c" id="1LKf8bEW1YX" role="1SL9yI">
       <property role="TrG5h" value="aprobadaAna" />
       <node concept="3cqZAl" id="28qV5A_qx5T" role="3clF45" />
@@ -1508,6 +1523,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: pesos prg1. -->
     <node concept="1LZb2c" id="22_ISPijKEz" role="1SL9yI">
       <property role="TrG5h" value="pesosPrg1" />
       <node concept="3cqZAl" id="2WqLRCnNr4K" role="3clF45" />
@@ -1532,6 +1548,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: ciclo detectado. -->
     <node concept="1LZb2c" id="2wwr0xAXsM1" role="1SL9yI">
       <property role="TrG5h" value="cicloDetectado" />
       <node concept="3cqZAl" id="3MbT5RDcaMc" role="3clF45" />
@@ -1556,6 +1573,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: sin ciclo en diamante. -->
     <node concept="1LZb2c" id="3cfIglWa0sh" role="1SL9yI">
       <property role="TrG5h" value="sinCicloEnDiamante" />
       <node concept="3cqZAl" id="3Q_31GZpFSf" role="3clF45" />
@@ -1580,6 +1598,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: repartir pesos evaluaciones. -->
     <node concept="1LZb2c" id="1lAZyOGQfBr" role="1SL9yI">
       <property role="TrG5h" value="repartirPesosEvaluaciones" />
       <node concept="3cqZAl" id="2HQ1F1Kodad" role="3clF45" />
@@ -1628,6 +1647,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: repartir pesos cortes. -->
     <node concept="1LZb2c" id="30nR1vbovZp" role="1SL9yI">
       <property role="TrG5h" value="repartirPesosCortes" />
       <node concept="3cqZAl" id="3z_wq00RGP7" role="3clF45" />
@@ -1676,6 +1696,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: completar celdas. -->
     <node concept="1LZb2c" id="3AXo4rzHeV7" role="1SL9yI">
       <property role="TrG5h" value="completarCeldas" />
       <node concept="3cqZAl" id="1AsXWatielx" role="3clF45" />
@@ -1721,6 +1742,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: ajustar nota aescala. -->
     <node concept="1LZb2c" id="3GpVAQKFeBb" role="1SL9yI">
       <property role="TrG5h" value="ajustarNotaAEscala" />
       <node concept="3cqZAl" id="2A9$bw6B0xg" role="3clF45" />
@@ -1814,6 +1836,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: crear planilla. -->
     <node concept="1LZb2c" id="25WWRLSkNoQ" role="1SL9yI">
       <property role="TrG5h" value="crearPlanilla" />
       <node concept="3cqZAl" id="2ehA9lI74cj" role="3clF45" />
@@ -1908,6 +1931,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: romper ciclo. -->
     <node concept="1LZb2c" id="3_b3s2EOIeQ" role="1SL9yI">
       <property role="TrG5h" value="romperCiclo" />
       <node concept="3cqZAl" id="3cRGARwi76D" role="3clF45" />
@@ -1979,6 +2003,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: agregar corte final. -->
     <node concept="1LZb2c" id="1deGnQ7iPOo" role="1SL9yI">
       <property role="TrG5h" value="agregarCorteFinal" />
       <node concept="3cqZAl" id="3eLBg4ASyQl" role="3clF45" />
@@ -2067,6 +2092,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: llenar con necesaria bruno. -->
     <node concept="1LZb2c" id="1VIGF7LOsuY" role="1SL9yI">
       <property role="TrG5h" value="llenarConNecesariaBruno" />
       <node concept="3cqZAl" id="3Y3CHfVzXG2" role="3clF45" />
@@ -2155,6 +2181,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: quitar fila repetida. -->
     <node concept="1LZb2c" id="3rK6pszrgdD" role="1SL9yI">
       <property role="TrG5h" value="quitarFilaRepetida" />
       <node concept="3cqZAl" id="3Y6ZCfn0ptz" role="3clF45" />
@@ -2268,6 +2295,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: corregir escala. -->
     <node concept="1LZb2c" id="3yod5aVRVWx" role="1SL9yI">
       <property role="TrG5h" value="corregirEscala" />
       <node concept="3cqZAl" id="2Ngb5VZ_rid" role="3clF45" />
@@ -2316,6 +2344,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: orden topologico software. -->
     <node concept="1LZb2c" id="3JNDFYNBU2t" role="1SL9yI">
       <property role="TrG5h" value="ordenTopologicoSoftware" />
       <node concept="3cqZAl" id="2aoLTaJx3n_" role="3clF45" />
@@ -2340,6 +2369,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: plan ana. -->
     <node concept="1LZb2c" id="27ekxKR1c6s" role="1SL9yI">
       <property role="TrG5h" value="planAna" />
       <node concept="3cqZAl" id="3GIJ$3cZsBI" role="3clF45" />
@@ -2382,6 +2412,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: plan luis. -->
     <node concept="1LZb2c" id="160Zgwq_YwF" role="1SL9yI">
       <property role="TrG5h" value="planLuis" />
       <node concept="3cqZAl" id="2KxRT4MDKlA" role="3clF45" />
@@ -2424,6 +2455,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: inalcanzables por ciclo. -->
     <node concept="1LZb2c" id="2$MMaK46HYM" role="1SL9yI">
       <property role="TrG5h" value="inalcanzablesPorCiclo" />
       <node concept="3cqZAl" id="1eymLj1nbZI" role="3clF45" />
@@ -2448,6 +2480,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: sin inalcanzables en diamante. -->
     <node concept="1LZb2c" id="2Q8GrQOVkxl" role="1SL9yI">
       <property role="TrG5h" value="sinInalcanzablesEnDiamante" />
       <node concept="3cqZAl" id="27XXbjvRzSZ" role="3clF45" />
@@ -2472,6 +2505,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: quitar prerrequisito inalcanzable. -->
     <node concept="1LZb2c" id="3tgZIB1ODfc" role="1SL9yI">
       <property role="TrG5h" value="quitarPrerrequisitoInalcanzable" />
       <node concept="3cqZAl" id="3k7tZa7VySI" role="3clF45" />
@@ -2540,6 +2574,7 @@
         </node>
       </node>
     </node>
+    <!-- Prueba: inscribir en habilitadas. -->
     <node concept="1LZb2c" id="2tYjCwlwfpv" role="1SL9yI">
       <property role="TrG5h" value="inscribirEnHabilitadas" />
       <node concept="3cqZAl" id="1yrj0y4wPpi" role="3clF45" />

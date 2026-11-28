@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Razonador: cálculos de notas, estados del estudiante y análisis del grafo de prerrequisitos.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:3b7e1c90-58d2-4f6a-a1c4-7d2e9f0b6c52(notas.behavior)">
   <persistence version="9" />
   <languages>
@@ -245,11 +249,13 @@
       <concept id="1172254888721" name="jetbrains.mps.baseLanguage.collections.structure.ContainsOperation" flags="nn" index="3JPx81" />
     </language>
   </registry>
+  <!-- Métodos de Escala. -->
   <node concept="13h7C7" id="3pD6pkXT7Yg">
     <ref role="13h7C2" to="hoq0:1f5l6TPm9aI" resolve="Escala" />
     <node concept="13hLZK" id="1TxuHxIIS_t" role="13h7CW">
       <node concept="3clFbS" id="3xnkQ1LrlmX" role="2VODD2" />
     </node>
+    <!-- Mínimo como número; usa 0.0 si no está definido. -->
     <node concept="13i0hz" id="2loybkwCnz_" role="13h7CS">
       <property role="TrG5h" value="minimoNum" />
       <property role="13i0it" value="false" />
@@ -285,6 +291,7 @@
         </node>
       </node>
     </node>
+    <!-- Máximo como número; usa 5.0 si no está definido. -->
     <node concept="13i0hz" id="2omJbZ0i9C0" role="13h7CS">
       <property role="TrG5h" value="maximoNum" />
       <property role="13i0it" value="false" />
@@ -320,6 +327,7 @@
         </node>
       </node>
     </node>
+    <!-- Aprobatoria como número; usa 3.0 si no está definida. -->
     <node concept="13i0hz" id="2o4DB8CjAfz" role="13h7CS">
       <property role="TrG5h" value="aprobatoriaNum" />
       <property role="13i0it" value="false" />
@@ -355,6 +363,7 @@
         </node>
       </node>
     </node>
+    <!-- Deja la escala cumpliendo mínimo <= aprobatoria <= máximo. -->
     <node concept="13i0hz" id="2D$AspU4pyp" role="13h7CS">
       <property role="TrG5h" value="corregir" />
       <property role="13i0it" value="false" />
@@ -517,11 +526,13 @@
       </node>
     </node>
   </node>
+  <!-- Métodos de CeldaNota. -->
   <node concept="13h7C7" id="1nPVXIoHtq7">
     <ref role="13h7C2" to="hoq0:2QaSJnezOr4" resolve="CeldaNota" />
     <node concept="13hLZK" id="2HN53DPYsKN" role="13h7CW">
       <node concept="3clFbS" id="2yIxuOWKFNc" role="2VODD2" />
     </node>
+    <!-- Valor numérico de la celda. -->
     <node concept="13i0hz" id="2CoJlurxABB" role="13h7CS">
       <property role="TrG5h" value="nota" />
       <property role="13i0it" value="false" />
@@ -557,6 +568,7 @@
         </node>
       </node>
     </node>
+    <!-- Lleva una nota fuera de rango al límite de la escala. -->
     <node concept="13i0hz" id="1XzSryFNlX2" role="13h7CS">
       <property role="TrG5h" value="ajustarAEscala" />
       <property role="13i0it" value="false" />
@@ -704,6 +716,7 @@
         </node>
       </node>
     </node>
+    <!-- Reemplaza la nota por una celda pendiente. -->
     <node concept="13i0hz" id="2_xQGXB2UKe" role="13h7CS">
       <property role="TrG5h" value="dejarPendiente" />
       <property role="13i0it" value="false" />
@@ -728,11 +741,13 @@
       </node>
     </node>
   </node>
+  <!-- Métodos de Evaluacion. -->
   <node concept="13h7C7" id="1WTn5catHQg">
     <ref role="13h7C2" to="hoq0:3Rqwm8BxD0D" resolve="Evaluacion" />
     <node concept="13hLZK" id="11NRFyR58F8" role="13h7CW">
       <node concept="3clFbS" id="2NAmfBrkYVz" role="2VODD2" />
     </node>
+    <!-- Peso sobre la materia: peso del corte por peso de la evaluación, entre 100. -->
     <node concept="13i0hz" id="1PrJ0nZEQIZ" role="13h7CS">
       <property role="TrG5h" value="pesoFinal" />
       <property role="13i0it" value="false" />
@@ -805,11 +820,13 @@
       </node>
     </node>
   </node>
+  <!-- Métodos de Corte. -->
   <node concept="13h7C7" id="3DKJL6c44L2">
     <ref role="13h7C2" to="hoq0:1gJfQbpsYdR" resolve="Corte" />
     <node concept="13hLZK" id="1_jenTTtJ8m" role="13h7CW">
       <node concept="3clFbS" id="2PkeOVOdgWJ" role="2VODD2" />
     </node>
+    <!-- Suma de los pesos de las evaluaciones del corte. -->
     <node concept="13i0hz" id="2j6PB5VqmOq" role="13h7CS">
       <property role="TrG5h" value="sumaPesos" />
       <property role="13i0it" value="false" />
@@ -861,6 +878,7 @@
         </node>
       </node>
     </node>
+    <!-- Reparte el 100 % en partes iguales entre las evaluaciones. -->
     <node concept="13i0hz" id="3iDgCeZ2qyd" role="13h7CS">
       <property role="TrG5h" value="repartirPesos" />
       <property role="13i0it" value="false" />
@@ -976,11 +994,13 @@
       </node>
     </node>
   </node>
+  <!-- Métodos de Materia. -->
   <node concept="13h7C7" id="1dc95CuGabs">
     <ref role="13h7C2" to="hoq0:2YAy2xATCFs" resolve="Materia" />
     <node concept="13hLZK" id="1S1338frBUh" role="13h7CW">
       <node concept="3clFbS" id="3C0aSlAANQL" role="2VODD2" />
     </node>
+    <!-- Suma de los pesos de los cortes (debe ser 100). -->
     <node concept="13i0hz" id="3a$oYeAeKOi" role="13h7CS">
       <property role="TrG5h" value="sumaPesosCortes" />
       <property role="13i0it" value="false" />
@@ -1032,6 +1052,7 @@
         </node>
       </node>
     </node>
+    <!-- Escala del programa que contiene la materia. -->
     <node concept="13i0hz" id="2eDIV2G22sn" role="13h7CS">
       <property role="TrG5h" value="escala" />
       <property role="13i0it" value="false" />
@@ -1084,6 +1105,7 @@
         </node>
       </node>
     </node>
+    <!-- Todas las evaluaciones de todos los cortes. -->
     <node concept="13i0hz" id="2hgFHtNcIzn" role="13h7CS">
       <property role="TrG5h" value="evaluaciones" />
       <property role="13i0it" value="false" />
@@ -1159,6 +1181,7 @@
         </node>
       </node>
     </node>
+    <!-- Las demás materias del programa; es el alcance del prerrequisito. -->
     <node concept="13i0hz" id="33jnxM8s3h9" role="13h7CS">
       <property role="TrG5h" value="candidatasPrerrequisito" />
       <property role="13i0it" value="false" />
@@ -1264,6 +1287,7 @@
         </node>
       </node>
     </node>
+    <!-- Búsqueda en profundidad (DFS): verdadero si se vuelve a la materia objetivo; guarda el camino. -->
     <node concept="13i0hz" id="1Ij5tFTgVN8" role="13h7CS">
       <property role="TrG5h" value="buscarCiclo" />
       <property role="13i0it" value="false" />
@@ -1440,6 +1464,7 @@
         </node>
       </node>
     </node>
+    <!-- Materias del ciclo, o lista vacía si no hay. -->
     <node concept="13i0hz" id="2hYG4XsNCii" role="13h7CS">
       <property role="TrG5h" value="cicloPrerrequisitos" />
       <property role="13i0it" value="false" />
@@ -1505,6 +1530,7 @@
         </node>
       </node>
     </node>
+    <!-- El ciclo como texto, con flechas. -->
     <node concept="13i0hz" id="2NzyQs3vn8b" role="13h7CS">
       <property role="TrG5h" value="describirCiclo" />
       <property role="13i0it" value="false" />
@@ -1578,6 +1604,7 @@
         </node>
       </node>
     </node>
+    <!-- Fila de un estudiante en la planilla de la materia. -->
     <node concept="13i0hz" id="2w6v0_732PK" role="13h7CS">
       <property role="TrG5h" value="filaDe" />
       <property role="13i0it" value="false" />
@@ -1662,6 +1689,7 @@
         </node>
       </node>
     </node>
+    <!-- Reparte el 100 % en partes iguales entre los cortes. -->
     <node concept="13i0hz" id="1JZPAR_0kW8" role="13h7CS">
       <property role="TrG5h" value="repartirPesosCortes" />
       <property role="13i0it" value="false" />
@@ -1776,6 +1804,7 @@
         </node>
       </node>
     </node>
+    <!-- Crea la planilla con una columna por evaluación y una fila por estudiante. -->
     <node concept="13i0hz" id="35rXqcGyqQY" role="13h7CS">
       <property role="TrG5h" value="crearPlanilla" />
       <property role="13i0it" value="false" />
@@ -1897,6 +1926,7 @@
         </node>
       </node>
     </node>
+    <!-- Quita el prerrequisito que cierra el ciclo. -->
     <node concept="13i0hz" id="2WinfC08AfZ" role="13h7CS">
       <property role="TrG5h" value="romperCiclo" />
       <property role="13i0it" value="false" />
@@ -1995,6 +2025,7 @@
         </node>
       </node>
     </node>
+    <!-- Agrega un corte con examen final y, si hay planilla, su columna. -->
     <node concept="13i0hz" id="2Z4L4XwVW68" role="13h7CS">
       <property role="TrG5h" value="agregarCorteFinal" />
       <property role="13i0it" value="false" />
@@ -2398,6 +2429,7 @@
         </node>
       </node>
     </node>
+    <!-- Indica si el estudiante ya aprobó la materia. -->
     <node concept="13i0hz" id="1MFgNRRYn2I" role="13h7CS">
       <property role="TrG5h" value="aprobadaPor" />
       <property role="13i0it" value="false" />
@@ -2448,6 +2480,7 @@
         </node>
       </node>
     </node>
+    <!-- Falso si la materia está en un ciclo o depende de uno. -->
     <node concept="13i0hz" id="3vOV4mnfO06" role="13h7CS">
       <property role="TrG5h" value="alcanzable" />
       <property role="13i0it" value="false" />
@@ -2507,6 +2540,7 @@
         </node>
       </node>
     </node>
+    <!-- Prerrequisitos que impiden cursar la materia. -->
     <node concept="13i0hz" id="14bxKpBeVU9" role="13h7CS">
       <property role="TrG5h" value="bloqueadaPor" />
       <property role="13i0it" value="false" />
@@ -2617,6 +2651,7 @@
         </node>
       </node>
     </node>
+    <!-- Elimina los prerrequisitos que la vuelven imposible de cursar. -->
     <node concept="13i0hz" id="2MWmKlaXIhN" role="13h7CS">
       <property role="TrG5h" value="quitarPrerrequisitosInalcanzables" />
       <property role="13i0it" value="false" />
@@ -2719,11 +2754,13 @@
       </node>
     </node>
   </node>
+  <!-- Métodos de Planilla. -->
   <node concept="13h7C7" id="3WFQmrut$wO">
     <ref role="13h7C2" to="hoq0:2l$9luJhJvK" resolve="Planilla" />
     <node concept="13hLZK" id="2VDxIDSJSfn" role="13h7CW">
       <node concept="3clFbS" id="3ldkmc$18l6" role="2VODD2" />
     </node>
+    <!-- Celda en (fila, columna) dentro de la lista plana. -->
     <node concept="13i0hz" id="2uC8GhrOnuC" role="13h7CS">
       <property role="TrG5h" value="celda" />
       <property role="13i0it" value="false" />
@@ -2804,6 +2841,7 @@
         </node>
       </node>
     </node>
+    <!-- Filas por columnas. -->
     <node concept="13i0hz" id="1OB7sx5oUwd" role="13h7CS">
       <property role="TrG5h" value="celdasEsperadas" />
       <property role="13i0it" value="false" />
@@ -2835,6 +2873,7 @@
         </node>
       </node>
     </node>
+    <!-- Comprueba que la cantidad de celdas sea la esperada. -->
     <node concept="13i0hz" id="1ilPI3ruv2p" role="13h7CS">
       <property role="TrG5h" value="dimensionesValidas" />
       <property role="13i0it" value="false" />
@@ -2863,6 +2902,7 @@
         </node>
       </node>
     </node>
+    <!-- Agrega o quita celdas hasta cuadrar la tabla. -->
     <node concept="13i0hz" id="1u8bL$$hbDq" role="13h7CS">
       <property role="TrG5h" value="completarCeldas" />
       <property role="13i0it" value="false" />
@@ -2944,6 +2984,7 @@
         </node>
       </node>
     </node>
+    <!-- Añade filas para los estudiantes que aún no están. -->
     <node concept="13i0hz" id="1fhNtZN6TJE" role="13h7CS">
       <property role="TrG5h" value="agregarEstudiantesFaltantes" />
       <property role="13i0it" value="false" />
@@ -3109,11 +3150,13 @@
       </node>
     </node>
   </node>
+  <!-- Métodos de FilaEstudiante. -->
   <node concept="13h7C7" id="249N7lXJ$l2">
     <ref role="13h7C2" to="hoq0:2WetXPQCIJR" resolve="FilaEstudiante" />
     <node concept="13hLZK" id="1Ml5XCXmBcb" role="13h7CW">
       <node concept="3clFbS" id="3KwKGrBdzjx" role="2VODD2" />
     </node>
+    <!-- Suma de nota por peso final de las celdas calificadas. -->
     <node concept="13i0hz" id="36pF6x9YZw_" role="13h7CS">
       <property role="TrG5h" value="acumulado" />
       <property role="13i0it" value="false" />
@@ -3317,6 +3360,7 @@
         </node>
       </node>
     </node>
+    <!-- Porcentaje de la materia ya calificado. -->
     <node concept="13i0hz" id="3R58nntfEkN" role="13h7CS">
       <property role="TrG5h" value="pesoEvaluado" />
       <property role="13i0it" value="false" />
@@ -3500,6 +3544,7 @@
         </node>
       </node>
     </node>
+    <!-- Porcentaje que falta: 100 menos lo evaluado. -->
     <node concept="13i0hz" id="2VAhvyi3DWH" role="13h7CS">
       <property role="TrG5h" value="pesoPendiente" />
       <property role="13i0it" value="false" />
@@ -3522,6 +3567,7 @@
         </node>
       </node>
     </node>
+    <!-- (aprobatoria - acumulado) * 100 / peso pendiente. -->
     <node concept="13i0hz" id="1JLU3Cq00B5" role="13h7CS">
       <property role="TrG5h" value="notaNecesaria" />
       <property role="13i0it" value="false" />
@@ -3632,6 +3678,7 @@
         </node>
       </node>
     </node>
+    <!-- APROBADO, REPROBADO, APROBADO_ANTICIPADO, IMPOSIBLE_APROBAR o EN_CURSO. Compara con double sin tolerancia (limitación conocida). -->
     <node concept="13i0hz" id="1WKof7u7kZ7" role="13h7CS">
       <property role="TrG5h" value="estado" />
       <property role="13i0it" value="false" />
@@ -3805,6 +3852,7 @@
         </node>
       </node>
     </node>
+    <!-- Verdadero si aprobó, incluso de forma anticipada. -->
     <node concept="13i0hz" id="3s2OEKtd_zR" role="13h7CS">
       <property role="TrG5h" value="aprobada" />
       <property role="13i0it" value="false" />
@@ -3852,6 +3900,7 @@
         </node>
       </node>
     </node>
+    <!-- Texto con acumulado, porcentaje evaluado y nota necesaria. -->
     <node concept="13i0hz" id="1wYCe_xhBE_" role="13h7CS">
       <property role="TrG5h" value="resumen" />
       <property role="13i0it" value="false" />
@@ -4012,6 +4061,7 @@
         </node>
       </node>
     </node>
+    <!-- Prerrequisitos de la materia que el estudiante no ha aprobado. -->
     <node concept="13i0hz" id="29245QQUUZX" role="13h7CS">
       <property role="TrG5h" value="prerrequisitosPendientes" />
       <property role="13i0it" value="false" />
@@ -4190,6 +4240,7 @@
         </node>
       </node>
     </node>
+    <!-- Llena lo pendiente con la nota necesaria, redondeada hacia arriba. -->
     <node concept="13i0hz" id="1Hp7jdUzcED" role="13h7CS">
       <property role="TrG5h" value="llenarConNecesaria" />
       <property role="13i0it" value="false" />
@@ -4495,6 +4546,7 @@
         </node>
       </node>
     </node>
+    <!-- Detecta si el estudiante ya tiene otra fila. -->
     <node concept="13i0hz" id="3L$eEeojDhr" role="13h7CS">
       <property role="TrG5h" value="esRepetida" />
       <property role="13i0it" value="false" />
@@ -4596,6 +4648,7 @@
         </node>
       </node>
     </node>
+    <!-- Elimina la fila junto con sus celdas. -->
     <node concept="13i0hz" id="2niOY_ptUcz" role="13h7CS">
       <property role="TrG5h" value="quitarFila" />
       <property role="13i0it" value="false" />
@@ -4752,11 +4805,13 @@
       </node>
     </node>
   </node>
+  <!-- Métodos de CeldaPendiente. -->
   <node concept="13h7C7" id="1kNQWbHqqN2">
     <ref role="13h7C2" to="hoq0:1Q3LGsBIGJm" resolve="CeldaPendiente" />
     <node concept="13hLZK" id="3Bomh6T0ICb" role="13h7CW">
       <node concept="3clFbS" id="2w9nQmP_j7G" role="2VODD2" />
     </node>
+    <!-- Convierte la celda pendiente en una nota. -->
     <node concept="13i0hz" id="1xCD6Kminjg" role="13h7CS">
       <property role="TrG5h" value="ponerNota" />
       <property role="13i0it" value="false" />
@@ -4882,11 +4937,13 @@
       </node>
     </node>
   </node>
+  <!-- Métodos de ProgramaAcademico. -->
   <node concept="13h7C7" id="3ji8Ndr0R_m">
     <ref role="13h7C2" to="hoq0:1ccR8_V$w5l" resolve="ProgramaAcademico" />
     <node concept="13hLZK" id="3$o2KqOAlJO" role="13h7CW">
       <node concept="3clFbS" id="3FW68nYZ47m" role="2VODD2" />
     </node>
+    <!-- Algoritmo de Kahn sobre el grafo de prerrequisitos; una ejecución es O(V + E). -->
     <node concept="13i0hz" id="2V92cVhqDzp" role="13h7CS">
       <property role="TrG5h" value="ordenTopologico" />
       <property role="13i0it" value="false" />
@@ -5314,6 +5371,7 @@
         </node>
       </node>
     </node>
+    <!-- Materias que Kahn no logra ordenar: en un ciclo o dependientes de uno. -->
     <node concept="13i0hz" id="3d_HPJ8tb3V" role="13h7CS">
       <property role="TrG5h" value="inalcanzables" />
       <property role="13i0it" value="false" />
@@ -5445,6 +5503,7 @@
         </node>
       </node>
     </node>
+    <!-- Orden topológico como texto. -->
     <node concept="13i0hz" id="29HMFV$UhNW" role="13h7CS">
       <property role="TrG5h" value="describirOrden" />
       <property role="13i0it" value="false" />
@@ -5518,6 +5577,7 @@
         </node>
       </node>
     </node>
+    <!-- Materias inalcanzables como texto. -->
     <node concept="13i0hz" id="26iL0v8smjn" role="13h7CS">
       <property role="TrG5h" value="describirInalcanzables" />
       <property role="13i0it" value="false" />
@@ -5591,6 +5651,7 @@
         </node>
       </node>
     </node>
+    <!-- Materias no aprobadas cuyos prerrequisitos ya aprobó el estudiante. -->
     <node concept="13i0hz" id="1zf$aS_p07M" role="13h7CS">
       <property role="TrG5h" value="habilitadas" />
       <property role="13i0it" value="false" />
@@ -5750,6 +5811,7 @@
         </node>
       </node>
     </node>
+    <!-- Camino más largo de materias pendientes (programación dinámica sobre el orden topológico). -->
     <node concept="13i0hz" id="3yFHtE0nFnZ" role="13h7CS">
       <property role="TrG5h" value="semestresRestantes" />
       <property role="13i0it" value="false" />
@@ -5969,11 +6031,13 @@
       </node>
     </node>
   </node>
+  <!-- Métodos de Estudiante. -->
   <node concept="13h7C7" id="2nBzMuoAdHu">
     <ref role="13h7C2" to="hoq0:1jKJhS2LAQk" resolve="Estudiante" />
     <node concept="13hLZK" id="3MZRMIA2ylZ" role="13h7CW">
       <node concept="3clFbS" id="2$Gnme3mreh" role="2VODD2" />
     </node>
+    <!-- Materias habilitadas del estudiante, como texto. -->
     <node concept="13i0hz" id="3sLhVX3H1cI" role="13h7CS">
       <property role="TrG5h" value="habilitadas" />
       <property role="13i0it" value="false" />
@@ -6083,6 +6147,7 @@
         </node>
       </node>
     </node>
+    <!-- Mínimo de semestres que le faltan. -->
     <node concept="13i0hz" id="20sa2jjgnbY" role="13h7CS">
       <property role="TrG5h" value="semestresRestantes" />
       <property role="13i0it" value="false" />
@@ -6136,6 +6201,7 @@
         </node>
       </node>
     </node>
+    <!-- Agrega su fila en la planilla de cada materia habilitada. -->
     <node concept="13i0hz" id="1wMinbxinfi" role="13h7CS">
       <property role="TrG5h" value="inscribirEnHabilitadas" />
       <property role="13i0it" value="false" />

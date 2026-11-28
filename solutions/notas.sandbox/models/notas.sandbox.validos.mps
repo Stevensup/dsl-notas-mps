@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Modelos de ejemplo correctos.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:d3c5e7f9-4a6b-4c8d-9e1f-5a7b9c1d2e43(notas.sandbox.validos)">
   <persistence version="9" />
   <languages>
@@ -64,6 +68,7 @@
       </concept>
     </language>
   </registry>
+  <!-- Caso principal: dos materias y cuatro estudiantes con distintos estados. -->
   <node concept="14StBB" id="2WFJysuDuQb">
     <property role="TrG5h" value="IngenieriaSistemas_2026_2" />
     <node concept="3tYHn7" id="3qmpXcFzdXq" role="31zhwn">
@@ -259,6 +264,7 @@
       </node>
     </node>
   </node>
+  <!-- Escala distinta y un solo corte. -->
   <node concept="14StBB" id="2t5_fprsOLj">
     <property role="TrG5h" value="Maestria_Seminario" />
     <node concept="3tYHn7" id="1OfZQAYlIRO" role="31zhwn">
@@ -335,6 +341,7 @@
       </node>
     </node>
   </node>
+  <!-- Prerrequisitos en diamante, sin ciclo. -->
   <node concept="14StBB" id="1DYUhtfOCDP">
     <property role="TrG5h" value="Matematicas_Basicas" />
     <node concept="3tYHn7" id="2Ph4aKgtpjY" role="31zhwn">
@@ -613,6 +620,7 @@
       </node>
     </node>
   </node>
+  <!-- Seis materias en cuatro niveles, para el plan de estudios. -->
   <node concept="14StBB" id="1vVfh7PI1ra">
     <property role="TrG5h" value="Plan_Software" />
     <node concept="3tYHn7" id="3LKCYxApKYb" role="31zhwn">

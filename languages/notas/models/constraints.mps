@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Alcance (scoping) de las referencias y validación de rangos de propiedades.
+  Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo
+-->
 <model ref="r:6a2d9e31-0c47-4b8f-9e12-5f3b7a1c8d64(notas.constraints)">
   <persistence version="9" />
   <languages>
@@ -127,6 +131,7 @@
       <concept id="1160600644654" name="jetbrains.mps.baseLanguage.collections.structure.ListCreatorWithInit" flags="nn" index="Tc6Ow" />
     </language>
   </registry>
+  <!-- Un prerrequisito solo puede apuntar a otra materia del mismo programa. -->
   <node concept="1M2fIO" id="2FFMzkSGQNL">
     <ref role="1M2myG" to="hoq0:1a30qMJcX5u" resolve="Prerrequisito" />
     <node concept="1N5Pfh" id="2izasHVyY5t" role="1Mr941">
@@ -193,6 +198,7 @@
       </node>
     </node>
   </node>
+  <!-- Una columna solo puede apuntar a evaluaciones de su materia. -->
   <node concept="1M2fIO" id="2Ld3OwBCYLy">
     <ref role="1M2myG" to="hoq0:3I_HDq6myCY" resolve="ColumnaEvaluacion" />
     <node concept="1N5Pfh" id="2y1GEknbBG$" role="1Mr941">
@@ -259,6 +265,7 @@
       </node>
     </node>
   </node>
+  <!-- Una fila solo puede apuntar a estudiantes del programa. -->
   <node concept="1M2fIO" id="241rcmu8Q0m">
     <ref role="1M2myG" to="hoq0:2WetXPQCIJR" resolve="FilaEstudiante" />
     <node concept="1N5Pfh" id="1QyHpEaz6HN" role="1Mr941">
@@ -325,6 +332,7 @@
       </node>
     </node>
   </node>
+  <!-- El peso del corte va de 1 a 100. -->
   <node concept="1M2fIO" id="1wodzFt2WTX">
     <ref role="1M2myG" to="hoq0:1gJfQbpsYdR" resolve="Corte" />
     <node concept="EnEH3" id="1QzBjUaDpMV" role="1MhHOB">
@@ -351,6 +359,7 @@
       </node>
     </node>
   </node>
+  <!-- El peso de la evaluación va de 1 a 100. -->
   <node concept="1M2fIO" id="3AkPYNls9sV">
     <ref role="1M2myG" to="hoq0:3Rqwm8BxD0D" resolve="Evaluacion" />
     <node concept="EnEH3" id="1EZalSBQW0e" role="1MhHOB">
@@ -377,6 +386,7 @@
       </node>
     </node>
   </node>
+  <!-- Los créditos van de 0 a 12. -->
   <node concept="1M2fIO" id="2Dufecd2pRo">
     <ref role="1M2myG" to="hoq0:2YAy2xATCFs" resolve="Materia" />
     <node concept="EnEH3" id="2HT0KMd3ich" role="1MhHOB">
@@ -403,6 +413,7 @@
       </node>
     </node>
   </node>
+  <!-- Al crear una celda, por defecto queda pendiente. -->
   <node concept="1M2fIO" id="2EVjkdo1xOM">
     <ref role="1M2myG" to="hoq0:30i9wIqrr9u" resolve="Celda" />
     <ref role="1MND4H" to="hoq0:1Q3LGsBIGJm" resolve="CeldaPendiente" />

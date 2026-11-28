@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Descriptor del módulo. Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo -->
 <solution name="notas.sandbox" uuid="a1f3c5e7-2b4d-4f6a-8c1e-3d5f7b9a0c21" moduleVersion="0">
   <models>
     <modelRoot contentPath="${module}" type="default">

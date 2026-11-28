@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Descriptor del módulo. Contributors: Juan David Galindo (@ggalindov), Steven Useche, Gonzalo Ayala, Nicolás Pardo -->
 <solution name="notas.tests" uuid="b2e4d6f8-3c5e-4a7b-9d2f-4e6a8c0b1d32" moduleVersion="0">
   <models>
     <modelRoot contentPath="${module}" type="default">
