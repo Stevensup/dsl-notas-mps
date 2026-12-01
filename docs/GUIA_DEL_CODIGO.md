@@ -83,6 +83,15 @@ Los modelos `.mps` también tienen comentarios XML junto a cada elemento. **MPS 
 | `Estudiante.habilitadas`, `Estudiante.semestresRestantes` | Consultan lo anterior desde el estudiante |
 | `Estudiante.inscribirEnHabilitadas` | Lo inscribe en sus materias habilitadas |
 
+### Créditos (Estudiante)
+| Método | Qué hace |
+|---|---|
+| `promedioPonderado` | Σ (acumulado × créditos) / Σ créditos sobre las materias terminadas (0 % pendiente) con créditos > 0; 0.0 si no hay ninguna |
+| `creditosTerminados` | Créditos de las materias terminadas |
+| `creditosAprobados` | Créditos de las materias terminadas con estado APROBADO |
+
+Reglas de `typesystem`: `check_MateriaCreditos` (error si una materia tiene 0 créditos) y `check_EstudiantePromedio` (info con el promedio ponderado). El `textGen` de `Estudiante` agrega `promedioPonderado`, `creditosTerminados` y `creditosAprobados` al JSON.
+
 ## Limitaciones conocidas
 
 Detectadas al revisar el código; todavía no están corregidas.

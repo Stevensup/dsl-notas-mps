@@ -21,7 +21,7 @@ Descarga: https://www.jetbrains.com/mps/download/ (2026.2) o https://www.jetbrai
 2. Abre MPS → **File > Open…** → selecciona la carpeta `dsl-notas-mps` (la que contiene `.mps/`). Si pregunta si confías en el proyecto, di que sí.
 3. Espera a que termine de indexar (barra inferior).
 4. **Build > Rebuild Project**. Esto genera el lenguaje, los modelos del sandbox y los tests.
-   - Aparecerá el diálogo *Check Before Generation* con unos 14 errores en `notas.tests@tests / RazonadorNotasTest`. **Es normal:** son los errores que los tests esperan encontrar en los programas inválidos (aparecen marcados con `<check ... has error ...>`). Pulsa **Ignore Errors** y la generación continúa. Si no quieres que vuelva a salir, marca *Don't check models before generation*.
+   - Aparecerá el diálogo *Check Before Generation* con unos 15 errores en `notas.tests@tests / RazonadorNotasTest`. **Es normal:** son los errores que los tests esperan encontrar en los programas inválidos (aparecen marcados con `<check ... has error ...>`). Pulsa **Ignore Errors** y la generación continúa. Si no quieres que vuelva a salir, marca *Don't check models before generation*.
    - Los avisos informativos "ConceptMethodCall moved from lang.smodel to lang.behavior" se pueden ignorar. Si MPS ofrece ejecutar migraciones, también se puede aceptar.
 
 ## 3. Qué mirar
@@ -32,7 +32,7 @@ En el panel **Project** (izquierda) verás tres módulos:
 languages/notas            el lenguaje (estructura, editor, restricciones, typesystem, comportamiento=razonador, textGen)
 solutions/notas.sandbox    modelos de ejemplo
    notas.sandbox.validos     4 programas válidos
-   notas.sandbox.invalidos   4 programas con errores a propósito
+   notas.sandbox.invalidos   5 programas con errores a propósito
 solutions/notas.tests      tests con jetbrains.mps.lang.test
 ```
 
@@ -89,11 +89,12 @@ Fragmento real:
 ```
 
 ### Correr los tests
-Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 43 casos:
+Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@tests`) → **Run tests**. Son 46 casos:
 - anotaciones de error esperado sobre los modelos inválidos;
 - 6 tests del razonador: nota necesaria de Bruno, Diego imposible, Ana aprobada, pesos de PRG1, ciclo detectado y diamante sin ciclo;
 - 10 tests de las ayudas de edición;
-- 7 tests del plan de estudios y la alcanzabilidad: orden topológico, planes de Ana y Luis, materias inalcanzables por ciclo, diamante sin inalcanzables, quitar prerrequisito inalcanzable e inscribir en habilitadas.
+- 7 tests del plan de estudios y la alcanzabilidad: orden topológico, planes de Ana y Luis, materias inalcanzables por ciclo, diamante sin inalcanzables, quitar prerrequisito inalcanzable e inscribir en habilitadas;
+- 3 tests de créditos: promedio ponderado de Hector (4.42, 8 créditos) y de Gloria (2.92, 0 aprobados), y que al bajar Cálculo I a 2 créditos el promedio de Hector cambie a 4.47.
 
 > En la ejecución por línea de comandos, la primera corrida justo después de recompilar a veces falla con *ClassLoader ... disposed*. La segunda sale verde. Si te pasa en el IDE, vuelve a ejecutarlos.
 
@@ -103,11 +104,11 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 |---|---|
 | 10–15+ conceptos con `extends` e interfaces | `structure`: ProgramaAcademico, Escala, Materia, Prerrequisito, Corte, Evaluacion (abstracta) y sus 5 subconceptos Parcial/Quiz/Taller/Proyecto/ExamenFinal, Estudiante, Planilla, ColumnaEvaluacion, FilaEstudiante, Celda (abstracta) con CeldaNota/CeldaPendiente; interfaces IPonderable e IReportable; tipo de dato NotaValor con expresión regular |
 | Proyección de tabla (`jetbrains.mps.lang.editor.table`) | `editor`: Planilla usa `CellModel_Table` + `XYCTableModel` |
-| Scoping en constraints | `constraints`: prerrequisitos solo de otras materias del programa, columnas solo con evaluaciones de la propia materia, filas solo con estudiantes declarados; validadores de peso (1–100) y créditos (0–12) |
-| Reglas de chequeo (typesystem) | `typesystem`: 9 reglas con errores, avisos e informativos, más 8 quick fixes |
-| Razonador | `behavior`: ponderación, acumulado, nota necesaria y estado; DFS para ciclos; **algoritmo de Kahn** para el orden topológico, las materias inalcanzables, las habilitadas y el mínimo de semestres por estudiante |
+| Scoping en constraints | `constraints`: prerrequisitos solo de otras materias del programa, columnas solo con evaluaciones de la propia materia, filas solo con estudiantes declarados; validadores de peso (1–100) y créditos (0–12; con 0 el typesystem marca error) |
+| Reglas de chequeo (typesystem) | `typesystem`: 11 reglas con errores, avisos e informativos, más 8 quick fixes |
+| Razonador | `behavior`: ponderación, acumulado, nota necesaria y estado; **promedio ponderado por créditos** de cada estudiante; DFS para ciclos; **algoritmo de Kahn** para el orden topológico, las materias inalcanzables, las habilitadas y el mínimo de semestres por estudiante |
 | Generador / TextGen | `textGen`: reporte `.json` por programa |
-| 3 modelos válidos y 3 inválidos | sandbox (hay 4 programas válidos y 4 inválidos) |
+| 3 modelos válidos y 3 inválidos | sandbox (hay 4 programas válidos y 5 inválidos) |
 | Tests `jetbrains.mps.lang.test` | `notas.tests` |
 
 ### Relación con Teoría de la Computación
@@ -144,7 +145,7 @@ Clic derecho sobre el módulo **notas.tests** (o sobre el modelo `notas.tests@te
 
 **Verificado** (MPS 2024.3.5 y 2026.2 sin interfaz gráfica, en Linux):
 - el proyecto compila completo (`BUILD SUCCESSFUL`);
-- los 43 tests pasan;
+- los 46 tests pasan (última corrida: 1 dic 2026, MPS 2026.2);
 - el *model checker* de MPS, ejecutado sin interfaz, no reporta errores en el lenguaje ni en `validos`; los únicos errores son los que se esperan en `invalidos`;
 - los JSON generados son válidos y los valores calculados son correctos.
 

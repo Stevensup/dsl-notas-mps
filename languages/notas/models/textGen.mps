@@ -113,6 +113,7 @@
       <concept id="1138056282393" name="jetbrains.mps.lang.smodel.structure.SLinkListAccess" flags="nn" index="3Tsc0h">
         <reference id="1138056546658" name="link" index="3TtcxE" />
       </concept>
+      <concept id="1179409122411" name="jetbrains.mps.lang.smodel.structure.Node_ConceptMethodCall" flags="nn" index="C9G3Z" />
     </language>
   </registry>
   <!-- Raíz del JSON: escala, orden topológico, inalcanzables, planes y materias. Los textos se escapan. -->
@@ -556,7 +557,79 @@
               </node>
             </node>
           </node>
-          <node concept="la8eA" id="1SOnHLA_bou" role="lcghm">
+        </node>
+        <node concept="lc7rE" id="33ENGqYqz6H" role="3cqZAp">
+          <node concept="la8eA" id="3kN$9xusCSc" role="lcghm">
+            <property role="lacIc" value=", &quot;promedioPonderado&quot;: " />
+          </node>
+          <node concept="l9hG8" id="3S5RfwwhAlG" role="lcghm">
+            <node concept="1eOMI4" id="3pDanKY12fA" role="lb14g">
+              <node concept="3cpWs3" id="2OhqM3HoSXq" role="1eOMHV">
+                <node concept="Xl_RD" id="3fKLkyAsPx8" role="3uHU7B">
+                  <property role="Xl_RC" value="" />
+                </node>
+                <node concept="FJ1c_" id="127iqVbqW4P" role="3uHU7w">
+                  <node concept="2YIFZM" id="2UvWXMsdset" role="3uHU7B">
+                    <ref role="1Pybhc" to="wyt6:~Math" resolve="Math" />
+                    <ref role="37wK5l" to="wyt6:~Math.round(double)" resolve="round" />
+                    <node concept="17qRlL" id="1GY64tmp0eS" role="37wK5m">
+                      <node concept="1eOMI4" id="2UAtwmDhur6" role="3uHU7B">
+                        <node concept="2OqwBi" id="2oKVzLfO49j" role="1eOMHV">
+                          <node concept="117lpO" id="2OHLvkuINPR" role="2Oq$k0" />
+                          <node concept="C9G3Z" id="1nNHyvHBV8v" role="2OqNvi">
+                            <ref role="37wK5l" to="tnye:3a8q7RCEzPL" resolve="promedioPonderado" />
+                          </node>
+                        </node>
+                      </node>
+                      <node concept="3b6qkQ" id="1ubxqVWP9KG" role="3uHU7w">
+                        <property role="$nhwW" value="100.0" />
+                      </node>
+                    </node>
+                  </node>
+                  <node concept="3b6qkQ" id="3XhOIZvzV3l" role="3uHU7w">
+                    <property role="$nhwW" value="100.0" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <node concept="la8eA" id="1v4c9ph_hMW" role="lcghm">
+            <property role="lacIc" value=", &quot;creditosTerminados&quot;: " />
+          </node>
+          <node concept="l9hG8" id="3NdXBkrYDIa" role="lcghm">
+            <node concept="1eOMI4" id="1IJkxk2i6Iw" role="lb14g">
+              <node concept="3cpWs3" id="3B7KC_naLU_" role="1eOMHV">
+                <node concept="Xl_RD" id="2NjILm2Xd$s" role="3uHU7B">
+                  <property role="Xl_RC" value="" />
+                </node>
+                <node concept="2OqwBi" id="3gInezOtJkl" role="3uHU7w">
+                  <node concept="117lpO" id="1FLOTT8ioth" role="2Oq$k0" />
+                  <node concept="C9G3Z" id="3WrnKHwdhhV" role="2OqNvi">
+                    <ref role="37wK5l" to="tnye:1ZMOHNRABZW" resolve="creditosTerminados" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <node concept="la8eA" id="33ahxxWGE52" role="lcghm">
+            <property role="lacIc" value=", &quot;creditosAprobados&quot;: " />
+          </node>
+          <node concept="l9hG8" id="1xxxFxZKOKI" role="lcghm">
+            <node concept="1eOMI4" id="3AI6FV3rdlM" role="lb14g">
+              <node concept="3cpWs3" id="2Xwhf7wpRu5" role="1eOMHV">
+                <node concept="Xl_RD" id="2zkAAdsGsoT" role="3uHU7B">
+                  <property role="Xl_RC" value="" />
+                </node>
+                <node concept="2OqwBi" id="2ylREaFAZXs" role="3uHU7w">
+                  <node concept="117lpO" id="2Tx78eVgORO" role="2Oq$k0" />
+                  <node concept="C9G3Z" id="25VmWWYjcy3" role="2OqNvi">
+                    <ref role="37wK5l" to="tnye:2HKvD4M1HMI" resolve="creditosAprobados" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <node concept="la8eA" id="3sK$rJytoqw" role="lcghm">
             <property role="lacIc" value="}" />
           </node>
         </node>

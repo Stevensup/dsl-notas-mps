@@ -109,6 +109,7 @@
         <child id="1163668934364" name="ifFalse" index="3K4GZi" />
       </concept>
       <concept id="1080120340718" name="jetbrains.mps.baseLanguage.structure.AndExpression" flags="nn" index="1Wc70l" />
+      <concept id="1153422305557" name="jetbrains.mps.baseLanguage.structure.LessThanOrEqualsExpression" flags="nn" index="S9sEK" />
     </language>
     <language id="7a5dda62-9140-4668-ab76-d5ed1746f2b2" name="jetbrains.mps.lang.typesystem">
       <concept id="1207055528241" name="jetbrains.mps.lang.typesystem.structure.WarningStatement" flags="nn" index="a7r0C">
@@ -188,6 +189,7 @@
       <concept id="1138056282393" name="jetbrains.mps.lang.smodel.structure.SLinkListAccess" flags="nn" index="3Tsc0h">
         <reference id="1138056546658" name="link" index="3TtcxE" />
       </concept>
+      <concept id="1179409122411" name="jetbrains.mps.lang.smodel.structure.Node_ConceptMethodCall" flags="nn" index="C9G3Z" />
     </language>
     <language id="ceab5195-25ea-4f22-9b92-103b95ca8c0c" name="jetbrains.mps.lang.core">
       <concept id="1169194658468" name="jetbrains.mps.lang.core.structure.INamedConcept" flags="ngI" index="TrEIO">
@@ -1849,6 +1851,174 @@
         <node concept="3clFbF" id="1_e2ZBS8hy_" role="3cqZAp">
           <node concept="Xl_RD" id="3H9K24HLq7O" role="3clFbG">
             <property role="Xl_RC" value="Quitar los prerrequisitos que la vuelven imposible de cursar" />
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+  <node concept="18kY7G" id="3ux_juGzeV4">
+    <property role="TrG5h" value="check_MateriaCreditos" />
+    <node concept="1YaCAy" id="3UDCZalLRRh" role="1YuTPh">
+      <property role="TrG5h" value="materia" />
+      <ref role="1YaFvo" to="hoq0:2YAy2xATCFs" resolve="Materia" />
+    </node>
+    <node concept="3clFbS" id="1IYXLPKLAET" role="18ibNy">
+      <node concept="3clFbJ" id="110RBb9wTnX" role="3cqZAp">
+        <node concept="S9sEK" id="1yrKLRC6yYE" role="3clFbw">
+          <node concept="2OqwBi" id="24MYqv0BcU0" role="3uHU7B">
+            <node concept="1YBJjd" id="3DKO_V3Jn$n" role="2Oq$k0">
+              <ref role="1YBMHb" node="3UDCZalLRRh" resolve="materia" />
+            </node>
+            <node concept="3TrcHB" id="1ZIa_rKYqnm" role="2OqNvi">
+              <ref role="3TsBF5" to="hoq0:3$SqcYpvwdj" resolve="creditos" />
+            </node>
+          </node>
+          <node concept="3cmrfG" id="23SQo5I$IYu" role="3uHU7w">
+            <property role="3cmrfH" value="0" />
+          </node>
+        </node>
+        <node concept="3clFbS" id="1zxLMPZn8C7" role="3clFbx">
+          <node concept="2MkqsV" id="1vqNU4DkR6G" role="3cqZAp">
+            <node concept="3cpWs3" id="3xyg_TSI_0B" role="2MkJ7o">
+              <node concept="3cpWs3" id="2sbY2K542FV" role="3uHU7B">
+                <node concept="Xl_RD" id="12sP8v2c2dX" role="3uHU7B">
+                  <property role="Xl_RC" value="La materia debe tener creditos mayores que 0 (tiene " />
+                </node>
+                <node concept="2OqwBi" id="1Whmi1E0j9n" role="3uHU7w">
+                  <node concept="1YBJjd" id="2rXc20zRuYZ" role="2Oq$k0">
+                    <ref role="1YBMHb" node="3UDCZalLRRh" resolve="materia" />
+                  </node>
+                  <node concept="3TrcHB" id="22lPMRcPyCx" role="2OqNvi">
+                    <ref role="3TsBF5" to="hoq0:3$SqcYpvwdj" resolve="creditos" />
+                  </node>
+                </node>
+              </node>
+              <node concept="Xl_RD" id="2BEtHjU9COf" role="3uHU7w">
+                <property role="Xl_RC" value="); los creditos ponderan el promedio" />
+              </node>
+            </node>
+            <node concept="1YBJjd" id="3rOJUwqoSw_" role="1urrMF">
+              <ref role="1YBMHb" node="3UDCZalLRRh" resolve="materia" />
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+  <node concept="18kY7G" id="2vsKaq6rFz8">
+    <property role="TrG5h" value="check_EstudiantePromedio" />
+    <node concept="1YaCAy" id="2MT$CTzAd0N" role="1YuTPh">
+      <property role="TrG5h" value="estudiante" />
+      <ref role="1YaFvo" to="hoq0:1jKJhS2LAQk" resolve="Estudiante" />
+    </node>
+    <node concept="3clFbS" id="1mBnVFIRpN9" role="18ibNy">
+      <node concept="3cpWs8" id="1a7YDAQWV3B" role="3cqZAp">
+        <node concept="3cpWsn" id="1PQn0khyeoB" role="3cpWs9">
+          <property role="TrG5h" value="terminados" />
+          <node concept="10Oyi0" id="3e$U3qht45E" role="1tU5fm" />
+          <node concept="2OqwBi" id="2M2ogA$z7y7" role="33vP2m">
+            <node concept="1YBJjd" id="3uw8uux9DNN" role="2Oq$k0">
+              <ref role="1YBMHb" node="2MT$CTzAd0N" resolve="estudiante" />
+            </node>
+            <node concept="C9G3Z" id="3RN$osrgGKX" role="2OqNvi">
+              <ref role="37wK5l" to="tnye:1ZMOHNRABZW" resolve="creditosTerminados" />
+            </node>
+          </node>
+        </node>
+      </node>
+      <node concept="3clFbJ" id="3vZHblkK_uc" role="3cqZAp">
+        <node concept="3eOSWO" id="3zOfotbfcU9" role="3clFbw">
+          <node concept="37vLTw" id="3YNHKV7xJgJ" role="3uHU7B">
+            <ref role="3cqZAo" node="1PQn0khyeoB" resolve="terminados" />
+          </node>
+          <node concept="3cmrfG" id="1YS5p4x1NJs" role="3uHU7w">
+            <property role="3cmrfH" value="0" />
+          </node>
+        </node>
+        <node concept="3clFbS" id="2xZ6gExLtAB" role="3clFbx">
+          <node concept="Dpp1Q" id="1aY65fIKJ_2" role="3cqZAp">
+            <node concept="3cpWs3" id="3eL_4GV4lDe" role="Dpw9R">
+              <node concept="3cpWs3" id="27Z1onQxvv9" role="3uHU7B">
+                <node concept="3cpWs3" id="3OJDWp0ETTa" role="3uHU7B">
+                  <node concept="3cpWs3" id="3CSajEbo6DH" role="3uHU7B">
+                    <node concept="3cpWs3" id="3nx9WjBtrU7" role="3uHU7B">
+                      <node concept="3cpWs3" id="1i0RLOfp9WN" role="3uHU7B">
+                        <node concept="3cpWs3" id="10X0Fn_x4Of" role="3uHU7B">
+                          <node concept="3cpWs3" id="24XQ7RrdE3I" role="3uHU7B">
+                            <node concept="Xl_RD" id="1GHXggZ5fe$" role="3uHU7B">
+                              <property role="Xl_RC" value="Promedio ponderado por creditos de " />
+                            </node>
+                            <node concept="2OqwBi" id="2CENB5L2WAM" role="3uHU7w">
+                              <node concept="1YBJjd" id="3XDjcL$iO4E" role="2Oq$k0">
+                                <ref role="1YBMHb" node="2MT$CTzAd0N" resolve="estudiante" />
+                              </node>
+                              <node concept="3TrcHB" id="2t7GdexU2eN" role="2OqNvi">
+                                <ref role="3TsBF5" to="tpck:h0TrG11" resolve="name" />
+                              </node>
+                            </node>
+                          </node>
+                          <node concept="Xl_RD" id="2_hTN44CcHm" role="3uHU7w">
+                            <property role="Xl_RC" value=": " />
+                          </node>
+                        </node>
+                        <node concept="1eOMI4" id="1w04rrFhe3x" role="3uHU7w">
+                          <node concept="3cpWs3" id="1877mxL9u5S" role="1eOMHV">
+                            <node concept="Xl_RD" id="34QloGVDMSb" role="3uHU7B">
+                              <property role="Xl_RC" value="" />
+                            </node>
+                            <node concept="FJ1c_" id="1ZfnCwwDKYy" role="3uHU7w">
+                              <node concept="2YIFZM" id="2A$pzXEYSdA" role="3uHU7B">
+                                <ref role="1Pybhc" to="wyt6:~Math" resolve="Math" />
+                                <ref role="37wK5l" to="wyt6:~Math.round(double)" resolve="round" />
+                                <node concept="17qRlL" id="28X3k35FAIJ" role="37wK5m">
+                                  <node concept="2OqwBi" id="1WlnpHTZz12" role="3uHU7B">
+                                    <node concept="1YBJjd" id="2z6u2uevlbM" role="2Oq$k0">
+                                      <ref role="1YBMHb" node="2MT$CTzAd0N" resolve="estudiante" />
+                                    </node>
+                                    <node concept="C9G3Z" id="36hWw7ryAvE" role="2OqNvi">
+                                      <ref role="37wK5l" to="tnye:3a8q7RCEzPL" resolve="promedioPonderado" />
+                                    </node>
+                                  </node>
+                                  <node concept="3b6qkQ" id="2Y34g5w826t" role="3uHU7w">
+                                    <property role="$nhwW" value="100.0" />
+                                  </node>
+                                </node>
+                              </node>
+                              <node concept="3b6qkQ" id="2WpblmFyhG9" role="3uHU7w">
+                                <property role="$nhwW" value="100.0" />
+                              </node>
+                            </node>
+                          </node>
+                        </node>
+                      </node>
+                      <node concept="Xl_RD" id="3VwE44_gqeT" role="3uHU7w">
+                        <property role="Xl_RC" value=" (" />
+                      </node>
+                    </node>
+                    <node concept="37vLTw" id="1z1ByV07xdQ" role="3uHU7w">
+                      <ref role="3cqZAo" node="1PQn0khyeoB" resolve="terminados" />
+                    </node>
+                  </node>
+                  <node concept="Xl_RD" id="1vhY17Ij8kL" role="3uHU7w">
+                    <property role="Xl_RC" value=" creditos terminados, " />
+                  </node>
+                </node>
+                <node concept="2OqwBi" id="29$iQKQmJzl" role="3uHU7w">
+                  <node concept="1YBJjd" id="2RXnB11_qBJ" role="2Oq$k0">
+                    <ref role="1YBMHb" node="2MT$CTzAd0N" resolve="estudiante" />
+                  </node>
+                  <node concept="C9G3Z" id="1pwyGIV2n$l" role="2OqNvi">
+                    <ref role="37wK5l" to="tnye:2HKvD4M1HMI" resolve="creditosAprobados" />
+                  </node>
+                </node>
+              </node>
+              <node concept="Xl_RD" id="2NWMrTTBACs" role="3uHU7w">
+                <property role="Xl_RC" value=" aprobados)" />
+              </node>
+            </node>
+            <node concept="1YBJjd" id="3sqR1R5Iia7" role="1urrMF">
+              <ref role="1YBMHb" node="2MT$CTzAd0N" resolve="estudiante" />
+            </node>
           </node>
         </node>
       </node>
