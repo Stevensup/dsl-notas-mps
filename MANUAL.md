@@ -58,7 +58,7 @@ MPS **no es un editor de texto**. Lo que ves en pantalla es un árbol (un modelo
 ## 4. Agregar una materia
 
 1. Haz clic en `<sin materias>` y pulsa **Enter** (o Ctrl+Espacio → **Materia**).
-2. Llena el **nombre**, el **código** y los **créditos** (de 0 a 12).
+2. Llena el **nombre**, el **código** y los **créditos** (de 1 a 12). Los créditos **ponderan el promedio** del estudiante: una materia de 4 créditos pesa el doble que una de 2. Una materia con 0 créditos sale en rojo: *"La materia debe tener creditos mayores que 0"*.
 3. Para agregar otra materia, pon el cursor al final de la línea `materia ... creditos N` de la última materia y pulsa **Enter**.
 
 ## 5. Agregar prerrequisitos
@@ -119,8 +119,24 @@ El razonador también analiza el **grafo de prerrequisitos** de todo el programa
 - En el JSON aparecen:
   - `ordenTopologico`: un orden válido para cursar todo el programa;
   - `materiasInalcanzables`;
-  - `planes`: habilitadas y semestres de cada estudiante;
+  - `planes`: habilitadas, semestres, promedio ponderado y créditos de cada estudiante;
   - en cada materia, `"alcanzable": true/false`.
+
+### Promedio ponderado por créditos
+
+El razonador calcula el promedio de cada estudiante **ponderado por los créditos** de las materias que ya terminó:
+
+```
+promedio = Σ (nota final de la materia × créditos) / Σ créditos
+```
+
+- Solo cuentan las materias **terminadas**: el estudiante tiene fila en la planilla y no le queda ningún porcentaje pendiente.
+- Las materias reprobadas también cuentan (con su nota); las que van en curso no.
+- *Créditos aprobados*: créditos de las materias terminadas con estado APROBADO.
+- Pasa el mouse sobre el nombre del estudiante en la lista `estudiantes:`. Aparece, por ejemplo, *"Promedio ponderado por creditos de Hector Lara: 4.42 (8 creditos terminados, 8 aprobados)"*.
+- Para ver que el peso afecta: en `validos > Matematicas_Basicas`, cambia los créditos de **Calculo I** de 4 a 2. El promedio de Hector pasa de 4.42 a 4.47, porque ahora Cálculo II (4.58) pesa el doble que Cálculo I (4.26). Un promedio simple daría 4.42 en los dos casos.
+- En el JSON, cada estudiante de `planes` trae `promedioPonderado`, `creditosTerminados` y `creditosAprobados`. Si no ha terminado ninguna materia, el promedio sale 0.0 con 0 créditos terminados.
+- Ejemplo de error: `invalidos > Invalido_Creditos` (materia con 0 créditos).
 
 Pasa el mouse sobre lo subrayado para leer el mensaje. La lista completa sale con clic derecho sobre el modelo → **Check Model**.
 
@@ -158,7 +174,7 @@ Ejemplo para la presentación: en `Bruno Diaz` (IngenieriaSistemas, Programació
 ## 11. Correr los tests
 
 1. **Build > Rebuild Project**. En el aviso *Check Before Generation*, pulsa **Ignore Errors**: esos errores son los que los tests esperan.
-2. Clic derecho sobre `notas.tests` → **Run tests**. Deben pasar 43.
+2. Clic derecho sobre `notas.tests` → **Run tests**. Deben pasar 46.
 
 ## 12. Errores comunes y cómo salir
 

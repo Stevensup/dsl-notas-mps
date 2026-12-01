@@ -325,5 +325,41 @@
       </node>
     </node>
   </node>
+  <node concept="14StBB" id="2q9HflDpO9i">
+    <property role="TrG5h" value="Invalido_Creditos" />
+    <node concept="3tYHn7" id="10s0RM1SFdM" role="31zhwn">
+      <property role="3xGPfi" value="0.0" />
+      <property role="gqdGY" value="5.0" />
+      <property role="2os4Hz" value="3.0" />
+    </node>
+    <node concept="216RTU" id="3BY9R_C7sVW" role="3b7Qtf">
+      <property role="TrG5h" value="Mario Gil" />
+      <property role="qGVe9" value="8001" />
+    </node>
+    <node concept="xGck7" id="3T_pu3b3uWI" role="Aq2YX">
+      <property role="TrG5h" value="Taller de Lectura" />
+      <property role="3dgvVx" value="LEC" />
+      <property role="uvx$V" value="0" />
+      <node concept="21SLBh" id="2cH9fTEd8GR" role="3PSMl3">
+        <property role="TrG5h" value="Unico" />
+        <property role="3G7$yj" value="100" />
+        <node concept="11IcVI" id="1kAoc8jFm$k" role="CUNV3">
+          <property role="TrG5h" value="Lectura" />
+          <property role="3G7$yj" value="100" />
+        </node>
+      </node>
+      <node concept="uFfVx" id="3gmKm7_OiuX" role="Il3iP">
+        <node concept="38Ke9t" id="26mrE1LwL7o" role="1X43VL">
+          <ref role="3pmVPH" node="1kAoc8jFm$k" resolve="Lectura" />
+        </node>
+        <node concept="36bZWI" id="1tL9hwKyTso" role="1hypyd">
+          <ref role="Cy0oL" node="3BY9R_C7sVW" resolve="Mario Gil" />
+        </node>
+        <node concept="45W_v" id="2lMjqm72HIo" role="3IOwVe">
+          <property role="aPYpx" value="4.0" />
+        </node>
+      </node>
+    </node>
+  </node>
 </model>
 
